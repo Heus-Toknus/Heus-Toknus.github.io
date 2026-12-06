@@ -4,27 +4,136 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HeusTokenas</title>
-  <meta name="description" content="HeusTokenas。这里放着一些自己做的小东西。">
+  <meta name="description" content="HeusTokenas。这里放着一些自己做的小东西，以及五位非官方 AI 娘同人形象。">
   <link rel="canonical" href="https://heustokenas.cn/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="HeusTokenas">
+  <meta property="og:description" content="这里放着一些自己做的小东西。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heustokenas.cn/">
+  <meta property="og:locale" content="zh_CN">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
+  <div class="veil" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grain"></span>
+  </div>
+  <div class="spot" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="kicker">heustokenas.cn</p>
     <h1>HeusTokenas</h1>
     <p class="intro">这里放着一些自己做的小东西。</p>
-    <nav aria-label="链接">
-      <a href="https://github.com/HeusTokenas">
+    <nav class="links" aria-label="链接">
+      <a class="link" href="https://github.com/HeusTokenas">
         <span class="name">GitHub</span>
         <span class="hint">github.com/HeusTokenas</span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
-      <a href="https://github.com/Heus-Toknus/ruanfeng-yuanye">
+      <a class="link" href="https://github.com/Heus-Toknus/ruanfeng-yuanye">
         <span class="name">软风原野</span>
         <span class="hint">自己写的 Unity 草地小游戏</span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
     </nav>
+  </header>
+
+  <main>
+    <section class="cast" aria-labelledby="cast-title">
+      <div class="cast-head">
+        <p class="kicker">非官方同人</p>
+        <h2 id="cast-title">五位 AI 娘</h2>
+        <p class="lede">整身站在这片夜里。尾巴、翅膀和斧头都留在画面里。</p>
+      </div>
+      <p class="side-label" aria-hidden="true">同人陈列</p>
+      <ul class="lineup">
+        <li class="standee" style="--glow:#6eb6ff; --delay:0.05s; --bob:0s">
+          <figure>
+            <div class="standee-art">
+              <img src="/images/deepseek-chan.png" width="864" height="1152" alt="DeepSeek 鲸鱼娘：蓝发女仆装束，一手提起裙摆，身后一条深色鲸尾。" decoding="async">
+            </div>
+            <figcaption>
+              <span class="who">DeepSeek 鲸鱼娘</span>
+              <span class="epithet">提起裙摆的蓝发女仆</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="standee" style="--glow:#d7d2ff; --delay:0.14s; --bob:0.8s">
+          <figure>
+            <div class="standee-art">
+              <img src="/images/chatgpt-chan.png" width="864" height="1152" alt="ChatGPT 娘：白发白裙的龙女孩，头上有角，身后有翼和鳞尾，指尖旁浮着蓝色小云。" decoding="async">
+            </div>
+            <figcaption>
+              <span class="who">ChatGPT 娘</span>
+              <span class="epithet">白龙，身旁一朵小云</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="standee" style="--glow:#f0a05a; --delay:0.23s; --bob:1.5s">
+          <figure>
+            <div class="standee-art">
+              <img src="/images/claude-chan.png" width="864" height="1152" alt="Claude 娘：长橙发的少女，学者式衣裙，手里捧着一本厚书。" decoding="async">
+            </div>
+            <figcaption>
+              <span class="who">Claude 娘</span>
+              <span class="epithet">捧着书的橙发少女</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="standee" style="--glow:#e4c27a; --delay:0.32s; --bob:0.4s">
+          <figure>
+            <div class="standee-art">
+              <img src="/images/grok-chan.png" width="864" height="1152" alt="Grok 娘：金色双马尾的哥特少女，有蝙蝠翼，身侧是一柄黑金巨斧。" decoding="async">
+            </div>
+            <figcaption>
+              <span class="who">Grok 娘</span>
+              <span class="epithet">哥特双马尾，巨斧随身</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="standee" style="--glow:#b388ff; --delay:0.41s; --bob:1.1s">
+          <figure>
+            <div class="standee-art">
+              <img src="/images/gemini-chan.png" width="864" height="1152" alt="Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。" decoding="async">
+            </div>
+            <figcaption>
+              <span class="who">Gemini 娘</span>
+              <span class="epithet">星光猫娘，左右瞳色不同</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="scroll-hint">左右滑动，看全五位</p>
+    </section>
   </main>
+
+  <footer class="colophon">
+    <p class="credit">非官方同人形象，并非 DeepSeek、OpenAI、Anthropic、xAI 或 Google 的官方作品。设计脉络与社区拟人创作相关（ZipZipPipe）；DeepSeek 鲸鱼娘可追溯至上善无形 / 溟月。</p>
+  </footer>
+
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var root = document.documentElement;
+      var frame = 0;
+      var x = 0;
+      var y = 0;
+      document.addEventListener("pointermove", function (e) {
+        x = e.clientX;
+        y = e.clientY;
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+          root.style.setProperty("--mx", x + "px");
+          root.style.setProperty("--my", y + "px");
+          frame = 0;
+        });
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
