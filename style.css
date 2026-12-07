@@ -430,6 +430,8 @@ h2 {
 
 .standee figure {
   margin: 0;
+  background: transparent;
+  background-color: transparent;
 }
 
 .standee figcaption {
@@ -440,18 +442,37 @@ h2 {
 .who-open {
   display: block;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: 0;
   appearance: none;
-  background: none;
+  -webkit-appearance: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
-  line-height: inherit;
+  line-height: 1;
   text-align: inherit;
   text-shadow: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.standee-open {
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  line-height: 0;
+  overflow: visible;
+}
+
+.who-open {
+  line-height: inherit;
 }
 
 .standee-open:focus-visible {
@@ -473,6 +494,11 @@ h2 {
 .standee-art {
   display: block;
   position: relative;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  background: transparent;
+  background-color: transparent;
   animation: bob 7.5s ease-in-out infinite;
   animation-delay: var(--bob, 0s);
   transform-origin: center bottom;
@@ -514,6 +540,8 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
+  background: transparent;
+  background-color: transparent;
   filter: drop-shadow(0 22px 16px rgba(0, 0, 0, 0.46));
   user-select: none;
   -webkit-user-drag: none;
@@ -596,7 +624,11 @@ h2 {
   padding: 0;
   border: 1px solid var(--gold-dim);
   border-radius: 50%;
-  background: rgba(7, 6, 11, 0.35);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
   color: var(--gold);
   font: inherit;
   font-size: 1.2rem;
@@ -662,7 +694,9 @@ h2 {
   }
 
   .cast-controls button:hover:not([aria-disabled="true"]) {
-    background: rgba(224, 196, 138, 0.14);
+    background: transparent;
+    background-color: transparent;
+    border-color: var(--gold-bright);
     color: var(--gold-bright);
   }
 }
@@ -746,8 +780,9 @@ h2 {
   }
 
   .standee img {
-    width: auto;
-    max-width: 100%;
+    width: min(100%, calc(min(50vh, 500px) * 864 / 1152));
+    max-width: none;
+    height: auto;
     max-height: min(50vh, 500px);
     margin-inline: auto;
   }
@@ -804,8 +839,9 @@ h2 {
   }
 
   .standee img {
-    width: auto;
-    max-width: 100%;
+    width: min(100%, calc(min(46vh, 440px) * 864 / 1152));
+    max-width: none;
+    height: auto;
     max-height: min(46vh, 440px);
     margin-inline: auto;
   }
@@ -982,7 +1018,11 @@ h2 {
   padding: 0.38rem 0.9rem;
   border: 1px solid var(--gold-dim);
   border-radius: 999px;
-  background: rgba(7, 6, 11, 0.45);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
   color: var(--gold-bright);
   font: inherit;
   font-size: 0.92rem;
@@ -993,7 +1033,10 @@ h2 {
 
 .profile-close:hover,
 .profile-close:focus-visible {
-  background: rgba(224, 196, 138, 0.14);
+  background: transparent;
+  background-color: transparent;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
 }
 
 .profile-close:focus-visible {
@@ -1014,8 +1057,11 @@ h2 {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  width: 100%;
   min-width: 0;
   overflow: visible;
+  background: transparent;
+  background-color: transparent;
 }
 
 .profile-art::before {
@@ -1040,8 +1086,11 @@ h2 {
   height: auto;
   max-width: 100%;
   max-height: min(70vh, 640px);
+  flex: 0 0 auto;
   object-fit: contain;
   object-position: center bottom;
+  background: transparent;
+  background-color: transparent;
   filter: drop-shadow(0 22px 16px rgba(0, 0, 0, 0.46));
   user-select: none;
   -webkit-user-drag: none;
@@ -1134,7 +1183,11 @@ h2 {
   }
 
   .profile-art img {
+    width: min(100%, calc(min(50dvh, 460px) * 864 / 1152));
+    max-width: none;
+    height: auto;
     max-height: min(50dvh, 460px);
+    flex: 0 0 auto;
   }
 
   .profile-copy {
