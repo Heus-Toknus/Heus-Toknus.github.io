@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://heustokenas.cn/">
   <meta property="og:locale" content="zh_CN">
   <link rel="stylesheet" href="/style.css">
+  <script src="/cast-navigation.js" defer></script>
 </head>
 <body>
   <div class="veil" aria-hidden="true">
@@ -52,9 +53,14 @@
         <p class="kicker">我的助理</p>
         <h2 id="cast-title">五位助理</h2>
         <p class="lede">站在这片夜里的，是我手头这几位帮手。</p>
+        <div class="cast-controls" role="group" aria-label="切换助理" hidden>
+          <button type="button" aria-label="上一位助理" aria-controls="cast-lineup" data-prev>←</button>
+          <span class="cast-position" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="下一位助理" aria-controls="cast-lineup" data-next>→</button>
+        </div>
       </div>
       <p class="side-label" aria-hidden="true">人物介绍</p>
-      <ul class="lineup">
+      <ul class="lineup" id="cast-lineup">
         <li class="standee" style="--glow:#6eb6ff; --delay:0.05s; --bob:0s">
           <figure>
             <div class="standee-art">
