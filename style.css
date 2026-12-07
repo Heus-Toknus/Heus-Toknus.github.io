@@ -588,6 +588,23 @@ h2 {
   }
 }
 
+/* Desktop and mid-width: center the name only. Phone stays left-aligned. */
+@media (min-width: 721px) {
+  .hero {
+    max-width: none;
+  }
+
+  .hero::before {
+    left: calc(-0.12 * min(100%, 76rem));
+  }
+
+  .hero h1,
+  .hero .persona {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
 @media (max-width: 720px) {
   .links {
     grid-template-columns: 1fr;
