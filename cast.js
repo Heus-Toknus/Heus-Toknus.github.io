@@ -18,6 +18,7 @@
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phoneQuery = window.matchMedia("(max-width: 720px)");
   const panel = dialog.querySelector(".profile-panel");
+  const bar = dialog.querySelector(".profile-bar");
 
   let opener = null;
   let savedLeft = 0;
@@ -98,6 +99,24 @@
     });
   }
 
+  function syncSheet() {
+    const viewport = window.visualViewport;
+    if (!dialog.open || !phoneQuery.matches || !viewport) {
+      dialog.style.removeProperty("top");
+      dialog.style.removeProperty("height");
+      dialog.style.removeProperty("bottom");
+      return;
+    }
+    const height = viewport.height + "px";
+    if (dialog.style.bottom !== "auto") dialog.style.bottom = "auto";
+    if (dialog.style.height !== height) dialog.style.height = height;
+    const parsed = dialog.style.top === "" ? 0 : parseFloat(dialog.style.top);
+    const base = Number.isFinite(parsed) ? parsed : 0;
+    const delta = viewport.offsetTop - dialog.getBoundingClientRect().top;
+    if (Math.abs(delta) > 0.5) dialog.style.top = (base + delta) + "px";
+    else if (dialog.style.top === "") dialog.style.top = "0px";
+  }
+
   function openProfile(button) {
     const card = button.closest(".standee");
     if (!card) return;
@@ -115,15 +134,75 @@
     opener = button;
     savedLeft = lineup.scrollLeft;
     savedTop = window.scrollY;
+    panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
+    syncSheet();
     closeButton.focus({ preventScroll: true });
     restorePlace();
   }
 
+  let arm = null;
+  let suppressClick = false;
+
+  lineup.addEventListener("pointerdown", (event) => {
+    suppressClick = false;
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      arm = null;
+      return;
+    }
+    const button = event.target.closest(".standee-open, .who-open");
+    if (!button || !lineup.contains(button)) {
+      arm = null;
+      return;
+    }
+    arm = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      left: lineup.scrollLeft,
+      top: window.scrollY,
+      moved: false
+    };
+  }, { passive: true });
+
+  lineup.addEventListener("pointermove", (event) => {
+    if (!arm || event.pointerId !== arm.id || arm.moved) return;
+    if (Math.hypot(event.clientX - arm.x, event.clientY - arm.y) > 10) arm.moved = true;
+  }, { passive: true });
+
+  function noteScrollGesture(event) {
+    if (!arm || event.pointerId !== arm.id) return;
+    const scrolled = arm.moved
+      || Math.abs(lineup.scrollLeft - arm.left) > tolerance
+      || Math.abs(window.scrollY - arm.top) > tolerance;
+    arm = null;
+    if (!scrolled) return;
+    suppressClick = true;
+    setTimeout(() => {
+      suppressClick = false;
+    }, 400);
+  }
+
+  lineup.addEventListener("pointerup", noteScrollGesture, { passive: true });
+  lineup.addEventListener("pointercancel", (event) => {
+    if (!arm || event.pointerId !== arm.id) return;
+    arm = null;
+    suppressClick = true;
+    setTimeout(() => {
+      suppressClick = false;
+    }, 400);
+  });
+
   lineup.addEventListener("click", (event) => {
     const button = event.target.closest(".standee-open, .who-open");
-    if (!button || !lineup.contains(button)) return;
+    const skip = suppressClick;
+    suppressClick = false;
+    if (!button || !lineup.contains(button) || skip) return;
     openProfile(button);
+  });
+
+  closeButton.addEventListener("click", () => {
+    dialog.close();
   });
 
   dialog.addEventListener("click", (event) => {
@@ -148,36 +227,38 @@
 
   dialog.addEventListener("close", () => {
     cards.forEach((item) => setExpanded(item, false));
+    syncSheet();
     restorePlace();
     if (opener) opener.focus({ preventScroll: true });
     restorePlace();
     requestAnimationFrame(restorePlace);
   });
 
-  let touchStart = null;
-  panel.addEventListener("touchstart", (event) => {
-    if (!phoneQuery.matches || event.touches.length !== 1) return;
-    const touch = event.touches[0];
-    touchStart = {
-      id: touch.identifier,
-      x: touch.clientX,
-      y: touch.clientY,
-      top: panel.scrollTop
-    };
+  let drag = null;
+
+  bar.addEventListener("pointerdown", (event) => {
+    if (!phoneQuery.matches || !dialog.open) return;
+    if (event.target.closest(".profile-close")) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
   }, { passive: true });
 
-  panel.addEventListener("touchend", (event) => {
-    if (!touchStart) return;
-    const touch = [...event.changedTouches].find((item) => item.identifier === touchStart.id);
-    const start = touchStart;
-    touchStart = null;
-    if (!touch || start.top > 2) return;
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (dy > 72 && dy > Math.abs(dx) * 1.2) dialog.close();
+  bar.addEventListener("pointerup", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    drag = null;
+    if (dy > 56 && dy > Math.abs(dx) * 1.25) dialog.close();
   }, { passive: true });
 
-  panel.addEventListener("touchcancel", () => {
-    touchStart = null;
+  bar.addEventListener("pointercancel", (event) => {
+    if (drag && event.pointerId === drag.id) drag = null;
   });
+
+  if (window.visualViewport) {
+    visualViewport.addEventListener("resize", syncSheet);
+    visualViewport.addEventListener("scroll", syncSheet);
+  }
+  window.addEventListener("resize", syncSheet);
+  phoneQuery.addEventListener("change", syncSheet);
 })();
