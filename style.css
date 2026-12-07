@@ -536,6 +536,49 @@ h2 {
   letter-spacing: 0.22em;
 }
 
+.cast-controls {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  width: min(100%, 20rem);
+  margin-top: 0.9rem;
+  color: var(--gold-bright);
+}
+
+.cast-controls[hidden],
+.scroll-hint[hidden] {
+  display: none;
+}
+
+.cast-controls button {
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.cast-controls button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cast-controls button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.cast-position {
+  padding-inline: 0.4rem;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 .colophon {
   padding: 1.85rem clamp(1.25rem, 5vw, 5.5rem) clamp(2.5rem, 6vh, 4.5rem);
   max-width: 76rem;
@@ -645,10 +688,6 @@ h2 {
     max-width: none;
     box-sizing: border-box;
     padding-inline: 0.95rem;
-    scroll-snap-align: none;
-  }
-
-  .standee:nth-child(3n + 1) {
     scroll-snap-align: start;
   }
 
@@ -684,11 +723,6 @@ h2 {
     flex: 0 0 calc(100% - 1.25rem);
     max-width: 28rem;
     padding-inline: 0;
-    scroll-snap-align: center;
-  }
-
-  .standee:nth-child(3n + 1) {
-    scroll-snap-align: center;
   }
 
   .standee figcaption {
