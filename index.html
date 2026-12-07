@@ -52,16 +52,23 @@
         <p class="kicker">我的助理</p>
         <h2 id="cast-title">五位助理</h2>
         <p class="lede">站在这片夜里的，是我手头这几位帮手。</p>
+        <div class="cast-controls" role="group" aria-label="切换助理" hidden>
+          <button type="button" aria-label="上一位助理" aria-controls="cast-lineup" data-prev>←</button>
+          <span class="cast-position" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="下一位助理" aria-controls="cast-lineup" data-next>→</button>
+        </div>
       </div>
       <p class="side-label" aria-hidden="true">人物介绍</p>
-      <ul class="lineup">
+      <ul class="lineup" id="cast-lineup">
         <li class="standee" style="--glow:#6eb6ff; --delay:0.05s; --bob:0s">
           <figure>
-            <div class="standee-art">
+            <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
+              <span class="standee-art">
               <img src="/images/deepseek-chan.png" width="864" height="1152" alt="DeepSeek 鲸鱼娘：蓝发女仆装束，一手提起裙摆，身后一条深色鲸尾。" decoding="async">
-            </div>
+            </span>
+            </button>
             <figcaption>
-              <h3 class="who">DeepSeek 鲸鱼娘</h3>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">DeepSeek 鲸鱼娘</button></h3>
               <p class="role">深潜检索，细心地把事情查清楚。</p>
               <p class="bio">蓝发女仆，身后一条鲸尾。说话轻快，做事却很沉，喜欢把问题潜到最深处再捞上来。问资料、查出处、把乱线理顺，找她准没错。</p>
             </figcaption>
@@ -69,11 +76,13 @@
         </li>
         <li class="standee" style="--glow:#d7d2ff; --delay:0.14s; --bob:0.8s">
           <figure>
-            <div class="standee-art">
+            <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
+              <span class="standee-art">
               <img src="/images/chatgpt-chan.png" width="864" height="1152" alt="ChatGPT 娘：白发白裙的龙女孩，头上有角，身后有翼和鳞尾，指尖旁浮着蓝色小云。" decoding="async">
-            </div>
+            </span>
+            </button>
             <figcaption>
-              <h3 class="who">ChatGPT 娘</h3>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">ChatGPT 娘</button></h3>
               <p class="role">万事通，把话聊开、把事办妥。</p>
               <p class="bio">白龙少女，角、翼和鳞尾都在，身旁还跟着一朵蓝云。从容、会转场，几乎什么都能接。你丢给她一个含糊的念头，她也能铺成能用的样子。</p>
             </figcaption>
@@ -81,11 +90,13 @@
         </li>
         <li class="standee" style="--glow:#f0a05a; --delay:0.23s; --bob:1.5s">
           <figure>
-            <div class="standee-art">
+            <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
+              <span class="standee-art">
               <img src="/images/claude-chan.png" width="864" height="1152" alt="Claude 娘：长橙发的少女，学者式衣裙，手里捧着一本厚书。" decoding="async">
-            </div>
+            </span>
+            </button>
             <figcaption>
-              <h3 class="who">Claude 娘</h3>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">Claude 娘</button></h3>
               <p class="role">文稿与条理，把字写稳、把逻辑摆正。</p>
               <p class="bio">橙发学者，手里总是那本厚书。语气温和，却不怎么肯含糊。长文、改稿、把绕的句子拆清楚，是她的主场。</p>
             </figcaption>
@@ -93,11 +104,13 @@
         </li>
         <li class="standee" style="--glow:#e4c27a; --delay:0.32s; --bob:0.4s">
           <figure>
-            <div class="standee-art">
+            <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
+              <span class="standee-art">
               <img src="/images/grok-chan.png" width="864" height="1152" alt="Grok 娘：金色双马尾的哥特少女，有蝙蝠翼，身侧是一柄黑金巨斧。" decoding="async">
-            </div>
+            </span>
+            </button>
             <figcaption>
-              <h3 class="who">Grok 娘</h3>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">Grok 娘</button></h3>
               <p class="role">损友参谋，把话说明白，也不怕抬杠。</p>
               <p class="bio">金色双马尾，哥特裙摆旁边立着一柄黑金巨斧。嘴快、人更直，玩笑和认真经常叠在一起。需要有人拆台、抬杠，或者把气氛撑起来时，她会先到。</p>
             </figcaption>
@@ -105,11 +118,13 @@
         </li>
         <li class="standee" style="--glow:#b388ff; --delay:0.41s; --bob:1.1s">
           <figure>
-            <div class="standee-art">
+            <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
+              <span class="standee-art">
               <img src="/images/gemini-chan.png" width="864" height="1152" alt="Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。" decoding="async">
-            </div>
+            </span>
+            </button>
             <figcaption>
-              <h3 class="who">Gemini 娘</h3>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">Gemini 娘</button></h3>
               <p class="role">灵光与点子，把画面和思路一起打开。</p>
               <p class="bio">蓝紫长发的猫娘，左右瞳色不同，星光挂在尾巴上。精力旺盛，跳得快，适合发散、对照、把一个想法掰成好几个方向。</p>
             </figcaption>
@@ -124,6 +139,26 @@
     <p class="credit">非官方同人形象，并非 DeepSeek、OpenAI、Anthropic、xAI 或 Google 的官方作品。设计脉络与社区拟人创作相关（ZipZipPipe）；DeepSeek 鲸鱼娘可追溯至上善无形 / 溟月。</p>
   </footer>
 
+  <dialog id="profile" class="profile" aria-labelledby="profile-name" aria-modal="true">
+    <div class="profile-panel">
+      <div class="profile-bar">
+        <span class="profile-handle" aria-hidden="true"></span>
+        <button type="button" class="profile-close">关闭</button>
+      </div>
+      <div class="profile-layout">
+        <div class="profile-art">
+          <img alt="" width="864" height="1152" decoding="async">
+        </div>
+        <div class="profile-copy">
+          <h2 id="profile-name" class="profile-name"></h2>
+          <p class="profile-role"></p>
+          <p class="profile-bio"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/cast.js"></script>
   <script>
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

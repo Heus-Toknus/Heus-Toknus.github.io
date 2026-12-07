@@ -436,7 +436,42 @@ h2 {
   padding: 0 0.15rem 0.35rem;
 }
 
+.standee-open,
+.who-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+.standee-open:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+
+.who-open:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.who-open:hover,
+.who-open:focus-visible {
+  color: var(--gold-bright);
+}
+
 .standee-art {
+  display: block;
   position: relative;
   animation: bob 7.5s ease-in-out infinite;
   animation-delay: var(--bob, 0s);
@@ -536,6 +571,59 @@ h2 {
   letter-spacing: 0.22em;
 }
 
+.cast-controls {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  width: min(100%, 28rem);
+  margin-top: 0.9rem;
+  color: var(--gold-bright);
+}
+
+.cast-controls[hidden],
+.scroll-hint[hidden] {
+  display: none;
+}
+
+.cast-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  background: rgba(7, 6, 11, 0.35);
+  color: var(--gold);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cast-controls button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cast-controls button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.cast-position {
+  min-width: 0;
+  padding-inline: 0.25rem;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .colophon {
   padding: 1.85rem clamp(1.25rem, 5vw, 5.5rem) clamp(2.5rem, 6vh, 4.5rem);
   max-width: 76rem;
@@ -571,6 +659,11 @@ h2 {
   .lineup:has(.standee:hover) .standee:not(:hover) .standee-art {
     filter: brightness(0.58) saturate(0.82);
     transition: filter 0.45s ease;
+  }
+
+  .cast-controls button:hover:not([aria-disabled="true"]) {
+    background: rgba(224, 196, 138, 0.14);
+    color: var(--gold-bright);
   }
 }
 
@@ -618,6 +711,10 @@ h2 {
   .persona {
     letter-spacing: 0.2em;
   }
+
+  .cast-position {
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 1720px) {
@@ -645,10 +742,6 @@ h2 {
     max-width: none;
     box-sizing: border-box;
     padding-inline: 0.95rem;
-    scroll-snap-align: none;
-  }
-
-  .standee:nth-child(3n + 1) {
     scroll-snap-align: start;
   }
 
@@ -684,11 +777,12 @@ h2 {
     flex: 0 0 calc(100% - 1.25rem);
     max-width: 28rem;
     padding-inline: 0;
-    scroll-snap-align: center;
+    scroll-snap-align: start;
   }
 
-  .standee:nth-child(3n + 1) {
-    scroll-snap-align: center;
+  .cast-controls {
+    width: 100%;
+    max-width: none;
   }
 
   .standee figcaption {
@@ -796,9 +890,14 @@ h2 {
   .standee-art,
   .arrow,
   .standee-art::before,
-  .link::before {
+  .link::before,
+  .profile-panel {
     transition: none !important;
     transform: none !important;
+  }
+
+  .profile[open] .profile-panel {
+    animation: none !important;
   }
 }
 
@@ -811,5 +910,256 @@ h2 {
   .persona {
     font-size: 1.2rem;
     letter-spacing: 0.12em;
+  }
+
+  .cast-position {
+    font-size: 0.82rem;
+  }
+}
+
+.profile {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+}
+
+.profile::backdrop {
+  background: rgba(5, 4, 8, 0.88);
+}
+
+.profile-panel {
+  position: relative;
+  width: min(58rem, calc(100vw - 3rem));
+  max-height: min(92dvh, 52rem);
+  overflow: auto;
+  border: 1px solid rgba(224, 196, 138, 0.42);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(520px 280px at 18% 0%, rgba(224, 196, 138, 0.16), transparent 62%),
+    linear-gradient(180deg, #16131c 0%, #100e16 42%, #0c0b10 100%);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.58),
+    0 0 42px rgba(224, 196, 138, 0.08);
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.profile[open] .profile-panel {
+  animation: profile-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-bar {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.75rem 0.85rem 0.35rem;
+  background: linear-gradient(180deg, rgba(16, 14, 22, 0.96), rgba(16, 14, 22, 0.88) 70%, transparent);
+  touch-action: none;
+}
+
+.profile-handle {
+  display: none;
+  grid-column: 2;
+  justify-self: center;
+  width: 2.6rem;
+  height: 0.28rem;
+  border-radius: 99px;
+  background: rgba(224, 196, 138, 0.55);
+}
+
+.profile-close {
+  grid-column: 3;
+  justify-self: end;
+  margin: 0;
+  padding: 0.38rem 0.9rem;
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  background: rgba(7, 6, 11, 0.45);
+  color: var(--gold-bright);
+  font: inherit;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.profile-close:hover,
+.profile-close:focus-visible {
+  background: rgba(224, 196, 138, 0.14);
+}
+
+.profile-close:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.86fr) minmax(0, 1.14fr);
+  gap: 0.35rem 1.1rem;
+  align-items: center;
+  padding: 0.15rem 1.35rem 1.45rem;
+}
+
+.profile-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible;
+}
+
+.profile-art::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 16%;
+  right: 16%;
+  bottom: 1%;
+  height: 18%;
+  background: radial-gradient(ellipse at center, var(--glow, rgba(224, 196, 138, 0.75)), transparent 68%);
+  filter: blur(16px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.profile-art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(70vh, 640px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 22px 16px rgba(0, 0, 0, 0.46));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.profile-copy {
+  min-width: 0;
+  max-height: min(68vh, 640px);
+  overflow: auto;
+  padding: 0.35rem 0.2rem 0.2rem 0.15rem;
+}
+
+.profile-name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 18px rgba(224, 196, 138, 0.28),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.profile-name::after {
+  content: "";
+  display: block;
+  width: min(8.5rem, 46%);
+  height: 1px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, rgba(243, 220, 168, 0.9), rgba(224, 196, 138, 0.2));
+  box-shadow: 0 0 12px rgba(224, 196, 138, 0.35);
+}
+
+.profile-role {
+  margin: 0.85rem 0 0;
+  color: var(--gold);
+  font-size: 1.02rem;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.profile-bio {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  text-align: left;
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .profile {
+    display: flex;
+    align-items: flex-end;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .profile-panel {
+    width: 100%;
+    min-height: calc(100dvh - 0.65rem);
+    max-height: calc(100dvh - 0.65rem);
+    border-radius: 1.15rem 1.15rem 0 0;
+    border-bottom: 0;
+  }
+
+  .profile[open] .profile-panel {
+    animation-name: sheet-up;
+  }
+
+  .profile-handle {
+    display: block;
+  }
+
+  .profile-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 1.15rem 1.5rem;
+  }
+
+  .profile-art img {
+    max-height: min(50dvh, 460px);
+  }
+
+  .profile-copy {
+    max-height: none;
+    overflow: visible;
+    padding: 0.2rem 0.15rem 0;
+  }
+}
+
+@keyframes profile-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(18%);
+  }
+  to {
+    transform: none;
   }
 }
