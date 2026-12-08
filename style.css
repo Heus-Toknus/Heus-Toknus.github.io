@@ -9,8 +9,6 @@
   --gold-dim: rgba(224, 196, 138, 0.55);
   --display: "Palatino Linotype", Palatino, "Iowan Old Style", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Times New Roman", serif;
   --text: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --mx: 50%;
-  --my: 18%;
   color-scheme: dark;
 }
 
@@ -133,9 +131,24 @@ body {
 
 .spot {
   z-index: 2;
+  overflow: hidden;
+  contain: paint;
+  container-type: size;
+}
+
+/* Gradient is rasterized once. Pointer tracking only translates this layer. */
+.spot-core {
+  position: absolute;
+  left: -320px;
+  top: -320px;
+  width: 640px;
+  height: 640px;
   background:
-    radial-gradient(680px circle at var(--mx) var(--my), rgba(224, 196, 138, 0.07), transparent 46%),
-    radial-gradient(260px circle at var(--mx) var(--my), rgba(246, 241, 231, 0.045), transparent 54%);
+    radial-gradient(680px circle at center, rgba(224, 196, 138, 0.07), transparent 46%),
+    radial-gradient(260px circle at center, rgba(246, 241, 231, 0.045), transparent 54%);
+  transform: translate3d(50vw, 18vh, 0);
+  transform: translate3d(50cqw, 18cqh, 0);
+  will-change: transform;
 }
 
 .hero,

@@ -25,7 +25,7 @@
     <span class="orb orb-c"></span>
     <span class="grain"></span>
   </div>
-  <div class="spot" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"><span class="spot-core"></span></div>
 
   <header class="hero">
     <p class="kicker">heustokenas.cn</p>
@@ -162,7 +162,8 @@
   <script>
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var root = document.documentElement;
+      var glow = document.querySelector(".spot-core");
+      if (!glow) return;
       var frame = 0;
       var x = 0;
       var y = 0;
@@ -171,8 +172,7 @@
         y = e.clientY;
         if (frame) return;
         frame = requestAnimationFrame(function () {
-          root.style.setProperty("--mx", x + "px");
-          root.style.setProperty("--my", y + "px");
+          glow.style.transform = "translate3d(" + x + "px," + y + "px,0)";
           frame = 0;
         });
       }, { passive: true });
