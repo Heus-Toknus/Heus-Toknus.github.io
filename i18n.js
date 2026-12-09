@@ -1,0 +1,140 @@
+(() => {
+  const KEY = "heustokenas.lang";
+  const strings = {
+    zh: {
+      metaDescription: "HeusTokenas。这里放着一些自己做的小东西，以及五位我的助理——非官方同人形象。",
+      ogDescription: "这里放着一些自己做的小东西，以及五位我的助理。",
+      locale: "zh_CN",
+      htmlLang: "zh-Hans",
+      langLabel: "语言",
+      navLabel: "链接",
+      gameHint: "自己写的 Unity 草地小游戏",
+      castKicker: "我的助理",
+      castTitle: "五位助理",
+      lede: "站在这片夜里的，是我手头这几位帮手。",
+      controlsLabel: "切换助理",
+      prevLabel: "上一位助理",
+      nextLabel: "下一位助理",
+      sideLabel: "人物介绍",
+      scrollHint: "左右滑动，读五位助理",
+      close: "关闭",
+      intro: "这里放着一些自己做的小东西。",
+      credit: "非官方同人形象，并非 DeepSeek、OpenAI、Anthropic、xAI 或 Google 的官方作品。设计脉络与社区拟人创作相关（ZipZipPipe）；DeepSeek 鲸鱼娘可追溯至上善无形 / 溟月。",
+      name1: "DeepSeek 鲸鱼娘",
+      role1: "深潜检索，细心地把事情查清楚。",
+      bio1: "蓝发女仆，身后一条鲸尾。说话轻快，做事却很沉，喜欢把问题潜到最深处再捞上来。问资料、查出处、把乱线理顺，找她准没错。",
+      alt1: "DeepSeek 鲸鱼娘：蓝发女仆装束，一手提起裙摆，身后一条深色鲸尾。",
+      name2: "ChatGPT 娘",
+      role2: "万事通，把话聊开、把事办妥。",
+      bio2: "白龙少女，角、翼和鳞尾都在，身旁还跟着一朵蓝云。从容、会转场，几乎什么都能接。你丢给她一个含糊的念头，她也能铺成能用的样子。",
+      alt2: "ChatGPT 娘：白发白裙的龙女孩，头上有角，身后有翼和鳞尾，指尖旁浮着蓝色小云。",
+      name3: "Claude 娘",
+      role3: "文稿与条理，把字写稳、把逻辑摆正。",
+      bio3: "橙发学者，手里总是那本厚书。语气温和，却不怎么肯含糊。长文、改稿、把绕的句子拆清楚，是她的主场。",
+      alt3: "Claude 娘：长橙发的少女，学者式衣裙，手里捧着一本厚书。",
+      name4: "Grok 娘",
+      role4: "损友参谋，把话说明白，也不怕抬杠。",
+      bio4: "金色双马尾，哥特裙摆旁边立着一柄黑金巨斧。嘴快、人更直，玩笑和认真经常叠在一起。需要有人拆台、抬杠，或者把气氛撑起来时，她会先到。",
+      alt4: "Grok 娘：金色双马尾的哥特少女，有蝙蝠翼，身侧是一柄黑金巨斧。",
+      name5: "Gemini 娘",
+      role5: "灵光与点子，把画面和思路一起打开。",
+      bio5: "蓝紫长发的猫娘，左右瞳色不同，星光挂在尾巴上。精力旺盛，跳得快，适合发散、对照、把一个想法掰成好几个方向。",
+      alt5: "Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。"
+    },
+    en: {
+      metaDescription: "HeusTokenas. A few small things I made, and five assistants of mine — unofficial fan depictions.",
+      ogDescription: "A few small things I made, and five assistants of mine.",
+      locale: "en_US",
+      htmlLang: "en",
+      langLabel: "Language",
+      navLabel: "Links",
+      gameHint: "A small Unity grass game I wrote.",
+      castKicker: "My assistants",
+      castTitle: "Five assistants",
+      lede: "Standing in this night are the helpers I keep close.",
+      controlsLabel: "Switch assistant",
+      prevLabel: "Previous assistant",
+      nextLabel: "Next assistant",
+      sideLabel: "Profiles",
+      scrollHint: "Swipe sideways to read all five",
+      close: "Close",
+      intro: "A few small things I made.",
+      credit: "Unofficial fan depictions, not official works by DeepSeek, OpenAI, Anthropic, xAI, or Google. The design lineage relates to community personifications (ZipZipPipe); the DeepSeek whale traces back to 上善无形 / 溟月.",
+      name1: "DeepSeek Whale",
+      role1: "Deep retrieval. She takes the care to get it clear.",
+      bio1: "A blue-haired maid with a whale tail. She speaks lightly and works with weight, and she likes to dive a question to the bottom before bringing it back up. For sources, citations, and tangled threads, she is the one to ask.",
+      alt1: "DeepSeek the whale: a blue-haired maid, one hand lifting her skirt, a dark whale tail behind her.",
+      name2: "ChatGPT",
+      role2: "A generalist. She opens the conversation and gets the thing done.",
+      bio2: "A white dragon girl, horns, wings, and a scaled tail all in place, a blue cloud beside her. Unhurried, good at turning the conversation, able to take almost anything. Give her a vague thought and she will lay it out into something usable.",
+      alt2: "ChatGPT: a white-haired dragon girl in a white dress, with horns, wings, and a scaled tail, and a small blue cloud by her fingers.",
+      name3: "Claude",
+      role3: "Prose and order. She steadies the words and sets the logic straight.",
+      bio3: "An orange-haired scholar, that thick book always in her hands. Her tone is gentle, and she rarely lets a point stay vague. Long pieces, revision, and sentences that need taking apart are her ground.",
+      alt3: "Claude: a girl with long orange hair in a scholar's dress, holding a thick book.",
+      name4: "Grok",
+      role4: "A sharp friend at your elbow. She says it plainly, and she will argue.",
+      bio4: "Golden twin-tails, and a black-and-gold great axe beside the gothic skirt. Quick to speak, even more direct; a joke and a serious point often land together. When someone needs to pull the rug, pick the fight, or hold the room up, she gets there first.",
+      alt4: "Grok: a gothic girl with golden twin-tails, bat wings, and a black-and-gold great axe at her side.",
+      name5: "Gemini",
+      role5: "Flashes and ideas. She opens the picture and the thought together.",
+      bio5: "A blue-violet cat girl with mismatched eyes, starlight on her tail. Full of energy, quick to leap; suited to branching out, comparing, and splitting one idea into several directions.",
+      alt5: "Gemini: a cat girl with long blue-violet hair, mismatched eyes, and starlight on her clothes and tail."
+    }
+  };
+
+  const group = document.querySelector(".lang");
+  if (!group) return;
+
+  let current = "zh";
+
+  function saved() {
+    try {
+      const value = localStorage.getItem(KEY);
+      return value === "en" || value === "zh" ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function apply(lang, remember) {
+    const pack = strings[lang] || strings.zh;
+    current = pack === strings.en ? "en" : "zh";
+    document.documentElement.lang = pack.htmlLang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const value = pack[el.getAttribute("data-i18n")];
+      if (value == null) return;
+      const attr = el.getAttribute("data-i18n-attr");
+      if (attr) el.setAttribute(attr, value);
+      else el.textContent = value;
+    });
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", pack.metaDescription);
+    const og = document.querySelector('meta[property="og:description"]');
+    if (og) og.setAttribute("content", pack.ogDescription);
+    const locale = document.querySelector('meta[property="og:locale"]');
+    if (locale) locale.setAttribute("content", pack.locale);
+    group.setAttribute("aria-label", pack.langLabel);
+    group.querySelectorAll("[data-lang]").forEach((button) => {
+      button.setAttribute("aria-pressed", button.getAttribute("data-lang") === current ? "true" : "false");
+    });
+    if (remember) {
+      try {
+        localStorage.setItem(KEY, current);
+      } catch (error) {}
+    }
+    document.dispatchEvent(new CustomEvent("site-lang", { detail: { lang: current } }));
+  }
+
+  group.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-lang]");
+    if (!button || !group.contains(button)) return;
+    const lang = button.getAttribute("data-lang");
+    if (lang !== "zh" && lang !== "en") return;
+    if (lang === current) return;
+    apply(lang, true);
+  });
+
+  const initial = saved();
+  if (initial === "en") apply("en", false);
+})();

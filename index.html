@@ -28,19 +28,26 @@
   <div class="spot" aria-hidden="true"><span class="spot-core"></span></div>
 
   <header class="hero">
-    <p class="kicker">heustokenas.cn</p>
+    <div class="mast">
+      <p class="kicker">heustokenas.cn</p>
+      <div class="lang" role="group" aria-label="语言">
+        <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hans">中文</button>
+        <span class="lang-sep" aria-hidden="true"></span>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
     <h1 lang="en">HeusTokenas</h1>
-    <p class="persona">黑厄斯-托克纳斯</p>
-    <p class="intro">这里放着一些自己做的小东西。</p>
-    <nav class="links" aria-label="链接">
+    <p class="persona" lang="zh-Hans">黑厄斯-托克纳斯</p>
+    <p class="intro" data-i18n="intro">这里放着一些自己做的小东西。</p>
+    <nav class="links" aria-label="链接" data-i18n="navLabel" data-i18n-attr="aria-label">
       <a class="link" href="https://github.com/HeusTokenas">
         <span class="name">GitHub</span>
         <span class="hint">github.com/HeusTokenas</span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="link" href="https://github.com/Heus-Toknus/ruanfeng-yuanye">
-        <span class="name">软风原野</span>
-        <span class="hint">自己写的 Unity 草地小游戏</span>
+        <span class="name" lang="zh-Hans">软风原野</span>
+        <span class="hint" data-i18n="gameHint">自己写的 Unity 草地小游戏</span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
     </nav>
@@ -49,28 +56,28 @@
   <main>
     <section class="cast" aria-labelledby="cast-title">
       <div class="cast-head">
-        <p class="kicker">我的助理</p>
-        <h2 id="cast-title">五位助理</h2>
-        <p class="lede">站在这片夜里的，是我手头这几位帮手。</p>
-        <div class="cast-controls" role="group" aria-label="切换助理" hidden>
-          <button type="button" aria-label="上一位助理" aria-controls="cast-lineup" data-prev>←</button>
+        <p class="kicker" data-i18n="castKicker">我的助理</p>
+        <h2 id="cast-title" data-i18n="castTitle">五位助理</h2>
+        <p class="lede" data-i18n="lede">站在这片夜里的，是我手头这几位帮手。</p>
+        <div class="cast-controls" role="group" aria-label="切换助理" data-i18n="controlsLabel" data-i18n-attr="aria-label" hidden>
+          <button type="button" aria-label="上一位助理" data-i18n="prevLabel" data-i18n-attr="aria-label" aria-controls="cast-lineup" data-prev>←</button>
           <span class="cast-position" aria-live="polite" aria-atomic="true"></span>
-          <button type="button" aria-label="下一位助理" aria-controls="cast-lineup" data-next>→</button>
+          <button type="button" aria-label="下一位助理" data-i18n="nextLabel" data-i18n-attr="aria-label" aria-controls="cast-lineup" data-next>→</button>
         </div>
       </div>
-      <p class="side-label" aria-hidden="true">人物介绍</p>
+      <p class="side-label" aria-hidden="true" data-i18n="sideLabel">人物介绍</p>
       <ul class="lineup" id="cast-lineup">
         <li class="standee" style="--glow:#6eb6ff; --delay:0.05s; --bob:0s">
           <figure>
             <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
               <span class="standee-art">
-              <img src="/images/deepseek-chan.png" width="864" height="1152" alt="DeepSeek 鲸鱼娘：蓝发女仆装束，一手提起裙摆，身后一条深色鲸尾。" decoding="async">
+              <img src="/images/deepseek-chan.png" width="864" height="1152" alt="DeepSeek 鲸鱼娘：蓝发女仆装束，一手提起裙摆，身后一条深色鲸尾。" data-i18n="alt1" data-i18n-attr="alt" decoding="async">
             </span>
             </button>
             <figcaption>
-              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">DeepSeek 鲸鱼娘</button></h3>
-              <p class="role">深潜检索，细心地把事情查清楚。</p>
-              <p class="bio">蓝发女仆，身后一条鲸尾。说话轻快，做事却很沉，喜欢把问题潜到最深处再捞上来。问资料、查出处、把乱线理顺，找她准没错。</p>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false" data-i18n="name1">DeepSeek 鲸鱼娘</button></h3>
+              <p class="role" data-i18n="role1">深潜检索，细心地把事情查清楚。</p>
+              <p class="bio" data-i18n="bio1">蓝发女仆，身后一条鲸尾。说话轻快，做事却很沉，喜欢把问题潜到最深处再捞上来。问资料、查出处、把乱线理顺，找她准没错。</p>
             </figcaption>
           </figure>
         </li>
@@ -78,13 +85,13 @@
           <figure>
             <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
               <span class="standee-art">
-              <img src="/images/chatgpt-chan.png" width="864" height="1152" alt="ChatGPT 娘：白发白裙的龙女孩，头上有角，身后有翼和鳞尾，指尖旁浮着蓝色小云。" decoding="async">
+              <img src="/images/chatgpt-chan.png" width="864" height="1152" alt="ChatGPT 娘：白发白裙的龙女孩，头上有角，身后有翼和鳞尾，指尖旁浮着蓝色小云。" data-i18n="alt2" data-i18n-attr="alt" decoding="async">
             </span>
             </button>
             <figcaption>
-              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">ChatGPT 娘</button></h3>
-              <p class="role">万事通，把话聊开、把事办妥。</p>
-              <p class="bio">白龙少女，角、翼和鳞尾都在，身旁还跟着一朵蓝云。从容、会转场，几乎什么都能接。你丢给她一个含糊的念头，她也能铺成能用的样子。</p>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false" data-i18n="name2">ChatGPT 娘</button></h3>
+              <p class="role" data-i18n="role2">万事通，把话聊开、把事办妥。</p>
+              <p class="bio" data-i18n="bio2">白龙少女，角、翼和鳞尾都在，身旁还跟着一朵蓝云。从容、会转场，几乎什么都能接。你丢给她一个含糊的念头，她也能铺成能用的样子。</p>
             </figcaption>
           </figure>
         </li>
@@ -92,13 +99,13 @@
           <figure>
             <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
               <span class="standee-art">
-              <img src="/images/claude-chan.png" width="864" height="1152" alt="Claude 娘：长橙发的少女，学者式衣裙，手里捧着一本厚书。" decoding="async">
+              <img src="/images/claude-chan.png" width="864" height="1152" alt="Claude 娘：长橙发的少女，学者式衣裙，手里捧着一本厚书。" data-i18n="alt3" data-i18n-attr="alt" decoding="async">
             </span>
             </button>
             <figcaption>
-              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">Claude 娘</button></h3>
-              <p class="role">文稿与条理，把字写稳、把逻辑摆正。</p>
-              <p class="bio">橙发学者，手里总是那本厚书。语气温和，却不怎么肯含糊。长文、改稿、把绕的句子拆清楚，是她的主场。</p>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false" data-i18n="name3">Claude 娘</button></h3>
+              <p class="role" data-i18n="role3">文稿与条理，把字写稳、把逻辑摆正。</p>
+              <p class="bio" data-i18n="bio3">橙发学者，手里总是那本厚书。语气温和，却不怎么肯含糊。长文、改稿、把绕的句子拆清楚，是她的主场。</p>
             </figcaption>
           </figure>
         </li>
@@ -106,13 +113,13 @@
           <figure>
             <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
               <span class="standee-art">
-              <img src="/images/grok-chan.png" width="864" height="1152" alt="Grok 娘：金色双马尾的哥特少女，有蝙蝠翼，身侧是一柄黑金巨斧。" decoding="async">
+              <img src="/images/grok-chan.png" width="864" height="1152" alt="Grok 娘：金色双马尾的哥特少女，有蝙蝠翼，身侧是一柄黑金巨斧。" data-i18n="alt4" data-i18n-attr="alt" decoding="async">
             </span>
             </button>
             <figcaption>
-              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">Grok 娘</button></h3>
-              <p class="role">损友参谋，把话说明白，也不怕抬杠。</p>
-              <p class="bio">金色双马尾，哥特裙摆旁边立着一柄黑金巨斧。嘴快、人更直，玩笑和认真经常叠在一起。需要有人拆台、抬杠，或者把气氛撑起来时，她会先到。</p>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false" data-i18n="name4">Grok 娘</button></h3>
+              <p class="role" data-i18n="role4">损友参谋，把话说明白，也不怕抬杠。</p>
+              <p class="bio" data-i18n="bio4">金色双马尾，哥特裙摆旁边立着一柄黑金巨斧。嘴快、人更直，玩笑和认真经常叠在一起。需要有人拆台、抬杠，或者把气氛撑起来时，她会先到。</p>
             </figcaption>
           </figure>
         </li>
@@ -120,30 +127,30 @@
           <figure>
             <button type="button" class="standee-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">
               <span class="standee-art">
-              <img src="/images/gemini-chan.png" width="864" height="1152" alt="Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。" decoding="async">
+              <img src="/images/gemini-chan.png" width="864" height="1152" alt="Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。" data-i18n="alt5" data-i18n-attr="alt" decoding="async">
             </span>
             </button>
             <figcaption>
-              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false">Gemini 娘</button></h3>
-              <p class="role">灵光与点子，把画面和思路一起打开。</p>
-              <p class="bio">蓝紫长发的猫娘，左右瞳色不同，星光挂在尾巴上。精力旺盛，跳得快，适合发散、对照、把一个想法掰成好几个方向。</p>
+              <h3 class="who"><button type="button" class="who-open" aria-haspopup="dialog" aria-controls="profile" aria-expanded="false" data-i18n="name5">Gemini 娘</button></h3>
+              <p class="role" data-i18n="role5">灵光与点子，把画面和思路一起打开。</p>
+              <p class="bio" data-i18n="bio5">蓝紫长发的猫娘，左右瞳色不同，星光挂在尾巴上。精力旺盛，跳得快，适合发散、对照、把一个想法掰成好几个方向。</p>
             </figcaption>
           </figure>
         </li>
       </ul>
-      <p class="scroll-hint">左右滑动，读五位助理</p>
+      <p class="scroll-hint" data-i18n="scrollHint">左右滑动，读五位助理</p>
     </section>
   </main>
 
   <footer class="colophon">
-    <p class="credit">非官方同人形象，并非 DeepSeek、OpenAI、Anthropic、xAI 或 Google 的官方作品。设计脉络与社区拟人创作相关（ZipZipPipe）；DeepSeek 鲸鱼娘可追溯至上善无形 / 溟月。</p>
+    <p class="credit" data-i18n="credit">非官方同人形象，并非 DeepSeek、OpenAI、Anthropic、xAI 或 Google 的官方作品。设计脉络与社区拟人创作相关（ZipZipPipe）；DeepSeek 鲸鱼娘可追溯至上善无形 / 溟月。</p>
   </footer>
 
   <dialog id="profile" class="profile" aria-labelledby="profile-name" aria-modal="true">
     <div class="profile-panel">
       <div class="profile-bar">
         <span class="profile-handle" aria-hidden="true"></span>
-        <button type="button" class="profile-close">关闭</button>
+        <button type="button" class="profile-close" data-i18n="close">关闭</button>
       </div>
       <div class="profile-layout">
         <div class="profile-art">
@@ -159,6 +166,7 @@
   </dialog>
 
   <script src="/cast.js"></script>
+  <script src="/i18n.js"></script>
   <script>
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
