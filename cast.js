@@ -225,6 +225,19 @@
     }
   });
 
+  document.addEventListener("site-lang", () => {
+    update();
+    if (!dialog.open) return;
+    const expanded = lineup.querySelector(".standee-open[aria-expanded='true']");
+    const card = expanded && expanded.closest(".standee");
+    if (!card) return;
+    const img = card.querySelector("img");
+    portrait.alt = img.getAttribute("alt") || "";
+    nameEl.textContent = card.querySelector(".who").textContent.trim();
+    roleEl.textContent = card.querySelector(".role").textContent.trim();
+    bioEl.textContent = card.querySelector(".bio").textContent.trim();
+  });
+
   dialog.addEventListener("close", () => {
     cards.forEach((item) => setExpanded(item, false));
     syncSheet();

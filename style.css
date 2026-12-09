@@ -176,7 +176,7 @@ main,
   animation: breathe 8.5s ease-in-out infinite;
 }
 
-.hero .kicker,
+.hero .mast,
 .hero h1,
 .hero .persona,
 .hero .intro,
@@ -185,7 +185,7 @@ main,
   animation: rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero .kicker {
+.hero .mast {
   animation-delay: 0.04s;
 }
 
@@ -207,6 +207,62 @@ main,
 
 .cast-head {
   animation-delay: 0.24s;
+}
+
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 0.85rem;
+}
+
+.mast .kicker {
+  margin: 0;
+}
+
+.lang {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  color: var(--faint);
+  font-family: var(--text);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.lang button {
+  margin: 0;
+  min-width: 2.5rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.45rem;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed="true"] {
+  color: var(--gold-bright);
+}
+
+.lang button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.lang-sep {
+  width: 1px;
+  height: 0.85rem;
+  background: var(--gold-dim);
 }
 
 .kicker {
@@ -286,6 +342,20 @@ h1 {
   color: var(--muted);
   font-size: 1.15rem;
   line-height: 1.7;
+}
+
+html[lang="en"] .intro {
+  max-width: 24em;
+}
+
+html[lang="en"] .role,
+html[lang="en"] .bio,
+html[lang="en"] .profile-role,
+html[lang="en"] .profile-bio,
+html[lang="en"] .lede,
+html[lang="en"] .credit {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .links {
@@ -712,6 +782,14 @@ h2 {
     border-color: var(--gold-bright);
     color: var(--gold-bright);
   }
+
+  .lang button:hover {
+    color: var(--gold);
+  }
+
+  .lang button[aria-pressed="true"]:hover {
+    color: var(--gold-bright);
+  }
 }
 
 @media (min-width: 1760px) {
@@ -923,7 +1001,7 @@ h2 {
   .orb,
   .shaft,
   .hero::before,
-  .hero .kicker,
+  .hero .mast,
   .hero h1,
   .hero .persona,
   .hero .intro,
