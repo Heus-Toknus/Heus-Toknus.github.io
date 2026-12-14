@@ -459,12 +459,16 @@ html[lang="en"] .credit {
 
 .works {
   margin-top: 1.7rem;
-  max-width: min(72rem, 100%);
+  width: 100%;
+  max-width: none;
 }
 
 .feature {
-  max-width: 42rem;
+  width: fit-content;
+  max-width: min(42rem, 100%);
+  margin-inline: auto;
   padding: 1.05rem 0 0.2rem;
+  text-align: center;
   background-image: linear-gradient(90deg, rgba(243, 220, 168, 0.9), rgba(224, 196, 138, 0.28) 62%, transparent);
   background-size: 100% 1px;
   background-repeat: no-repeat;
@@ -485,7 +489,7 @@ html[lang="en"] .credit {
 
 .feature .hint {
   display: block;
-  margin: 0.55rem 0 0;
+  margin: 0.55rem auto 0;
   max-width: 36em;
 }
 
@@ -537,7 +541,9 @@ html[lang="en"] .credit {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 0.7rem 0.85rem;
+  justify-content: flex-start;
+  gap: 0.65rem 0.75rem;
+  width: 100%;
   max-width: 100%;
   min-width: 0;
   margin-top: 0.75rem;
@@ -559,8 +565,11 @@ html[lang="en"] .credit {
   column-gap: 0.65rem;
   min-height: 3.25rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(224, 196, 138, 0.45);
-  background: linear-gradient(180deg, rgba(224, 196, 138, 0.08), rgba(224, 196, 138, 0.02));
+  border: 1px solid rgba(224, 196, 138, 0.62);
+  background: rgba(246, 241, 231, 0.045);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(243, 228, 194, 0.16);
 }
 
 .work-row .link::before {
@@ -569,7 +578,8 @@ html[lang="en"] .credit {
 
 .work-row .link:hover,
 .work-row .link:focus-visible {
-  border-color: var(--gold);
+  border-color: var(--gold-bright);
+  background: rgba(224, 196, 138, 0.08);
 }
 
 .work-row .name {
@@ -578,6 +588,11 @@ html[lang="en"] .credit {
 
 .work-row .hint {
   max-width: 11.5rem;
+  word-break: keep-all;
+}
+
+.work-row .url-keep {
+  white-space: nowrap;
 }
 
 .work-row .arrow {
@@ -623,9 +638,27 @@ html[lang="en"] .credit {
   margin-top: 0.25rem;
 }
 
+@media (min-width: 1280px) {
+  .work-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .work-row .name,
+  .work-row .hint {
+    max-width: 9.4rem;
+    text-wrap: balance;
+  }
+}
+
 @media (max-width: 720px) {
   .works {
     max-width: none;
+  }
+
+  .feature {
+    width: 100%;
+    max-width: 100%;
   }
 
   .work-row {
@@ -652,6 +685,7 @@ html[lang="en"] .credit {
 
   .work-row .name {
     order: 1;
+    max-width: none;
     white-space: nowrap;
   }
 
@@ -665,7 +699,7 @@ html[lang="en"] .credit {
     flex: 1 0 100%;
     max-width: 100%;
     overflow-wrap: normal;
-    word-break: normal;
+    word-break: keep-all;
   }
 
   .play {
@@ -1152,7 +1186,7 @@ h2 {
   }
 }
 
-/* Desktop and mid-width: center the name only. Phone stays left-aligned. */
+/* Desktop and mid-width: center the name. The featured game is centered at every width. Phone name stays left-aligned. */
 @media (min-width: 721px) {
   .hero {
     max-width: none;
