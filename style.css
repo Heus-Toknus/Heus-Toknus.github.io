@@ -629,22 +629,43 @@ html[lang="en"] .credit {
   }
 
   .work-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
+    gap: 0.65rem;
   }
 
   .work-row .link,
   .work-row .link:first-child,
   .work-row .link + .link {
-    width: max-content;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.55rem;
+    row-gap: 0.15rem;
+    width: 100%;
     max-width: 100%;
-    justify-self: start;
     min-height: 4.25rem;
+    justify-self: auto;
   }
 
-  .work-row .hint {
-    max-width: none;
+  .work-row .name {
+    order: 1;
+    white-space: nowrap;
+  }
+
+  .work-row .arrow {
+    order: 2;
+  }
+
+  .work-row .hint,
+  .work-row .hint-url {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   .play {
