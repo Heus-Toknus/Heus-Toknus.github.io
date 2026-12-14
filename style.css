@@ -642,26 +642,32 @@ html[lang="en"] .credit {
 @media (min-width: 1280px) {
   .work-row {
     flex-wrap: nowrap;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: stretch;
+    gap: 0.65rem;
   }
 
   .work-row .link,
   .work-row .link:first-child,
   .work-row .link + .link {
-    display: inline-flex;
+    display: flex;
+    flex: 1 1 0;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    width: max-content;
-    max-width: max-content;
+    width: auto;
+    min-width: min-content;
+    max-width: none;
     row-gap: 0.12rem;
+    text-align: center;
   }
 
   .work-row .link-main {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
+    max-width: 100%;
   }
 
   .work-row .name {
@@ -675,15 +681,13 @@ html[lang="en"] .credit {
     grid-row: auto;
   }
 
-  .work-row .hint {
+  .work-row .hint,
+  html[lang="zh-Hans"] .work-row .hint,
+  html[lang="en"] .work-row .hint {
     width: auto;
-    max-width: 11rem;
+    max-width: 100%;
+    text-align: center;
     text-wrap: wrap;
-  }
-
-  html[lang="zh-Hans"] .work-row .hint {
-    width: min-content;
-    max-width: 14rem;
   }
 }
 
