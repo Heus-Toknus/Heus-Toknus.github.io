@@ -363,11 +363,12 @@ function traceNode(block) {
         <button type="button" class="textbtn" id="tnext" ${i === block.frames.length - 1 ? "disabled" : ""}>下一步</button>
         <span class="nums muted">${i + 1}/${block.frames.length}</span>
       </div>
-      <p></p>
+      <p class="trace-note"></p>
       <pre class="out"></pre>`;
-    wrap.querySelector("p").textContent = frame.note;
+    wrap.querySelector(".trace-note").textContent = frame.note;
     const vars = frame.vars.map((item) => `${item.name}  ${item.value}`).join("\n");
-    wrap.querySelector("pre").textContent = [vars, frame.output || "（还没有输出）"].filter(Boolean).join("\n");
+    const output = frame.output || "（还没有输出）";
+    wrap.querySelector(".out").textContent = vars ? `${vars}\n${output}` : output;
     wrap.querySelector("#tprev").addEventListener("click", () => {
       i -= 1;
       draw();
