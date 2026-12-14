@@ -489,24 +489,6 @@ html[lang="en"] .credit {
   max-width: 36em;
 }
 
-.feature-shot-link {
-  display: block;
-  width: 100%;
-  margin-top: 0.95rem;
-}
-
-.feature-shot-link:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-.feature-shot {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-}
-
 .play {
   display: inline-flex;
   align-items: center;
@@ -546,13 +528,60 @@ html[lang="en"] .credit {
   outline-offset: 4px;
 }
 
-.study,
-.projects {
-  max-width: 36rem;
+.study {
+  max-width: none;
+  margin-top: 1.45rem;
 }
 
-.study {
-  margin-top: 1.45rem;
+.work-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.7rem 0.85rem;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 0.75rem;
+}
+
+.study-links,
+.projects {
+  display: contents;
+}
+
+.work-row .link,
+.work-row .link:first-child,
+.work-row .link + .link {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  column-gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(224, 196, 138, 0.45);
+  background: linear-gradient(180deg, rgba(224, 196, 138, 0.08), rgba(224, 196, 138, 0.02));
+}
+
+.work-row .link::before {
+  inset: 0;
+}
+
+.work-row .link:hover,
+.work-row .link:focus-visible {
+  border-color: var(--gold);
+}
+
+.work-row .name {
+  font-size: 1.08rem;
+}
+
+.work-row .hint {
+  max-width: 11.5rem;
+}
+
+.work-row .arrow {
+  margin: 0;
 }
 
 .study-title {
@@ -563,30 +592,6 @@ html[lang="en"] .credit {
   font-weight: 500;
   letter-spacing: 0.28em;
   line-height: 1.4;
-}
-
-.works .link,
-.works .link:first-child,
-.works .link + .link {
-  padding: 0.62rem 0 0.68rem;
-  border-top: 1px solid var(--line);
-  border-left: 0;
-}
-
-.study-links {
-  margin-top: 0.35rem;
-}
-
-.study-links .name {
-  font-size: 1.08rem;
-}
-
-.projects {
-  margin-top: 0.85rem;
-}
-
-.projects .name {
-  font-size: 1.2rem;
 }
 
 .org {
@@ -620,6 +625,25 @@ html[lang="en"] .credit {
 
 @media (max-width: 720px) {
   .works {
+    max-width: none;
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .work-row .link,
+  .work-row .link:first-child,
+  .work-row .link + .link {
+    width: max-content;
+    max-width: 100%;
+    justify-self: start;
+    min-height: 4.25rem;
+  }
+
+  .work-row .hint {
     max-width: none;
   }
 
