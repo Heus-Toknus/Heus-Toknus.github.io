@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教 AI 干活的小册子</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    color: #1f2333;
+    font-size: 11pt;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* 封面 */
+  .cover {
+    height: 255mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10mm;
+  }
+  .cover .tag {
+    display: inline-block;
+    background: #eef1ff;
+    color: #4f6bed;
+    font-size: 10pt;
+    padding: 3px 12px;
+    border-radius: 99px;
+    width: fit-content;
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+  }
+  .cover h1 {
+    font-size: 34pt;
+    line-height: 1.3;
+    margin: 0 0 14px;
+    letter-spacing: 1px;
+  }
+  .cover h1 span { color: #4f6bed; }
+  .cover .sub {
+    font-size: 13pt;
+    color: #59607a;
+    margin: 0 0 40px;
+    line-height: 1.9;
+  }
+  .cover .box {
+    border-left: 4px solid #4f6bed;
+    background: #f7f8fd;
+    padding: 16px 20px;
+    font-size: 10.5pt;
+    color: #4b5168;
+    border-radius: 0 10px 10px 0;
+  }
+  .cover .foot {
+    margin-top: 60px;
+    color: #9aa0b8;
+    font-size: 9.5pt;
+  }
+
+  /* 课页 */
+  .kicker {
+    color: #4f6bed;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  h2 {
+    font-size: 18pt;
+    margin: 4px 0 4mm;
+    line-height: 1.4;
+  }
+  h3 {
+    font-size: 12pt;
+    margin: 6mm 0 2mm;
+    color: #2b2f45;
+  }
+  p { margin: 2.2mm 0; }
+  .lead { color: #4b5168; font-size: 10.5pt; margin-bottom: 5mm; }
+
+  .card {
+    background: #f7f8fd;
+    border: 1px solid #e2e6f5;
+    border-radius: 10px;
+    padding: 4mm 5mm;
+    margin: 3.5mm 0;
+    page-break-inside: avoid;
+  }
+  .card .label {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #4f6bed;
+    letter-spacing: 1px;
+    margin-bottom: 1.5mm;
+  }
+  .bad {
+    border-left: 3px solid #e05b5b;
+    background: #fdf5f5;
+    border-radius: 0 8px 8px 0;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    page-break-inside: avoid;
+  }
+  .good {
+    border-left: 3px solid #2fa36b;
+    background: #f2faf6;
+    border-radius: 0 8px 8px 0;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    page-break-inside: avoid;
+  }
+  .bad .label { color: #c33; font-weight: 700; font-size: 9pt; }
+  .good .label { color: #1f7a4d; font-weight: 700; font-size: 9pt; }
+  .quote { font-family: "Microsoft YaHei", sans-serif; font-size: 10.5pt; }
+
+  .tip {
+    border: 1px dashed #c6cdec;
+    border-radius: 8px;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 10pt;
+    color: #4b5168;
+    page-break-inside: avoid;
+  }
+  .tip b { color: #4f6bed; }
+
+  .exercise {
+    border-top: 2px solid #e2e6f5;
+    margin-top: 5mm;
+    padding-top: 3mm;
+    font-size: 10.5pt;
+  }
+  .exercise .label { color: #b45309; font-weight: 700; font-size: 9.5pt; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin: 3mm 0;
+    page-break-inside: avoid;
+  }
+  th {
+    text-align: left;
+    background: #f0f2fa;
+    padding: 6px 10px;
+    font-size: 9.5pt;
+    color: #4b5168;
+    border-bottom: 1px solid #dfe3f2;
+  }
+  td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #edf0f8;
+    vertical-align: top;
+  }
+  td.k { color: #4f6bed; font-weight: 700; white-space: nowrap; }
+
+  .big-quote {
+    font-size: 13pt;
+    color: #2b2f45;
+    background: #eef1ff;
+    border-radius: 10px;
+    padding: 5mm 6mm;
+    margin: 5mm 0;
+    font-weight: 700;
+    page-break-inside: avoid;
+  }
+
+  .footer {
+    position: fixed;
+    bottom: -8mm;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8.5pt;
+    color: #a0a6bd;
+  }
+
+  ul { margin: 2mm 0; padding-left: 6mm; }
+  li { margin: 1.5mm 0; }
+
+  .cols { display: flex; gap: 5mm; }
+  .cols > div { flex: 1; }
+
+  .check li { list-style: none; margin-left: -6mm; }
+  .check li::before { content: "□  "; color: #9aa3c0; }
+</style>
+<style>
+@media screen {
+  body { max-width: 820px; margin: 0 auto; padding: 22px; background: #f6f7fb; }
+  .page { page-break-after: auto; margin-bottom: 26px; background: #fff; border-radius: 14px; padding: 26px 28px; }
+  .cover { height: auto; padding: 30px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<section class="page cover">
+  <span class="tag">给新手的小册子</span>
+  <h1>教 AI 干活<br><span>从把话说明白开始</span></h1>
+  <p class="sub">不讲原理 不讲模型<br>只教你张嘴该怎么说 它会听得懂</p>
+  <div class="box">
+    读完你会：把一件模糊的事说清楚 让 AI 少瞎猜<br>
+    还附了八条能直接抄的模板
+  </div>
+  <div class="foot">8 节课 · 每课一个点 · 每课一个小练习</div>
+</section>
+
+<!-- ============ 开篇 ============ -->
+<section class="page">
+  <div class="kicker">开篇</div>
+  <h2>AI 不读心 它只看你写的字</h2>
+  <p class="lead">很多人觉得 AI 笨 其实是话没说明白。它像个很勤快但不懂你心思的实习生 你只说「帮我弄一下」 它就真的只能瞎弄。</p>
+
+  <div class="big-quote">你说的提示词<br>就是你给它的任务单。</div>
+
+  <p>任务单写得清楚 它干得就准。写得糊 它就靠猜。下面是同一件事的两种说法 感受一下区别。</p>
+
+  <div class="bad">
+    <div class="label">糊的</div>
+    <div class="quote">帮我学 C 语言</div>
+  </div>
+  <div class="good">
+    <div class="label">清楚的</div>
+    <div class="quote">我在学 C 语言 刚会写 hello world。请用大白话讲一下变量是什么 举一个生活里的例子 讲完出 2 道选择题让我做。</div>
+  </div>
+
+  <p>第二句多说了三样东西：我是谁、我要什么、要成什么样。就这三样 你的提示词已经比大多数人强了。</p>
+
+  <div class="tip"><b>一条底线：</b>同一个意思 换个说法 AI 的结果会差很多。说得不顺 不怪它 改自己的话。</div>
+
+  <div class="exercise"><span class="label">先试一次</span><br>把你最近对 AI 说过的一句话找出来 看它少说了哪样 再补全重新问一遍。</div>
+</section>
+
+<!-- ============ 第1课 ============ -->
+<section class="page">
+  <div class="kicker">第 1 课</div>
+  <h2>把话说全：四块积木</h2>
+  <p class="lead">提示词不用背句子 只要每次说全四样东西 就够了。</p>
+
+  <table>
+    <tr><th style="width:22%">积木</th><th>你要交代什么</th><th style="width:30%">例子</th></tr>
+    <tr><td class="k">背景</td><td>你是谁 现在什么情况</td><td>我是新手 在学 C 语言</td></tr>
+    <tr><td class="k">任务</td><td>让它具体做什么</td><td>帮我写一个求平均数的函数</td></tr>
+    <tr><td class="k">要求</td><td>结果长什么样 多长 什么格式</td><td>带注释 不超过 30 行 最后解释每一句</td></tr>
+    <tr><td class="k">禁区</td><td>别干什么 别用什么</td><td>别用我还没学的指针和动态内存</td></tr>
+  </table>
+
+  <h3>为什么要说「禁区」</h3>
+  <p>AI 默认会拿出它最厉害的本事 哪怕你根本用不上。你说一句「别用我没学过的」 它才会乖乖降级。</p>
+
+  <div class="good">
+    <div class="label">四块拼起来</div>
+    <div class="quote">我是 C 语言新手 学到数组。帮我写个求 5 个数平均分的例子 每行带注释 别用指针。</div>
+  </div>
+
+  <div class="tip"><b>偷懒写法：</b>说不清要求的时候 就写「就按你带新手的样子来 越简单越好」。比不写强。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>挑一件你最近想求助 AI 的事 用四块积木写一遍 再发给它看看结果差多少。</div>
+</section>
+
+<!-- ============ 第2课 ============ -->
+<section class="page">
+  <div class="kicker">第 2 课</div>
+  <h2>让它说人话</h2>
+  <p class="lead">AI 很爱炫技 动不动甩一堆术语。你不说 它默认就是「专家模式」。</p>
+
+  <h3>三句降智咒语</h3>
+  <ul>
+    <li>「我是新手 用大白话讲 别用术语 要用的话先解释」</li>
+    <li>「打个比方 生活里的例子」</li>
+    <li>「先讲 3 句话就够了 剩下的等我问」</li>
+  </ul>
+
+  <div class="bad">
+    <div class="label">它会这么回</div>
+    <div class="quote">变量是内存中具有特定类型的具名存储单元 其地址由编译器在栈帧中分配……</div>
+  </div>
+  <div class="good">
+    <div class="label">加了咒语之后</div>
+    <div class="quote">变量就是个贴了名字的盒子。盒子有大有小 只能装一种东西 名字随你起。</div>
+  </div>
+
+  <h3>它超纲了怎么办</h3>
+  <p>直接说「这句我没懂 换个说法」。不用不好意思 它就吃这套。</p>
+
+  <div class="tip"><b>小技巧：</b>让它「先问我懂不懂」再往下讲。它会先出题 你答不对它就调整难度。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>随便问它一个概念 加一句「用给小学生讲的语气」 看它会不会真的变简单。</div>
+</section>
+
+<!-- ============ 第3课 ============ -->
+<section class="page">
+  <div class="kicker">第 3 课</div>
+  <h2>让它一步一步来</h2>
+  <p class="lead">大多数提示词翻车 是因为一口气要得太多 它给你糊一脸 你看不懂 就废了。</p>
+
+  <div class="good">
+    <div class="label">分步要</div>
+    <div class="quote">帮我把 C 语言数组学会 分成 5 小步 一次只讲一步 讲完等我回复「继续」再讲下一步。每一步给我一个能马上做的小练习。</div>
+  </div>
+
+  <h3>为什么要「等我说继续」</h3>
+  <p>你让它一口气全讲 它就会挑最省事的方式先糊完。你压着节奏 它每一段都会写得更细。</p>
+
+  <h3>先大纲再细节</h3>
+  <p>不知道自己要什么的时候 就先说「先给我一个大纲 不要展开」。看完大纲 再挑一节让它讲。</p>
+
+  <div class="tip"><b>翻车急救：</b>它讲歪了 别急着推翻重来。先问「刚才那步我哪里没说清楚」 让它自己指出来。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>用「一次只讲一步 等我继续」的格式 让它教你一个你一直没搞懂的东西。</div>
+</section>
+
+<!-- ============ 第4课 ============ -->
+<section class="page">
+  <div class="kicker">第 4 课</div>
+  <h2>报错怎么贴给它</h2>
+  <p class="lead">这是最常用的一招。报错粘得对 AI 一秒就能修 粘得糊就来回扯皮。</p>
+
+  <h3>三样东西一起给</h3>
+  <ul>
+    <li>完整报错（别只贴最后一行）</li>
+    <li>出错那段代码（贴完整能跑的部分）</li>
+    <li>你想让它干什么</li>
+  </ul>
+
+  <div class="bad">
+    <div class="label">糊的</div>
+    <div class="quote">怎么报错了？</div>
+  </div>
+  <div class="good">
+    <div class="label">清楚的</div>
+    <div class="quote">这段 C 我想求数组平均值 编译报错：<br>[贴整段报错]<br>代码：[贴代码]<br>先告诉我错在哪 再给改法 最后解释为什么错。</div>
+  </div>
+
+  <h3>要求它先讲原因</h3>
+  <p>直接要答案 你永远学不会。顺序换成「先讲错在哪 再给改法」 它就会当老师而不是代写。</p>
+
+  <div class="tip"><b>注意：</b>报错别改字 原样复制。翻译成中文反而容易丢信息。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>故意把一段代码写错 让它先分析原因再修。对比一下它直接给答案时 你学到了多少。</div>
+</section>
+
+<!-- ============ 第5课 ============ -->
+<section class="page">
+  <div class="kicker">第 5 课</div>
+  <h2>让它改 别让它重写</h2>
+  <p class="lead">AI 一听到「改一下」就特别爱推倒重来 你辛苦写的全没了。要会拦着它。</p>
+
+  <div class="good">
+    <div class="label">拦着改写</div>
+    <div class="quote">只改第 3 行的循环条件 别动其他行 别改缩进 别加注释。</div>
+  </div>
+
+  <h3>三个常用框框</h3>
+  <ul>
+    <li>「只改我指的地方」</li>
+    <li>「保留原来的风格和命名」</li>
+    <li>「改之前先把你要改的地方列出来 我同意再动手」</li>
+  </ul>
+
+  <h3>它改多了怎么办</h3>
+  <p>别自己一句句改回去 那太累。直接说「改了 7 处 我只要第 2 处 其他还原」。</p>
+
+  <div class="tip"><b>好习惯：</b>重要文件先备份 再让 AI 动手。口令就是「先备份」。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>给它一段你的作品 只说「把第 2 段的语气改得客气点 其他别动」 看它是不是真的只改了那一段。</div>
+</section>
+
+<!-- ============ 第6课 ============ -->
+<section class="page">
+  <div class="kicker">第 6 课</div>
+  <h2>防它瞎编</h2>
+  <p class="lead">AI 会一本正经地说没发生过的事 这就是「幻觉」。不用怕它 但要会验。</p>
+
+  <h3>三句话让它老实</h3>
+  <ul>
+    <li>「不确定就说不确定 别硬编」</li>
+    <li>「说的时候标一下依据 哪来的」</li>
+    <li>「最后自己检查一遍 有没有对不上的地方」</li>
+  </ul>
+
+  <div class="bad">
+    <div class="label">它瞎编时</div>
+    <div class="quote">这个函数在 libfoo.h 里 调用方法如下……（可能根本不存在）</div>
+  </div>
+  <div class="good">
+    <div class="label">让它老实后</div>
+    <div class="quote">这个函数我不确定是否存在 也可能是旧版本的 建议你查一下头文件确认。</div>
+  </div>
+
+  <h3>遇到数字、网址、人名 一律去查</h3>
+  <p>这几样是 AI 最容易编的。它说得再顺 也别全信。做对了是运气 做错了是常态。</p>
+
+  <div class="tip"><b>最简单的一招：</b>「把你不确定的地方用问号标出来」 它就会老实很多。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>问它一个冷门知识 看它会不会编。再让它「标出不确定的地方」 对比一下。</div>
+</section>
+
+<!-- ============ 第7课 ============ -->
+<section class="page">
+  <div class="kicker">第 7 课</div>
+  <h2>三个能直接抄的模板</h2>
+
+  <div class="card">
+    <div class="label">模板 A · 当老师</div>
+    <div class="quote">我是新手 在学 [科目]。请当我的老师：每次只讲一个小点 用大白话 举一个生活例子 讲完出 1 道题 我对了你再讲下一个。我不懂的时候 你会换种说得更简单。</div>
+  </div>
+
+  <div class="card">
+    <div class="label">模板 B · 改代码</div>
+    <div class="quote">这段 [语言] 代码我想 [目标] 现在 [报错或不对的地方]。先告诉我问题在哪 再给改法 最后解释为什么。别改我没提到的部分 也别用我没学过的写法。</div>
+  </div>
+
+  <div class="card">
+    <div class="label">模板 C · 查资料</div>
+    <div class="quote">帮我查一下 [问题]。给我 3 条最关键的说法 每条后面标出处。不确定的就说不确定 别编。</div>
+  </div>
+
+  <div class="tip"><b>万能补丁：</b>不知道怎么说就加一句「我是新手 越简单越好」。这句在哪里都好用。</div>
+
+  <div class="exercise"><span class="label">练一下</span><br>把模板 A 里的 [科目] 换成你正在学的东西 发给你常用的 AI 试一次。</div>
+</section>
+
+<!-- ============ 第8课 ============ -->
+<section class="page">
+  <div class="kicker">第 8 课</div>
+  <h2>三件小事 现在就能做</h2>
+  <p class="lead">看再多不如动手。挑一个你最想弄懂的东西 下面三条挨个做一遍。</p>
+
+  <div class="card">
+    <div class="label">任务一</div>
+    <div class="quote">让 AI 用三句话讲清楚一个你一直没懂的知识点 然后出 2 道题考你。</div>
+  </div>
+  <div class="card">
+    <div class="label">任务二</div>
+    <div class="quote">把你最近一次遇到的报错 原样贴给它 让它先讲原因再给改法。</div>
+  </div>
+  <div class="card">
+    <div class="label">任务三</div>
+    <div class="quote">找一段你写的东西 让它只改一个地方 要求它先把要改的列出来再动手。</div>
+  </div>
+
+  <h3>做完之后 回看这三条</h3>
+  <ul>
+    <li>哪句话让它突然变好了？</li>
+    <li>哪句话说了等于没说？</li>
+    <li>下次还能少说哪句？</li>
+  </ul>
+
+  <div class="tip"><b>最后一句：</b>提示词不是咒语 就是你越说清楚 它越少靠猜。</div>
+</section>
+
+<!-- ============ 速查页 ============ -->
+<section class="page">
+  <div class="kicker">附录</div>
+  <h2>提示词积木速查</h2>
+  <p class="lead">这页可以剪下来贴在旁边 想不起来就看一眼。</p>
+
+  <table>
+    <tr><th style="width:22%">想要它</th><th>就这么说</th></tr>
+    <tr><td class="k">说人话</td><td>我是新手 用大白话 别用术语 要用先解释</td></tr>
+    <tr><td class="k">别炫技</td><td>越简单越好 别用我没学过的写法</td></tr>
+    <tr><td class="k">慢点讲</td><td>一次只讲一步 讲完等我「继续」</td></tr>
+    <tr><td class="k">先大纲</td><td>先给我一个大纲 不要展开</td></tr>
+    <tr><td class="k">解决报错</td><td>报错+代码+目标 先讲原因再给改法</td></tr>
+    <tr><td class="k">别乱改</td><td>只改我指的地方 其他别动</td></tr>
+    <tr><td class="k">别瞎编</td><td>不确定就说不确定 标出不确定的地方</td></tr>
+    <tr><td class="k">要短</td><td>先讲三句话就够了</td></tr>
+    <tr><td class="k">要例子</td><td>举一个生活里的例子</td></tr>
+    <tr><td class="k">翻车了</td><td>刚才那步我哪里没说清楚？</td></tr>
+  </table>
+
+  <h3>四块积木</h3>
+  <p>背景（我是谁）+ 任务（干什么）+ 要求（长啥样）+ 禁区（别干啥）</p>
+
+  <div class="big-quote">说不清的时候 加一句<br>「我是新手 越简单越好」。</div>
+
+  <p style="color:#9aa0b8; font-size:9.5pt; margin-top:10mm;">小册子完 · 想学更多就张嘴问</p>
+</section>
+
+</body>
+</html>
