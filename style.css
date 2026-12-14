@@ -550,7 +550,8 @@ html[lang="en"] .credit {
 }
 
 .study-links,
-.projects {
+.projects,
+.link-main {
   display: contents;
 }
 
@@ -642,12 +643,47 @@ html[lang="en"] .credit {
   .work-row {
     flex-wrap: nowrap;
     justify-content: space-between;
+    align-items: stretch;
   }
 
-  .work-row .name,
+  .work-row .link,
+  .work-row .link:first-child,
+  .work-row .link + .link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: max-content;
+    max-width: max-content;
+    row-gap: 0.12rem;
+  }
+
+  .work-row .link-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .work-row .name {
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .work-row .arrow {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .work-row .hint {
-    max-width: 9.4rem;
-    text-wrap: balance;
+    width: auto;
+    max-width: 11rem;
+    text-wrap: wrap;
+  }
+
+  html[lang="zh-Hans"] .work-row .hint {
+    width: min-content;
+    max-width: 14rem;
   }
 }
 
