@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预制体 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html" aria-current="page">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>05　预制体</h1>
+<p>一棵草调好了，草地上还有很多棵。预制体（Prefab）就是那棵“样板草”。场景里的每一棵都是从样板复制出去的实例。</p>
+<h2>它是什么</h2>
+<p>预制体是存在 Project 里的一种资源，不是场景里的某一个物体。实例是场景里的引用：大部分数据和样板一样，个别格子可以自己改。</p>
+<p>Hierarchy 里，预制体实例的名字是蓝色的。Project 里，预制体文件是一个蓝色立方体图标，扩展名 <code>.prefab</code>。</p>
+<p>和模型文件的差别：模型是导入的外形。预制体可以是“模型 + 碰撞体 + 脚本 + 摆好的子物体”打包成的一个样板。AI 说的 grass prefab、enemy prefab，通常是这种配好的样板。</p>
+<h2>在哪里点</h2>
+<p>做成预制体：</p>
+<ol><li>在场景里把一棵草调好（位置先无所谓，样板以后会重新摆）</li><li>从 Hierarchy <strong>拖到 Project</strong> 窗口里</li><li>松手后 Project 里多出一个预制体，Hierarchy 里原来那棵变成蓝色名字</li></ol>
+<p>改所有实例：</p>
+<ol><li>在 Project 里<strong>双击</strong>预制体，进入 Prefab Mode（预制体模式）。Scene 视图里背景会变成单独编辑这个样板</li><li>改颜色、改碰撞体、加脚本</li><li>左上角点层级路径里的场景名，或者点箭头，回到原来的场景。实例已经跟着变了</li></ol>
+<p>只改场景里的一棵：</p>
+<ol><li>在场景里点那一棵（不要双击进样板）</li><li>改 Inspector。被改过的格子会<strong>加粗</strong>，这就是覆盖（Override）</li><li>想回到和样板一样：Inspector 上方 <strong>Overrides</strong>，对那一项 <strong>Revert</strong></li></ol>
+<p>解开和样板的关系：实例上右键 <strong>Prefab &gt; Unpack</strong>（解包）。它变回普通物体，以后样板再改，它不跟着变。Unpack Completely 会把里面嵌套的预制体也一起解开。</p>
+<p>场景里再摆一棵：从 Project 把预制体拖进 Scene 或 Hierarchy。这是编辑时的复制。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>在 Prefab Mode 里把草的缩放改大，场景里每棵还连着这个样板的草都变大。你单独覆盖过缩放的那一棵，保持它自己的大小。</li><li>给预制体加上碰撞体，所有实例都能被碰到。草地能挡住人，常常是后来补到预制体上的，不是每一棵单独加的。</li><li>删掉 Project 里的预制体资源，场景里的实例会丢引用，Inspector 上出现丢失的提示。场景里的物体壳子可能还在。</li><li>只删 Hierarchy 里的一棵，样板还在，还可以再拖出来。</li></ul>
+<p>游戏运行起来之后再生出一棵，脚本里会写成 Instantiate。那一行的意思是：按这个预制体，在场景里新复制一个。子弹、随机草、生成的敌人，都是这个词。你在编辑器里再拖一棵，是你在摆；Instantiate 是游戏在跑的时候自己摆。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Drag the player into the Project window to make a prefab” → 做成预制体</li><li>“Edit the prefab, not the instance” → 双击 Project 里的样板改。只改场景里的一个，其他不会变</li><li>“Apply the override” → 把这一棵上的改动写回样板，其他实例也得到它</li><li>“Instantiate the prefab at runtime” → 运行时复制，Project 里要有那个 <code>.prefab</code></li><li>蓝色名字的物体：已经是某个预制体的实例。点 Inspector 上方的预制体名字，可以跳到样板</li></ul>
+<p>软风原野里如果草是重复的，去 Project 里找有没有草的预制体。有的话，改草的样子要进样板，不然你只改了脚下那一棵。</p>
+<h2>看完可以自测</h2>
+<p>做一个立方体，拖进 Project 变成预制体。再拖出两个实例。双击样板把缩放改成 2，看场景里是不是都变大。然后只把其中一棵的缩放改回 1，看 Inspector 里 Scale 有没有加粗。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="04.html"><span>上一课</span>Transform</a>
+<a class="next" href="06.html"><span>下一课</span>场景</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

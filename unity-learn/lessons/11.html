@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物理 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html" aria-current="page">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>11　物理：刚体和碰撞体</h1>
+<p>人会不会掉下去、会不会穿过地面、会被不会被墙挡住，看的是碰撞体和刚体，不是材质，也不是脚本的文件名。</p>
+<h2>它是什么</h2>
+<p><strong>碰撞体（Collider）</strong> 是一个看不见的形状。选中物体后，Scene 里用绿色线框画出来。线框才是真正用来挡人的轮廓。线框比模型大，人会在还没贴到模型时被挡住；线框比模型小或偏到一边，人会陷进模型里。</p>
+<p>常见形状：</p>
+<ul><li><strong>Box Collider</strong>：盒子</li><li><strong>Sphere Collider</strong>：球</li><li><strong>Capsule Collider</strong>：胶囊，临时的人多用这个</li><li><strong>Mesh Collider</strong>：贴着模型的三角面。复杂石头才会用，开销更大</li></ul>
+<p>Unity 自带的平面、立方体、胶囊体，创建时已经带了对应的碰撞体。所以你的 Plane 一开始就能接住东西。</p>
+<p><strong>刚体（Rigidbody）</strong> 让这个物体参加物理：受重力、能被撞动。没有刚体、只有碰撞体的物体，像一堵静止的墙或地板，自己不掉下去，但别人可以撞到它。</p>
+<p>刚体上两个勾，AI 项目里天天出现：</p>
+<ul><li><strong>Use Gravity</strong>：受不受重力。勾上，下面没有东西接住，播放后就会往下掉</li><li><strong>Is Kinematic</strong>：勾上之后，重力不拉它，位置交给脚本或动画。它仍可以去撞别人</li></ul>
+<p><strong>Is Trigger</strong> 在碰撞体上。勾上之后，这个形状不挡路，人能走过去，但“碰到了”这件事仍然可以发生。掉落物、终点区域用它。要让脚本收到碰上的消息，参加的物体里至少要有一个带刚体。</p>
+<p><strong>Character Controller</strong> 是另一套角色组件，名字就叫角色控制器。它让人贴着地走、被墙挡住，又不会像刚体那样摔倒、滚下去。它自己不是 Rigidbody。</p>
+<h2>在哪里点</h2>
+<ol><li>点中地面或人</li><li>Inspector 里找有没有 Collider、Rigidbody、Character Controller</li><li>没有就 <strong>Add Component</strong>，搜这些名字</li><li>选中后看 Scene 里的绿框，和模型是不是套在一起</li><li>播放，看人是停在地面上，还是一直往下掉</li></ol>
+<p>地面：要有碰撞体，不要加刚体。会掉落的箱子：碰撞体 + 刚体，Use Gravity 勾上。走路的人要先看脚本在搬哪一套，三套不要叠在同一个物体上：</p>
+<ul><li>脚本直接改 Transform（第 14 课的示例就是这样）：人可以穿墙。身上的碰撞体不会让这种移动自动停在墙前</li><li><strong>Character Controller</strong>，并且脚本调用它的 Move：人贴着地走，会被墙挡住</li><li><strong>Rigidbody</strong> 没勾 Is Kinematic：用重力和速度来动。脚本再每帧去改 Transform，两套会抢，人会抖或飞出去。这种刚体走路，AI 常把改速度的代码写在 <code>FixedUpdate</code> 里</li></ul>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>地面没有碰撞体：人掉下去，不管地面材质有多像草地</li><li>给人加了刚体、下面是带碰撞体的地面：按播放，人落下，停在地面上。这就是重力，不需要你写“掉下来”的代码</li><li>给人加了刚体，又用脚本每帧去改 <code>transform</code> 的位置：两套都在搬这个人，常见结果是抖动、穿地，或者飞出去。用刚体走路时，脚本去改刚体的速度，这类代码常写在 <code>FixedUpdate</code> 里。直接改 Transform 的走路，把刚体去掉，避免抢位置</li><li>同时又有 Character Controller 又有 Rigidbody：也会抢控制权。一个角色留一套</li><li>绿框悬在脚底以上：人浮空就被挡住。把碰撞体的 Center 和 Height 调到套住身体</li><li>勾上 Is Trigger：墙不再挡路。人穿过去是预期结果</li><li>父物体的 Scale 被拉得乱七八糟：绿框可能是斜的，碰撞和你看到的模型对不上</li></ul>
+<p>播放时如果什么都不会掉，先看是不是根本没加刚体。没有刚体的立方体会停在半空，这是正常的，不是没重力。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Add a Rigidbody so it falls” → 加刚体，让它受重力</li><li>“Add a Box Collider to the ground” → 给地面一个盒子形状的碰撞。自带 Plane 已经有 Mesh Collider，不一定要再加</li><li>“Set Is Kinematic” → 脚本负责挪，物理不要和脚本抢</li><li>“Mark it as a trigger” → 碰撞体上的 Is Trigger</li><li>“Use a Character Controller instead of a Rigidbody” → 两套角色方案里选了贴地走的那套</li><li>脚本里的 <code>OnCollisionEnter</code>：撞到并挡住时会进来。<code>OnTriggerEnter</code>：穿过触发器时会进来。看见这两个名字，就知道这段在处理“碰上了什么”</li><li><code>FixedUpdate</code>：和物理步调对齐的更新。改刚体速度多半在这里。<code>Update</code> 里直接改 <code>transform</code>，是第 14 课那种写法</li></ul>
+<h2>看完可以自测</h2>
+<p>确认地面有碰撞体。给胶囊体加一个 Rigidbody，播放，看它落到平面上停住。停下来之后，如果这一课你还想用第 14 课的脚本直接改位置，把这个刚体删掉，或者勾上 Is Kinematic，避免两套一起搬人。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="10.html"><span>上一课</span>光照</a>
+<a class="next" href="12.html"><span>下一课</span>动画</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

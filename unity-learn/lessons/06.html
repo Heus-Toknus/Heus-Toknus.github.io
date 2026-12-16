@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>场景 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html" aria-current="page">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>06　场景</h1>
+<p>场景（Scene）是一关。草地是一个场景，开始菜单可以是另一个场景。项目是装着所有关卡和资源的文件夹。</p>
+<h2>它是什么</h2>
+<p>一个场景文件记录这一关里有哪些物体、它们的位置、谁是谁的子物体。扩展名是 <code>.unity</code>，放在 Project 里，一般在 <code>Assets/Scenes</code>。</p>
+<p>场景里没有的东西，播放时不会出现，除非某段脚本在运行时再生成（上一课的 Instantiate）。</p>
+<p>新的 3D 项目通常自带一个 <code>SampleScene</code>，里面有摄像机和一盏方向光。你的草地、人，是加进某个场景里的，不是加进“项目”这个抽象概念里的。</p>
+<h2>在哪里点</h2>
+<ul><li>打开一个场景：在 Project 里双击 <code>.unity</code> 文件。改过当前场景还没存，Unity 会先问你要不要保存。</li><li>保存：<strong>File &gt; Save</strong> 或 <strong>Ctrl+S</strong>（Mac 是 Cmd+S）。这个保存主要是在存场景里的摆放。</li><li>另存为一个新关：<strong>File &gt; Save As</strong>，放到 <code>Assets</code> 下面。</li><li>新建空场景：<strong>File &gt; New Scene</strong>。会让你选模板，3D 练习用带摄像机和灯的那个即可（名字可能是 Basic 或 Standard）。</li><li>当前打开的是哪个场景：Hierarchy 最上面，或者编辑器标题栏上的场景名。名字后面有星号，表示还没保存。</li></ul>
+<p>资源（模型、材质、脚本）改完大多会写进自己的文件。你在场景里挪了人的位置，必须保存场景，下次打开才还在。很多人把人摆好，没按 Ctrl+S 就关了，位置就回到上次保存的地方。这和第 16 课的“播放时修改会丢”是两件不同的事：没保存，是播放之外你也没把场景写盘。</p>
+<p>哪些场景会进最终的 exe，不由“Project 里有这个文件”决定，而由打包列表决定。第 17 课会把当前场景加进那个列表。这里先记住菜单位置：Unity 2022 是 <strong>File &gt; Build Settings</strong> 里的 <strong>Scenes In Build</strong>；Unity 6 是 <strong>File &gt; Build Profiles</strong> 里的场景列表。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>换了一个场景再按播放，你玩到的是新场景。原来的草地不在这个场景里，就不会出现。</li><li>把人从场景里删掉并保存，再播放，人没有了。Project 里的预制体如果还在，人还可以再拖回来。</li><li>两个场景可以各自有自己的灯和摄像机。从草地切到菜单，画面整个换掉，是因为加载了另一个场景，不是摄像机突然飞走了。</li><li>脚本里如果看到 <code>LoadScene</code>，那一行就是在切换关卡。括号里是场景名字，或者是打包列表里的序号。名字和 <strong>File &gt; Build Settings / Build Profiles</strong> 里的场景对不上，播放时就会报加载失败。</li></ul>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Save the scene” → Ctrl+S，存的是这一关的摆放</li><li>“Put it in the SampleScene” → 打开那个场景再摆，不是只把文件放进文件夹</li><li>“Don&#x27;t confuse the scene with the project” → 它在提醒你：整个文件夹是项目，<code>.unity</code> 才是一关</li><li>“Add the scene to Build Settings” → 不加入列表的话，编辑器里能玩，打出来的 exe 里没有这一关</li><li>一个项目里有 <code>MainMenu.unity</code> 和 <code>Grassland.unity</code> 这种两个文件：两关。先看 Build 列表里谁在前面，玩家启动时进的是列表里勾选的第一个</li></ul>
+<h2>看完可以自测</h2>
+<p>看标题栏或 Hierarchy 顶部，说出你现在打开的场景叫什么。挪一下胶囊体，看标题有没有出现未保存的标记，然后 Ctrl+S。在 Project 里找到对应的 <code>.unity</code> 文件。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="05.html"><span>上一课</span>预制体</a>
+<a class="next" href="07.html"><span>下一课</span>资源和模型</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

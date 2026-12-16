@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资源和模型 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html" aria-current="page">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>07　资源和导入模型</h1>
+<p>Project 窗口就是资源库。图片、声音、模型，拖进去才算进了项目。模型拖进去之后还有一页导入设置，大小、骨骼、自带的走路动画都在那一页上，不在场景里的 Transform 上。</p>
+<h2>它是什么</h2>
+<p>资源（Asset）是 <code>Assets</code> 文件夹里的文件。Unity 会给每个文件配一个同名的 <code>.meta</code>，用来记住编号。你用资源管理器拷贝东西时，把 <code>.meta</code> 一起带走，场景里的引用才不会断。</p>
+<p>模型常见格式是 <strong>FBX</strong>。也有 OBJ，OBJ 一般只有外形，没有骨骼动画。带胳膊腿动作的角色，多半是 FBX。</p>
+<p>模型放进 Project，只是“仓库里有这个人”。再从 Project 拖进 Hierarchy，这一关里才出现他。</p>
+<h2>在哪里点</h2>
+<p>导入：</p>
+<ol><li>把文件直接拖进 Project 窗口，或用 <strong>Assets &gt; Import New Asset</strong></li><li>点中刚进来的模型（点模型资源本身，不是场景里的实例）</li><li>Inspector 上会看到几页标签，常见是 <strong>Model</strong>、<strong>Rig</strong>、<strong>Animation</strong>、<strong>Materials</strong></li></ol>
+<p>和大小有关的，在 <strong>Model</strong> 页：</p>
+<ul><li><strong>Scale Factor</strong>：整体放大缩小</li><li><strong>Convert Units</strong>：按文件里的单位换算。有的软件用厘米导出，人会变得巨大或极小</li></ul>
+<p>改完要点 Inspector 下面的 <strong>Apply</strong>，场景里的模型才按新设置更新。</p>
+<p>和骨骼有关的，在 <strong>Rig</strong> 页：</p>
+<ul><li><strong>Animation Type: None</strong>：没有骨骼，播不了骨骼动画</li><li><strong>Generic</strong>：有骨骼，用它自己的动画</li><li><strong>Humanoid</strong>：按人形来认（头、手、腿）。认成功的话，别的人形走路片段有机会套到这个人身上。Q 版角色骨骼要是太不标准，Humanoid 会配失败，就用 Generic，只用它自带的片段</li></ul>
+<p>和动作有关的，在 <strong>Animation</strong> 页：这里能看到模型自带的片段名字，比如 Idle、Walk。走路要循环的话，点开那个片段，勾上 <strong>Loop Time</strong>，再 Apply。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li><strong>Scale Factor</strong> 从 1 改成 0.01：场景里这个模型的“出厂大小”变成百分之一。人从大得看不见边，变成正常身高，就是改这里。场景实例上的 Scale 仍建议保持 1、1、1，以后才知道异常的大小来自导入，还是你在场景里拉过。</li><li><strong>Loop Time</strong> 没勾：走路动画迈一步就停住，人在滑。勾上之后，片段播到尾会回到头，腿会一直迈。</li><li><strong>Rig 设成 None</strong>：Animator 没有骨骼可用，胳膊腿不会弯。整个人仍可以被脚本推移。</li><li>只在 Project 里删除模型资源：场景里用到它的物体，网格会丢，Inspector 上 Mesh 变成 None，人就看不见了。</li><li>贴图导入后看起来发糊或有色边，是图片的导入设置（图片资源自己的 Inspector），和模型这四页不是同一个地方。初学先不管压缩细节。</li></ul>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Import the FBX into Assets” → 拖进 Project</li><li>“Set Scale Factor on the model importer” → 点模型资源，Model 页，改完 Apply</li><li>“Set Rig to Humanoid and configure the avatar” → Rig 页。Avatar 是骨骼和身体部位的对应表</li><li>“Enable Loop Time on the Walk clip” → Animation 页里那个走路片段</li><li>“The mesh is missing” → 物体还在，网格资源丢了或没指上去。看 Mesh Filter 上的格子</li><li>它把角色描述成 “a rigged character”：有骨骼，能做第 12 课那种动画。方块拼的人不是这一种</li></ul>
+<p>软风原野的人如果是几个方块拼的，Project 里可能根本没有 FBX。那也完全正常，四肢要动就得靠脚本去转那些子物体，第 14 课的第二种做法就是这个。</p>
+<h2>看完可以自测</h2>
+<p>如果 Project 里已经有 FBX，点中那个模型资源（点 Project 里的文件，不要点场景里摆好的那一个），指出 Scale Factor、Rig、Animation 各在哪一页。场景里用菜单建的 Cube、Capsule 没有这几页，那是编辑器自己生成的物体，不是导入的模型。手头还没有 FBX 时，先记住这三页的名字，等 AI 给你模型再对。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="06.html"><span>上一课</span>场景</a>
+<a class="next" href="08.html"><span>下一课</span>材质</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

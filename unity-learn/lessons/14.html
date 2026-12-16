@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>角色走路 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html" aria-current="page">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>14　角色走路</h1>
+<p>这一课看两件一起发生的事：整个人在草地上移动，胳膊和腿也在动。移动是在改角色根物体的位置。胳膊和腿要么靠 Animator 播一段走路片段，要么在没有片段时，由脚本去转四肢那些子物体。</p>
+<p>完整脚本在仓库里，可以直接拖进项目：</p>
+<ul><li><a href="../sample/player-walk.html">PlayerWalk.cs</a>：挪整个人，并把速度告诉 Animator</li><li><a href="../sample/walk-limbs.html">WalkLimbs.cs</a>：没有走路片段时，让四肢子物体前后摆</li></ul>
+<p>下面按游戏里发生的事来说，不把它们当成编程课。</p>
+<h2>脚本要挂在谁身上</h2>
+<p>两段都挂在<strong>角色根物体</strong>上。根物体是 Hierarchy 里代表“整个人”的那一个。</p>
+<p>挂对了，按 WASD，整个人在地面上走。挂到胳膊上，走的就只有那只胳膊，身体留在原地。挂到摄像机上，动的是镜头。</p>
+<p>Inspector 里点中人，能看到一块叫 <strong>Player Walk</strong> 的组件（脚本类名中间的大写，在面板上会变成空格）。上面有两个格子：</p>
+<ul><li><strong>Walk Speed</strong>：人每秒大约走多远。改大，走得更快。这就是 AI 说的 “tweak the speed in the Inspector”</li><li><strong>Animator</strong>：把同一个人身上的 Animator 组件拖进来。空着也能走，胳膊腿不会播骨骼动画</li></ul>
+<p>Walk Limbs 上是四肢的格子：左臂、右臂、左腿、右腿。拖进去的是子物体，不是另一段动画。</p>
+<p>这段是直接改位置，人可以穿过墙和别的碰撞体，不会自己停在墙前面。会被墙挡住的做法是 Character Controller，或用刚体的速度去走，示例里没有写那一套。</p>
+<p>人身上如果再留一个没勾 <strong>Is Kinematic</strong> 的刚体，重力会和这段脚本抢同一个人。练习时把刚体去掉，只留这段脚本。</p>
+<h2>人是怎么往前走的</h2>
+<p>播放之后，画面每刷新一次，PlayerWalk 里的 <code>Update</code> 就做一遍。按住键不放，人就一帧帧往前挪，看起来是在走。</p>
+<p>它先读输入。<code>Horizontal</code> 是左右，<code>Vertical</code> 是前后，也就是第 13 课那两个轴。没按键时两个数都是 0，人站着。</p>
+<pre><code class="language-csharp">float x = Input.GetAxis(&quot;Horizontal&quot;);
+float z = Input.GetAxis(&quot;Vertical&quot;);
+Vector3 move = new Vector3(x, 0f, z);</code></pre>
+<p>中间那个 <code>0</code> 是高度。这段移动只发生在地面上，不会把人抬起来，也不会把人按进地里。人会掉下去，那是刚体的重力，不是这三行。</p>
+<p>同时按住前和右时，两个方向叠在一起会走得比只按一个键更快。脚本把这个方向压回同样的长度，斜着走和直着走一样快。</p>
+<p>接着真正挪人的是这一行：</p>
+<pre><code class="language-csharp">transform.Translate(move * walkSpeed * Time.deltaTime, Space.World);</code></pre>
+<p><code>transform</code> 就是挂着脚本的那个物体。<code>Space.World</code> 表示按世界的红绿蓝轴走：W 往场景里蓝色的 Z 轴走，不是自动朝摄像机看着的方向走。乘上 <code>walkSpeed</code> 决定快慢。乘上 <code>Time.deltaTime</code> 是因为每一帧的时间长短不一样，乘上之后，快的电脑和慢的电脑走得一样快。</p>
+<p>还有一个方向问题。很多草地游戏里，W 是“往屏幕里走”。那种脚本会去读摄像机的朝向，把摄像机的前方混进人的移动方向。你在 AI 的脚本里看到 <code>camera</code> 的 <code>forward</code> 被加进移动，就是在做相对摄像机的走路。示例这段没有读摄像机，所以镜头在旁边时，W 仍然朝世界的前方。</p>
+<p>人在动的时候还会转身：</p>
+<pre><code class="language-csharp">transform.forward = move;</code></pre>
+<p>这一行把脸转到移动的方向。松键之后不再设置，所以会保持最后面对的那边。站着不动时如果仍每帧改朝向，人会抖，所以脚本先看“是不是真的有输入”。</p>
+<h2>胳膊和腿：有走路片段的时候</h2>
+<p>人在挪，骨骼还不会自己弯。PlayerWalk 的最后把“现在有多快”交给 Animator：</p>
+<pre><code class="language-csharp">animator.SetFloat(&quot;Speed&quot;, move.magnitude);</code></pre>
+<p><code>move.magnitude</code> 在站着时接近 0，在按着一个方向走时接近 1。Animator 里的参数必须也叫 <strong>Speed</strong>，类型是 Float。第 12 课里那两条过渡是：大于 0.1 进走路，小于 0.1 回站立。</p>
+<p>走路状态用的那一段 Clip 里，才记录着胳膊和腿的姿势。片段在播，骨骼跟着动，你才看见迈步。</p>
+<p>所以这条链是：</p>
+<ol><li>按键让 <code>move</code> 不为 0</li><li>根物体的位置被 <code>Translate</code> 改掉，人在草地上移动</li><li><code>Speed</code> 被写成不是 0</li><li>Animator 从站立状态切到走路状态</li><li>走路片段驱动骨骼，胳膊和腿动起来</li></ol>
+<p>任一环没接上，表现都不一样：</p>
+<ul><li>Animator 格子没拖：人会滑着移动，姿势不变。脚本发现格子是空的就跳过，避免 Console 里那条空引用</li><li>参数名不一致：人在走，状态不切换</li><li>没勾 Loop Time：迈一步就停在一个姿势，人继续往前滑</li><li>Apply Root Motion 也开着，片段自己又在挪人：速度和脚本叠在一起</li></ul>
+<p>播放时打开 <strong>Window &gt; Animation &gt; Animator</strong>，点中角色。走路时当前状态应该亮在 Walk 上。这比盯着脚本更能确认动画接上了没有。</p>
+<h2>胳膊和腿：人是几块模型拼出来的时候</h2>
+<p>没有骨骼、没有走路片段时，Animator 没有可弯的关节。Q 版小游戏里，人常常是身体、两只胳膊、两条腿几个子物体。WalkLimbs 就是干这个的：人在按键时，让这四段前后摆；松键就回到放下的角度。</p>
+<p>它读的键和 PlayerWalk 一样，所以“在走”的判断和移动一致。摆动用一个来回变化的角度：走着的时候角度在正负之间往复，胳膊就会前后甩，而不是转到一个方向然后停住。<strong>Steps Per Second</strong> 是每秒大约摆几个来回，<strong>Swing Angle</strong> 是幅度，单位是度。幅度太大像在挥手。</p>
+<p>左右是反的：左臂向前时右臂向后，腿和同侧的胳膊相反。这样才像走路。</p>
+<p>真正转到肢体的是：</p>
+<pre><code class="language-csharp">limb.localRotation = Quaternion.Euler(angle, 0f, 0f);</code></pre>
+<p><code>limb</code> 是你拖进格子的那只胳膊或那条腿。<code>local</code> 表示相对身体转，人转身之后，甩动仍跟着身体，不会对着世界的某个固定方向乱转。这一行只改旋转，不改人在世界里的位置。人的位置仍由 PlayerWalk 负责。</p>
+<p>如果胳膊左右扭、而不是前后甩，是模型的转轴和这行假设的不一样。AI 有时把角度写在三个数中的另一个位置上，也就是绕 Y 或绕 Z 转。你看到 <code>Euler</code> 里只有一个数在变，就是在甩四肢。</p>
+<p>这段每帧把旋转设成“只绕这一根轴转多少度”。方块和胶囊拼的人，四肢最初的旋转是 0 时，这样正好。已经有自己姿势的骨骼模型，会被拧到一个奇怪的角度。那种模型用上一节的 Animator，不要挂 WalkLimbs。</p>
+<p>两个一起挂在带骨骼的人身上时，Animator 和 WalkLimbs 会抢同一只胳膊，动作发抖。</p>
+<h2>在练习项目里点一遍</h2>
+<p>用新的练习场景，不要改软风原野。</p>
+<ol><li>放一个 Plane 当地面，一个 Capsule 当人。胶囊体 Position Y 设为 1</li><li>把 <code>PlayerWalk.cs</code> 放进 <code>Assets</code>，拖到胶囊体上，或 Add Component 搜 Player Walk</li><li>播放，用 WASD 或方向键走。这个胶囊没有胳膊，你只能看到整个人在移动</li><li>要看四肢：再建四个细长的 Cube，拖成胶囊体的子物体，摆成胳膊和腿。挂上 Walk Limbs，把四个子物体拖进格子。播放，移动时四肢前后摆，停下就收回来</li><li>要看骨骼动画：换成带 Idle 和 Walk 的模型，按第 12 课接好 Animator 和 Speed，把 Animator 拖进 Player Walk。不要再挂 Walk Limbs</li></ol>
+<p>按播放之后如果 Console 说不能用旧的 Input，回到第 13 课，把 Active Input Handling 改成 Both 或旧的 Input Manager。</p>
+<h2>AI 项目里怎么认</h2>
+<p>打开角色根物体，先看组件，再打开那段移动脚本，只找三件事：挂在谁身上、读哪个输入、改了哪个 Transform。</p>
+<ul><li><code>transform.Translate</code>、<code>transform.position</code>：在直接改位置。和没勾 Kinematic 的刚体容易打架</li><li><code>CharacterController.Move</code>：用角色控制器贴地走，被墙挡住靠这个组件，不是靠你自己算</li><li><code>rigidbody.linearVelocity</code> 或 <code>velocity</code>，并且代码在 <code>FixedUpdate</code> 里：用刚体走路</li><li><code>camera.forward</code> 混进移动：W 朝镜头前方</li><li><code>SetFloat(&quot;Speed&quot;</code> 或 <code>SetBool(&quot;IsWalking&quot;</code>：在通知 Animator 播不播走路</li><li><code>localRotation</code> 和胳膊、腿的 Transform：在用脚本甩四肢，多半没有走路片段</li><li>脚本挂在子物体上：先看 Hierarchy，确认它是不是挂错了层</li></ul>
+<p>软风原野里的人如果已经能走，用这一课的三件事去对：移动脚本在根物体上吗，读的是不是 Horizontal / Vertical，胳膊腿是 Animator 的状态在变，还是子物体的旋转在变。对得上，以后 AI 再改这段，你就知道它动的是哪一环。</p>
+<h2>看完可以自测</h2>
+<p>指出你的角色上，哪一块组件负责人在地面上的位置，哪一块负责人胳膊和腿。播放时只按 W，看位置在变的是根物体，旋转在变的是不是四肢或 Animator 的状态。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="13.html"><span>上一课</span>输入</a>
+<a class="next" href="15.html"><span>下一课</span>界面</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

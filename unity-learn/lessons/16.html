@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>播放模式 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html" aria-current="page">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>16　播放模式</h1>
+<p>上面中间的三角 <strong>Play</strong> 按下之后，游戏才按组件和脚本真的跑：刚体会掉，动画会切，输入会被读到。这个状态叫播放模式。它看起来还是同一个编辑器，但你在里面改的很多东西，停下来就没了。</p>
+<h2>它是什么</h2>
+<p>再点一次三角，停止播放，回到编辑状态。</p>
+<p>旁边的 <strong>Pause</strong> 把时间停住，Inspector 仍可以看。再旁边的逐帧按钮，在暂停时向前走一小步，用来看人是从哪一帧开始陷进地里的。</p>
+<p>正在播放时，三角按钮是按下去的。有的编辑器还会给窗口罩一层颜色，可以在 <strong>Edit &gt; Preferences &gt; Colors</strong> 里的 Playmode tint 调整。没有变色也正常，以三角按钮为准。</p>
+<p>按下播放时，Unity 会记住这一刻的场景。停止后，场景回到这一刻。播放前你已经摆好、但还没 Ctrl+S 的内容，停下来仍然留在编辑器里，标题上的星号也还在，那只是还没写进硬盘。播放过程中新拖的位置、新改的数字，会回到按下播放的那一刻。关编辑器之前如果没保存，播放前的那些修改也会丢掉。摆完要 Ctrl+S，按播放不会替你存盘。</p>
+<h2>在哪里点</h2>
+<ul><li>三角按钮在工具栏中间，不在 Scene 窗口里面</li><li>也可以看编辑器窗口标题，播放时能看出正在 Play</li><li>停止后如果人的位置和你记得的不一样，先想是不是在播放中途拖过他</li></ul>
+<p>Console 右上角有个 <strong>Clear on Play</strong>。它开着时，每次重新播放会清掉上一次的字。红字如果一闪而过，把这个勾关掉再播一次。</p>
+<h2>改了它，游戏里变什么</h2>
+<p>播放中的修改，要分成会留下的和不会留下的。</p>
+<p>会跟着停止一起丢掉的：</p>
+<ul><li>在 Scene 或 Inspector 里挪动物体、改 Transform</li><li>改组件上的数字，比如灯光亮度、脚本上的速度</li><li>播放时才生成出来的物体（Instantiate 出来的草、子弹）</li><li>在播放中给物体临时加的组件</li></ul>
+<p>停止之后，这些回到按下播放之前。所以“我刚才把速度调到刚刚好，一停就变回去了”是播放模式的正常行为，不是没保存项目。</p>
+<p>会留下的：</p>
+<ul><li>你改了脚本的文字并保存了文件。脚本是项目里的文件，播放时编辑器重新编译它，停止后文本还在</li><li>播放之前就用 Ctrl+S 存下的场景</li></ul>
+<p>实用的改法：播放时把速度试到合适，<strong>记住那个数字</strong>，停止之后，在编辑状态下再填一遍。或者播放前就把数字填好。</p>
+<p>播放时 Game 窗口才接收键盘。点一下 Game 窗口再按 WASD，输入才送到游戏里。焦点在 Scene 或别的软件上时，人不动，脚本没有坏。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Enter Play Mode” → 按三角</li><li>“The change won&#x27;t persist outside Play Mode” → 它在提醒你，试玩时改的 Inspector 停下来会还原</li><li>“Click the Game view so it has focus” → 先点一下游戏画面再按键</li><li>“Look at the Console while playing” → 有些红字只有跑起来才出现，比如忘了拖 Animator、输入系统不匹配</li><li>它让你在播放时拖一个预制体进场景做试验：可以，停止后那一次拖进来的不会留在场景里</li></ul>
+<p>软风原野如果你是在播放时把人挪到一个好位置的，停下来人会回到老位置。要保留的话，停止之后再摆一次，然后 Ctrl+S。</p>
+<h2>看完可以自测</h2>
+<p>播放，把胶囊体拖到旁边，停止，看它是不是回到了原位。再在不播放的时候拖一次，Ctrl+S，重新打开场景，确认这次还在。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="15.html"><span>上一课</span>界面</a>
+<a class="next" href="17.html"><span>下一课</span>打包 Windows</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

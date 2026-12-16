@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>术语表 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="lessons/01.html">01　Hub 和新建项目</a></li>
+<li><a href="lessons/02.html">02　六个窗口</a></li>
+<li><a href="lessons/03.html">03　游戏对象和组件</a></li>
+<li><a href="lessons/04.html">04　Transform</a></li>
+<li><a href="lessons/05.html">05　预制体</a></li>
+<li><a href="lessons/06.html">06　场景</a></li>
+<li><a href="lessons/07.html">07　资源和模型</a></li>
+<li><a href="lessons/08.html">08　材质</a></li>
+<li><a href="lessons/09.html">09　摄像机</a></li>
+<li><a href="lessons/10.html">10　光照</a></li>
+<li><a href="lessons/11.html">11　物理</a></li>
+<li><a href="lessons/12.html">12　动画</a></li>
+<li><a href="lessons/13.html">13　输入</a></li>
+<li><a href="lessons/14.html">14　角色走路</a></li>
+<li><a href="lessons/15.html">15　界面</a></li>
+<li><a href="lessons/16.html">16　播放模式</a></li>
+<li><a href="lessons/17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="glossary.html" aria-current="page">术语表</a></li>
+<li><a href="sample/how-to.html">示例怎么用</a></li>
+<li><a href="sample/player-walk.html">走路脚本</a></li>
+<li><a href="sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>术语表</h1>
+<p>AI 生成的 Unity 项目里，说明和脚本几乎都用英文名字。这里按你以后会碰到的词来排，每条只说它在游戏里是什么。语法细节不在这里。</p>
+<h2>编辑器和文件</h2>
+<div class="table-wrap"><table><thead><tr><th>词</th><th>在游戏里指什么</th></tr></thead><tbody><tr><td>Unity Hub</td><td>启动器。从这里选编辑器版本、打开项目、新建项目。</td></tr><tr><td>Editor / 编辑器</td><td>你用来搭游戏的 Unity 窗口。打进 exe 的是游戏，不是这个窗口。</td></tr><tr><td>Project / 项目</td><td>一整份游戏工程，是一个文件夹。里面有 <code>Assets</code> 和 <code>ProjectSettings</code>。</td></tr><tr><td>Scene / 场景</td><td>一关、一块地图或一个菜单。文件名以 <code>.unity</code> 结尾。</td></tr><tr><td>Asset / 资源</td><td>放在 <code>Assets</code> 里的东西：模型、图、声音、材质、脚本、场景、预制体。</td></tr><tr><td><code>.meta</code></td><td>Unity 给每个资源配的小文件，用来记它的编号。不要手改，也不要只复制资源而丢掉旁边的 meta，引用会断。</td></tr><tr><td>Hierarchy / 层级</td><td>当前场景里有哪些物体，谁是谁的子物体。</td></tr><tr><td>Inspector / 检视</td><td>当前选中物体的组件和可调的数。</td></tr><tr><td>Project 窗口</td><td>资源库，对应硬盘上的 <code>Assets</code> 文件夹。</td></tr><tr><td>Console / 控制台</td><td>报错和 <code>Debug.Log</code> 打出来的字。红字是错误。</td></tr><tr><td>Scene 视图</td><td>搭场景用的立体视图。</td></tr><tr><td>Game 视图</td><td>摄像机照到的画面。播放后你玩的就是这个。</td></tr><tr><td>Play Mode / 播放模式</td><td>按下三角后游戏真的在跑。这时在 Inspector 里改的数，停下来会还原。</td></tr><tr><td>Build / 构建</td><td>把游戏打成别人能双击打开的程序。</td></tr><tr><td>Player</td><td>打出来的游戏程序，也指 Player Settings 里那一组发布设置。</td></tr><tr><td>URP</td><td>通用渲染管线。新建项目常见模板。材质着色器名字里常有 <code>Universal Render Pipeline</code>。</td></tr><tr><td>Built-in</td><td>更老的内置渲染管线。材质着色器常叫 <code>Standard</code>。</td></tr><tr><td>HDRP</td><td>高清渲染管线。重，初学先不用。</td></tr></tbody></table></div>
+<h2>场景里的物体</h2>
+<div class="table-wrap"><table><thead><tr><th>词</th><th>在游戏里指什么</th></tr></thead><tbody><tr><td>GameObject / 游戏对象</td><td>场景里的一个东西：人、草、灯、摄像机，或者一个看不见的空物体。</td></tr><tr><td>Component / 组件</td><td>挂在物体上的一项功能。一个物体可以有很多个。</td></tr><tr><td>Transform</td><td>每个物体都有。管位置、转向、大小。拆不掉。</td></tr><tr><td>Prefab / 预制体</td><td>做好的样板。场景里的草、怪、子弹多半是从它复制出来的。中文界面有时写成“预制件”。</td></tr><tr><td>Prefab Mode</td><td>双击预制体后进入的编辑状态。在这里改，所有实例跟着变。</td></tr><tr><td>Override / 覆盖</td><td>场景里的某一个实例，有一两项和预制体不一样。Inspector 里那一格会加粗。</td></tr><tr><td>Instantiate</td><td>游戏运行时按预制体再复制一个新物体出来。</td></tr><tr><td>Destroy</td><td>把一个物体从场景里删掉。</td></tr><tr><td>Tag / 标签</td><td>给物体起的类别名，比如 <code>Player</code>、<code>MainCamera</code>。脚本常靠标签找人。</td></tr><tr><td>Layer / 层</td><td>另一套分组，常用来决定“谁和谁碰撞”“摄像机照不照这层”。</td></tr><tr><td>Empty / 空物体</td><td>没有外形的 GameObject。用来当一组东西的父物体，或当脚本的挂点。</td></tr><tr><td>Parent / Child</td><td>父物体动，子物体跟着动。摄像机挂在人下面，就会跟着人走。</td></tr></tbody></table></div>
+<h2>看起来的样子</h2>
+<div class="table-wrap"><table><thead><tr><th>词</th><th>在游戏里指什么</th></tr></thead><tbody><tr><td>Mesh / 网格</td><td>模型的形状。</td></tr><tr><td>Mesh Renderer</td><td>负责把网格画出来的组件。关掉它，物体还在，只是看不见。</td></tr><tr><td>Material / 材质</td><td>表面：颜色、贴图、亮还是哑。</td></tr><tr><td>Shader / 着色器</td><td>材质用的算法。管线和着色器不匹配时，物体会变成洋红色。</td></tr><tr><td>Texture / 贴图</td><td>贴在材质上的图，比如草地、衣服。</td></tr><tr><td>Albedo / Base Map</td><td>材质上的主颜色或主贴图。内置管线常叫 Albedo，URP 常叫 Base Map。</td></tr><tr><td>Camera</td><td>摄像机。Game 窗口就是它看到的内容。</td></tr><tr><td>MainCamera</td><td>主摄像机的标签。脚本里的 <code>Camera.main</code> 找的就是它。</td></tr><tr><td>Field of View / 视野</td><td>透视摄像机张得多开。越大，画面越广，人显得越小。</td></tr><tr><td>Clip Plane</td><td>太近或太远的东西不画。人突然消失时，可以看 Far 是不是太小。</td></tr><tr><td>Skybox / 天空盒</td><td>背景上的天。摄像机背景设成天空盒时，你看到的天就是它。</td></tr><tr><td>Light</td><td>灯。<code>Directional</code> 是太阳，<code>Point</code> 是灯泡，<code>Spot</code> 是手电筒。</td></tr><tr><td>Shadow</td><td>影子。方向光把阴影关掉，草地游戏里的影子就没了。</td></tr></tbody></table></div>
+<h2>碰撞、动画、界面</h2>
+<div class="table-wrap"><table><thead><tr><th>词</th><th>在游戏里指什么</th></tr></thead><tbody><tr><td>Collider / 碰撞体</td><td>看不见的形状，用来挡住别的东西，或察觉“碰到了”。选中后是绿色线框。</td></tr><tr><td>Trigger / 触发器</td><td>勾了 Is Trigger 的碰撞体。人能穿过去，脚本仍能知道碰到了它。拾取物、终点常用。</td></tr><tr><td>Rigidbody / 刚体</td><td>让物体参加物理：重力、被撞开。没有它，碰撞体就像一堵自己不动的墙。</td></tr><tr><td>Is Kinematic</td><td>刚体上的勾。勾上后，重力不拉它，位置由脚本搬。</td></tr><tr><td>Use Gravity</td><td>勾上才往下掉。</td></tr><tr><td>Character Controller</td><td>Unity 自带的角色移动组件。让人贴地走、被墙挡住，又不会像刚体那样摔倒。它和 Rigidbody 是两套做法。</td></tr><tr><td>Animation Clip / 动画片段</td><td>一段录好的动作，比如走一步时胳膊和腿的姿势。</td></tr><tr><td>Animator</td><td>挂在角色上的播放器组件。</td></tr><tr><td>Animator Controller</td><td>播放器里的规则：什么时候站着，什么时候走路。</td></tr><tr><td>Avatar</td><td>骨骼和身体部位的对应。人形（Humanoid）才能套用别人的走路动画。</td></tr><tr><td>Root Motion</td><td>勾上后，动画片段自己会把人挪走。脚本如果也在挪人，人会滑步或走得过快。</td></tr><tr><td>Canvas / 画布</td><td>UI 的根。按钮和文字都放在它下面。</td></tr><tr><td>RectTransform</td><td>UI 用的 Transform，管在屏幕上的位置和宽高。</td></tr><tr><td>EventSystem</td><td>谁点了按钮，靠它接收。场景里没有它，按钮点了没反应。</td></tr><tr><td>TextMeshPro / TMP</td><td>现在常用的文字组件。第一次用，Unity 会让你导入 TMP 基本资源。</td></tr></tbody></table></div>
+<h2>脚本里常见、但你只要认得的词</h2>
+<p>这些词会出现在 AI 写的脚本里。知道它们对应的游戏行为就够了。</p>
+<div class="table-wrap"><table><thead><tr><th>词</th><th>游戏里在做什么</th></tr></thead><tbody><tr><td>MonoBehaviour</td><td>能挂到物体上的脚本组件。挂上去之后，它出现在 Inspector 里。</td></tr><tr><td>Start</td><td>游戏开始、这个物体启用时跑一遍。常用来找组件、设初始位置。</td></tr><tr><td>Update</td><td>每个画面刷新跑一遍。读按键、直接改位置，常写在这里。</td></tr><tr><td>FixedUpdate</td><td>按固定时间间隔跑。改刚体速度、加力，AI 常写在这里。</td></tr><tr><td><code>public</code> 字段</td><td>会出现在 Inspector 里的格子或数字，比如速度。你能直接填，不用改代码。</td></tr><tr><td>SerializeField</td><td>和 public 格子类似：Inspector 里能填，脚本外面不太去动它。</td></tr><tr><td>Time.deltaTime</td><td>这一帧过了多久。移动乘上它，快电脑和慢电脑走得一样快。</td></tr><tr><td>transform</td><td>这个脚本所在物体的 Transform。改它就是在挪这个物体。</td></tr><tr><td>gameObject</td><td>这个脚本所在的那个物体本身。</td></tr><tr><td>GetComponent</td><td>在同一个物体上找到某个组件，比如找到 Animator。</td></tr><tr><td>Input.GetAxis</td><td>旧输入系统。<code>&quot;Horizontal&quot;</code> 是左右，<code>&quot;Vertical&quot;</code> 是前后。</td></tr><tr><td>Input System</td><td>新的输入包。项目里常有 <code>.inputactions</code> 文件，或 <code>Keyboard.current</code> 这种写法。</td></tr><tr><td>Debug.Log</td><td>往 Console 打一行字，用来看游戏跑到了哪一步。</td></tr><tr><td>NullReferenceException</td><td>空引用。多半是某个格子没拖东西，脚本却去用它。Animator 忘了赋值很常见。</td></tr><tr><td>Missing Script</td><td>Inspector 上脚本丢了。文件被删、改了名，或类名和文件名不一致。</td></tr></tbody></table></div>
+<h2>打包时会看见的词</h2>
+<div class="table-wrap"><table><thead><tr><th>词</th><th>含义</th></tr></thead><tbody><tr><td>Build Settings</td><td>Unity 2022 里选平台、选场景、开始打包的窗口。</td></tr><tr><td>Build Profiles</td><td>Unity 6 里承担这件事的窗口。</td></tr><tr><td>Scenes In Build</td><td>会进游戏的场景列表。没勾上的场景不会出现在 exe 里。</td></tr><tr><td>x86_64</td><td>64 位 Windows。现在的电脑用这个。</td></tr><tr><td><code>_Data</code> 文件夹</td><td>和 exe 放在一起的资源包。只拷贝 exe、不带这个文件夹，游戏打不开。</td></tr><tr><td>Product Name</td><td>玩家看到的游戏名，也会影响 exe 的名字。在 Project Settings &gt; Player 里。</td></tr></tbody></table></div>
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

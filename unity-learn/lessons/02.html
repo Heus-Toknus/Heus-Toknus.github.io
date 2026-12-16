@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六个窗口 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html" aria-current="page">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>02　编辑器里的六个窗口</h1>
+<p>编辑器第一次打开，屏幕被切成几块。名字要记住，因为 AI 的每句话都会用这些名字告诉你“去哪点”。</p>
+<p>默认大概是这样：</p>
+<pre><code>+------------------+-------------------------------+
+| Hierarchy 层级   |  Scene 场景  |  Game 游戏      |
+|                  |                               |
++------------------+-------------------------------+
+| Project 项目     |  Inspector 检视               |
++------------------+-------------------------------+
+| Console 控制台（常在左下，和 Project 同一排标签） |
++--------------------------------------------------+</code></pre>
+<p>窗口被关了或者挤乱了：<strong>Window &gt; Layouts &gt; Default</strong>（窗口 &gt; 布局 &gt; 默认），回到这个样子。某一个窗口不见了，在 <strong>Window</strong> 菜单里点它的名字。</p>
+<h2>六个窗口各管什么</h2>
+<h3>Scene（场景）</h3>
+<p>搭东西的地方。你在这里把人放到草地上、把摄像机挪到人身后。</p>
+<p>看的是编辑用的视角，玩家真正看到的在 Game 窗口。按住鼠标右键再按 WASD，可以在场景里飞行。按住 Alt 再按左键拖动，是绕着目标转。滚轮缩放，按住中键平移。选中一个物体按 <strong>F</strong>，镜头会对准它。这里的飞行只移动你的观察角度，不会把人在游戏里走一步。</p>
+<p>左上角有一排工具：</p>
+<ul><li><strong>Q</strong> 手掌，用来拖视角</li><li><strong>W</strong> 移动</li><li><strong>E</strong> 旋转</li><li><strong>R</strong> 缩放</li><li><strong>T</strong> 矩形，界面用得更多</li></ul>
+<p>旁边的 <strong>Global / Local</strong>（全局 / 局部）只影响这几个箭头按哪套坐标转。Inspector 里的数字另说，第 4 课讲。</p>
+<h3>Game（游戏）</h3>
+<p>玩家会看到的画面，也就是主摄像机照到的内容。还没按播放时，它只是预览。按上面中间的三角 <strong>Play（播放）</strong> 之后，你才是在玩。</p>
+<p>Scene 里把人拖到旁边，Game 里可能完全没变化，因为摄像机没对着那边。这是两个窗口最常见的“我明明挪了怎么画面没变”。</p>
+<h3>Hierarchy（层级）</h3>
+<p>当前这个场景里有哪些物体，以及谁挂在谁下面。新场景里通常已经有：</p>
+<ul><li><strong>Main Camera</strong></li><li><strong>Directional Light</strong></li></ul>
+<p>缩进一格的是子物体。把帽子拖到人下面，人移动，帽子跟着走。</p>
+<h3>Inspector（检视）</h3>
+<p>点中 Hierarchy 或 Scene 里的一个物体，右边就是它的全部家当：名字、标签，以及一块一块的组件。改数字，就是在改这个物体。</p>
+<p>上面的勾去掉，整个物体先不参与游戏（相当于暂时关掉）。某一块组件左上角的勾去掉，只关那一项功能，物体还在。</p>
+<h3>Project（项目）</h3>
+<p>硬盘上 <code>Assets</code> 文件夹的样子。场景、脚本、模型、图片、材质都在这里。一个东西只出现在 Project 里，场景中还没有它。从 Project 拖进 Hierarchy，它才进入这一关。</p>
+<h3>Console（控制台）</h3>
+<p>报错、警告，以及脚本用 <code>Debug.Log</code> 打出来的字。</p>
+<ul><li>红字：出错了，相关功能多半没跑成</li><li>黄字：警告，游戏往往还能跑</li><li>白字：普通记录</li></ul>
+<p>点红字，下面会有说明。双击带脚本路径的那一行，会打开对应的脚本。AI 说 “check the Console”，就是让你看这里，不是看电脑的命令行。</p>
+<h2>改了它，游戏里变什么</h2>
+<p>这六个窗口本身不产生玩法。你关错窗口，只会让自己找不到东西，游戏内容还在项目里。</p>
+<p>真正会让游戏变的是你在这些窗口里做的事，后面每一课都落在其中一两个窗口上。先建立这个习惯：</p>
+<ul><li>想找“场景里有什么” → Hierarchy</li><li>想改“这个东西的数值” → Inspector</li><li>想找“文件在哪” → Project</li><li>想看“玩家看见什么” → Game</li><li>想摆位置 → Scene</li><li>游戏行为不对 → 先看 Console 有没有红字</li></ul>
+<h2>上面那三个播放按钮</h2>
+<p>工具栏中间：</p>
+<ul><li><strong>Play</strong>：开始或停止试玩</li><li><strong>Pause</strong>：暂停</li><li><strong>Step</strong>：暂停时往前走一帧</li></ul>
+<p>播放时改 Inspector 里的数字，停止后会丢。这件事第 16 课专门讲。现在先知道：试玩用来看效果，搭场景要在没按播放的时候做。</p>
+<h2>AI 项目里怎么认</h2>
+<p>AI 会写这种句子，你可以直接对到窗口：</p>
+<ul><li>“In the Hierarchy, select the Player” → 层级里点玩家</li><li>“Set the value in the Inspector” → 右边检视面板里改数字</li><li>“Drag the prefab from the Project window into the scene” → 从项目窗口拖进场景</li><li>“The error is in the Console” → 看控制台红字</li><li>“Frame it in the Scene view” → 在场景视图里选中后按 F</li></ul>
+<p>它很少说“点屏幕左上角那一块”。它说的是窗口的英文名。</p>
+<h2>看完可以自测</h2>
+<p>把布局恢复成 Default。不看笔记，指出 Scene 和 Game 各显示什么。点一下 Main Camera，在 Inspector 里找到它的 Position。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="01.html"><span>上一课</span>Hub 和新建项目</a>
+<a class="next" href="03.html"><span>下一课</span>游戏对象和组件</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

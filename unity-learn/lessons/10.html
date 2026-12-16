@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>光照 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html" aria-current="page">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>10　光照</h1>
+<p>没有灯的时候，草地会发暗，甚至接近黑。新场景里那盏 <strong>Directional Light</strong> 就是太阳。影子朝哪边，看这盏灯的转向，不看它放在场景的哪一个角。</p>
+<h2>它是什么</h2>
+<p>灯是挂了 <strong>Light</strong> 组件的物体。类型（Type）有三种初学够用：</p>
+<ul><li><strong>Directional（方向光、平行光）</strong>：太阳。只有方向有意义，拖它的位置，明暗几乎不变。转 Rotation，光从另一个方向来，影子跟着转</li><li><strong>Point（点光源）</strong>：灯泡。有位置，<strong>Range</strong> 是照多远</li><li><strong>Spot（聚光灯）</strong>：手电筒。有位置、方向和张角</li></ul>
+<p><strong>Intensity</strong> 是亮度。<strong>Color</strong> 是光的颜色。把太阳调成橙色，整片草地的色调都会暖，这和给地面材质改成橙色不是同一层：材质是表面本身的颜色，光是打在上面的颜色。</p>
+<p>影子在 Light 组件的 <strong>Shadow Type</strong> 里。<strong>No Shadows</strong> 就没有影子。Soft Shadows 边缘更柔。</p>
+<p>场景还有一层环境光，不完全靠这一盏灯。很暗时除了看 Intensity，也可以看 <strong>Window &gt; Rendering &gt; Lighting &gt; Environment</strong> 里的环境光。初学先动那盏方向光，通常就够了。</p>
+<h2>在哪里点</h2>
+<ul><li>点 Hierarchy 里的 <strong>Directional Light</strong></li><li>新建：<strong>GameObject &gt; Light</strong>，选 Directional、Point 或 Spot</li><li>在 Scene 里选中灯，能看到方向的线。点光源能看到一个范围圈</li></ul>
+<p>方向光的 Transform：<strong>Rotation</strong> 才是你要改的。X 大约 50 度是斜着照向地面，中午会更接近从头顶打下来（X 靠近 90）。Position 可以留着，没关系。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>Intensity 从 1 调到 2：场景明显更亮。调到 0，这盏灯等于没亮</li><li>旋转方向光：影子从人的一侧转到另一侧。人的位置没变</li><li>光的颜色改成蓝：傍晚或月光的感觉，材质资源本身没变</li><li>关掉影子：人还在，地上没有那块暗影。草地游戏“看起来飘”，有时只是缺影子</li><li>再加一盏点光源放在人身边：只有 Range 里面亮一块。适合篝火。Range 很小的话，你在 Scene 里能看到灯，Game 里几乎看不出</li><li>删除所有的灯，又把环境光压得很低：画面黑，物体仍在 Hierarchy 里。先别去改脚本</li></ul>
+<p>实时光会跟着灯的旋转马上变。有的项目把光照“烘焙”进了贴图，那种光不会跟着动。AI 提到 Baked、Lightmap 时，就是在说已经烘进场景的光。初学练习用默认的实时方向光即可。你转灯，影子如果完全不动，再怀疑是烘焙的。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Add a directional light” → 一盏太阳。场景里已经有的话，不要无休止地再加，多盏太阳会曝成一片白</li><li>“Rotate the light, don&#x27;t move it” → 方向光</li><li>“Set the point light range” → 这是灯泡，改 Range 和位置</li><li>“Shadows are disabled on the light” → Shadow Type 是 No Shadows</li><li>“The scene is overexposed” → 亮度太高。先看 Intensity，以及是不是叠了好几盏方向光</li></ul>
+<h2>看完可以自测</h2>
+<p>选中方向光，只改 Rotation，看胶囊体的影子方向有没有变。再把 Intensity 调高、调低，看地面亮度。试完调回你看着舒服的数值。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="09.html"><span>上一课</span>摄像机</a>
+<a class="next" href="11.html"><span>下一课</span>物理</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

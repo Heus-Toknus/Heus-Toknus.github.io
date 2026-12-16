@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>输入 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html" aria-current="page">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>13　输入</h1>
+<p>人会走，是因为有人在问“W 有没有按着”。Unity 里这件事有两套做法，AI 生成的项目两套都会出现。先分清你的项目开的是哪一套，再去看脚本里读的是哪个键。</p>
+<h2>它是什么</h2>
+<p><strong>旧的输入管理器（Input Manager）</strong>脚本里写成 <code>Input.GetAxis(&quot;Horizontal&quot;)</code> 和 <code>Input.GetAxis(&quot;Vertical&quot;)</code>。 Horizontal 是左右，Vertical 是前后。没有按键时是 0，按到底大约是 1 或 -1。</p>
+<p>默认按键是：</p>
+<ul><li>左右：方向键左右，以及 A / D</li><li>前后：方向键上下，以及 W / S</li></ul>
+<p><code>GetAxis</code> 松键和按键时数值会滑一段，所以起步有一点渐变。<code>GetAxisRaw</code> 是立刻到 -1、0 或 1，没有那段渐变。AI 两种都写。</p>
+<p><strong>新的输入系统（Input System）</strong>这是一个单独的包。项目里常有一个 <code>.inputactions</code> 文件，里面用动作名（比如 Move）把按键编成组。脚本里则可能出现 <code>Keyboard.current</code>，或者一个叫 <strong>Player Input</strong> 的组件。</p>
+<p>一个项目可以只用旧的、只用新的，或者两个都开。开关在：</p>
+<p><strong>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Active Input Handling</strong></p>
+<ul><li><strong>Input Manager (Old)</strong>：只有旧的。第 14 课的示例脚本按这个来写</li><li><strong>Input System Package (New)</strong>：只有新的。旧的 <code>Input.GetAxis</code> 一跑就会在 Console 报错</li><li><strong>Both</strong>：两套都能读</li></ul>
+<p>报错的大意是：你在用 UnityEngine.Input，但项目已经改成只用新输入系统。看到这类红字，先来这个开关对一下，不是走路数学坏了。</p>
+<h2>在哪里点</h2>
+<p>旧按键表：</p>
+<ol><li><strong>Edit &gt; Project Settings &gt; Input Manager</strong></li><li>展开 <strong>Axes</strong></li><li>找到 <strong>Horizontal</strong> 和 <strong>Vertical</strong></li><li>里面的 <strong>Negative Button</strong>、<strong>Positive Button</strong> 就是主键，<strong>Alt Negative / Alt Positive</strong> 是另一套键</li></ol>
+<p>Vertical 里，Positive 是“向前”的正方向（默认 up，以及备用的 W），Negative 是向后。</p>
+<p>新输入系统：</p>
+<ol><li><strong>Window &gt; Package Manager</strong>，看有没有 <strong>Input System</strong></li><li>Project 里搜 <code>.inputactions</code>，双击可以用它自带的窗口看每个动作绑了哪些键</li><li>场景里的角色身上如果有 <strong>Player Input</strong> 组件，看它的 <strong>Actions</strong> 格子指着哪一份资源</li></ol>
+<p>鼠标、手柄也在这两套里面，只是名字不同。草地走路先看键盘就够。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>在旧的 Horizontal 里把 Positive Button 从 <code>d</code> 改成别的键：如果脚本用的是 <code>GetAxis(&quot;Horizontal&quot;)</code>，往右的键就变了。脚本里没有写死字母 D</li><li>把动作名字改了，脚本还在问旧名字：人走不动，而且经常没有红字。名字是两边约好的，<code>&quot;Horizontal&quot;</code> 必须和 Input Manager 里的轴名字一致</li><li>Active Input Handling 设成只用新系统，示例那种旧写法在按播放后 Console 报错，角色不动</li><li>新系统的 <code>.inputactions</code> 里把 Move 从 WASD 改成方向键：用这份资源的角色，走路的键跟着变</li><li>界面按钮点不了，有时也是输入模块的事：场景里的 <strong>EventSystem</strong> 上，旧系统用 <strong>Standalone Input Module</strong>，新系统用 <strong>Input System UI Input Module</strong>。和第 15 课的按钮是一起的</li></ul>
+<p>输入只负责“读到了什么”。读到之后人往哪移，是移动脚本的事。改按键不会修好穿墙，也不会让胳膊开始动。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li><code>Input.GetAxis(&quot;Horizontal&quot;)</code>、<code>Input.GetKey(KeyCode.W)</code>：旧输入</li><li><code>Keyboard.current.wKey.isPressed</code>：新输入，直接问键盘</li><li><code>playerInput.actions</code> 或 <code>ReadValue&lt;Vector2&gt;()</code>：新输入，从一个动作里读到一个二维的方向（左右和前后）</li><li>“Switch Active Input Handling to Both”：两套都打开，旧脚本和新界面能共存</li><li>“Generate a C# class from the input actions”：把 <code>.inputactions</code> 生成一份代码。你只要知道按键表在那份资源里，不用去学那个生成过程</li></ul>
+<p>第 14 课的示例用旧的 <code>GetAxis</code>，因为行数少，也因为很多 AI 教程仍这样写。你的项目如果已经是新输入系统，就以你项目里的读法为准，用这一课把名字对上。</p>
+<h2>看完可以自测</h2>
+<p>打开 Project Settings，看 Active Input Handling 现在是哪一种。如果是旧的或 Both，打开 Input Manager，指出 Horizontal 的正负键各是什么。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="12.html"><span>上一课</span>动画</a>
+<a class="next" href="14.html"><span>下一课</span>角色走路</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

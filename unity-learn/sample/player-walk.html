@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>走路脚本 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="../lessons/01.html">01　Hub 和新建项目</a></li>
+<li><a href="../lessons/02.html">02　六个窗口</a></li>
+<li><a href="../lessons/03.html">03　游戏对象和组件</a></li>
+<li><a href="../lessons/04.html">04　Transform</a></li>
+<li><a href="../lessons/05.html">05　预制体</a></li>
+<li><a href="../lessons/06.html">06　场景</a></li>
+<li><a href="../lessons/07.html">07　资源和模型</a></li>
+<li><a href="../lessons/08.html">08　材质</a></li>
+<li><a href="../lessons/09.html">09　摄像机</a></li>
+<li><a href="../lessons/10.html">10　光照</a></li>
+<li><a href="../lessons/11.html">11　物理</a></li>
+<li><a href="../lessons/12.html">12　动画</a></li>
+<li><a href="../lessons/13.html">13　输入</a></li>
+<li><a href="../lessons/14.html">14　角色走路</a></li>
+<li><a href="../lessons/15.html">15　界面</a></li>
+<li><a href="../lessons/16.html">16　播放模式</a></li>
+<li><a href="../lessons/17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="how-to.html">示例怎么用</a></li>
+<li><a href="player-walk.html" aria-current="page">走路脚本</a></li>
+<li><a href="walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>走路脚本</h1><p>这是给第 14 课对照的脚本。注释说的是游戏里会发生什么。文件名要和类名保持一致，再拖进你的练习项目。</p><pre><code class="language-csharp">using UnityEngine;
+
+// 挂到角色的根物体上。根物体是 Hierarchy 里代表整个人的那一个，
+// 不要挂到胳膊、腿或摄像机上。
+//
+// 按 WASD 或方向键时，整个人在地面上移动，并转向移动的方向。
+// 如果 Inspector 里拖入了 Animator，还会把当前速度交给它。
+// 速度参数名叫 Speed。Animator 里用这个数决定播站立还是走路。
+// 走路片段在播的时候，骨骼会带动胳膊和腿。
+public class PlayerWalk : MonoBehaviour
+{
+    // Inspector 里改这个数：人每秒大约走多远。数字变大，走得更快。
+    public float walkSpeed = 3f;
+
+    // 把同一个角色上的 Animator 组件拖进来。
+    // 空着也能走，只是胳膊和腿不会播走路动画。
+    public Animator animator;
+
+    void Update()
+    {
+        // 没有按键时是 0。A/D 或左右方向键改左右，W/S 或上下方向键改前后。
+        float x = Input.GetAxis(&quot;Horizontal&quot;);
+        float z = Input.GetAxis(&quot;Vertical&quot;);
+
+        // 高度用 0，移动留在地面上。这段脚本不会把人抬起来。
+        Vector3 move = new Vector3(x, 0f, z);
+
+        // 同时按前和左时，两个方向叠在一起会更快。压回同样的速度。
+        if (move.sqrMagnitude &gt; 1f)
+        {
+            move.Normalize();
+        }
+
+        // 挪的是挂着脚本的这个物体，按世界坐标走。
+        // W 往场景的蓝色 Z 轴走，不是自动朝摄像机前方走。
+        transform.Translate(move * walkSpeed * Time.deltaTime, Space.World);
+
+        // 有输入时才转身。松键后保持最后面对的方向。
+        if (move.sqrMagnitude &gt; 0.01f)
+        {
+            transform.forward = move;
+        }
+
+        // 告诉 Animator 现在有多快。0 附近播站立，大于 0 播走路，胳膊腿才跟着片段动。
+        // 参数名 Speed 必须和 Animator 窗口里的参数名一致，大小写也要一致。
+        if (animator != null)
+        {
+            animator.SetFloat(&quot;Speed&quot;, move.magnitude);
+        }
+    }
+}
+</code></pre>
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>材质 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html" aria-current="page">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>08　材质</h1>
+<p>材质（Material）决定表面长什么样：草地是绿的，衣服是布还是塑料。它不决定人能不能穿过草地，那是碰撞体的事。</p>
+<h2>它是什么</h2>
+<p>材质是 Project 里的一种资源，扩展名 <code>.mat</code>。物体上的 <strong>Mesh Renderer</strong> 组件有一个 <strong>Materials</strong> 列表，里面填的就是材质。</p>
+<p>材质上面还要选一个着色器（Shader）。着色器要和项目的渲染管线匹配：</p>
+<ul><li>URP 项目里，常见的是 <strong>Universal Render Pipeline/Lit</strong></li><li>内置管线项目里，常见的是 <strong>Standard</strong></li></ul>
+<p>主颜色或主贴图：URP 写在 <strong>Base Map</strong> 旁边，内置管线写在 <strong>Albedo</strong>。叫法不同，都是“这层表面的基本样子”。</p>
+<p>一张贴图（Texture）是图片。材质引用图片，物体引用材质。直接把图片拖到物体上，Unity 往往会自动生成一个材质，所以 Project 里会突然多出一个 <code>.mat</code>。</p>
+<h2>在哪里点</h2>
+<p>新建：</p>
+<ol><li>Project 窗口里右键 <strong>Create &gt; Material</strong></li><li>起名，比如 <code>Grass</code></li><li>选中材质，在 Inspector 里改颜色。URP 点 Base Map 左边的色块；内置管线点 Albedo 左边的色块</li><li>把材质拖到场景里的物体上，或拖到 Mesh Renderer 的 Materials 格子里</li></ol>
+<p>换贴图：把 Project 里的图片拖到 Base Map 或 Albedo 的方框里。空着就只有纯色。</p>
+<p>看一个物体用的是哪份材质：点物体，在 Mesh Renderer 里点材质名字，Project 里会高亮那份资源。改的是这份资源时，所有用它的物体一起变。</p>
+<p>想要一棵草颜色不同：选中材质，<strong>Ctrl+D</strong> 复制一份，把新材质赋给那一棵，再改颜色。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>改颜色或贴图：画面上的表面变了。位置、碰撞、动画都不变。</li><li>一份草地材质被十个平面用着：改这一份，十块地一起变色。</li><li><strong>Smoothness</strong> 拉高：表面更亮、更像塑料或湿的。拉低更哑，草地通常偏低。</li><li>物体变成<strong>洋红色</strong>（亮粉）：材质的着色器和当前管线不匹配。最常见的是把内置管线的 Standard 材质放进了 URP 项目。选中材质，把 Shader 改成 <strong>Universal Render Pipeline/Lit</strong>，再把原来的图重新放进 Base Map。</li><li>物体全黑：可能是材质颜色是黑的，也可能是场景里没有光。先看第 10 课的灯，再看材质色块是不是黑的。</li><li>关掉 Mesh Renderer，材质还在项目里，只是这个物体不画了。</li></ul>
+<p>透明、镂空（草地贴图的边缘要透出背景）需要换支持透明的着色器，并改表面类型。URP Lit 里有一个 <strong>Surface Type</strong>，从 Opaque 改成 Transparent，边缘才有机会透。初学先认得这个开关，不用记混合公式。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Create a material and assign it to the plane” → 新建材质，拖到地面上</li><li>“The material is magenta / pink, fix the shader” → 着色器和管线不一致</li><li>“Set the base map” 或 “set the albedo” → 主贴图那一格，看你的项目是 URP 还是内置管线</li><li>“Duplicate the material so only one tree changes” → 复制材质再赋值。改原材质会牵连所有树</li><li>脚本里出现 <code>material.color</code> 或 <code>MeshRenderer</code>：运行时在改表面颜色，比如受伤变红。人走路本身不靠材质</li></ul>
+<h2>看完可以自测</h2>
+<p>给地面建一个绿色材质并赋上去。再复制一份材质，把一个立方体设成另一种颜色，确认改立方体的颜色时地面不变。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="07.html"><span>上一课</span>资源和模型</a>
+<a class="next" href="09.html"><span>下一课</span>摄像机</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

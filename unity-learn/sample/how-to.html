@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例怎么用 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="../lessons/01.html">01　Hub 和新建项目</a></li>
+<li><a href="../lessons/02.html">02　六个窗口</a></li>
+<li><a href="../lessons/03.html">03　游戏对象和组件</a></li>
+<li><a href="../lessons/04.html">04　Transform</a></li>
+<li><a href="../lessons/05.html">05　预制体</a></li>
+<li><a href="../lessons/06.html">06　场景</a></li>
+<li><a href="../lessons/07.html">07　资源和模型</a></li>
+<li><a href="../lessons/08.html">08　材质</a></li>
+<li><a href="../lessons/09.html">09　摄像机</a></li>
+<li><a href="../lessons/10.html">10　光照</a></li>
+<li><a href="../lessons/11.html">11　物理</a></li>
+<li><a href="../lessons/12.html">12　动画</a></li>
+<li><a href="../lessons/13.html">13　输入</a></li>
+<li><a href="../lessons/14.html">14　角色走路</a></li>
+<li><a href="../lessons/15.html">15　界面</a></li>
+<li><a href="../lessons/16.html">16　播放模式</a></li>
+<li><a href="../lessons/17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="how-to.html" aria-current="page">示例怎么用</a></li>
+<li><a href="player-walk.html">走路脚本</a></li>
+<li><a href="walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>示例脚本怎么放进项目</h1>
+<p>这里有两段脚本，用来对照第 14 课。它们不是作业，也不构成一个能双击打开的 Unity 项目。环境里没有 Unity，所以没有附带场景文件。</p>
+<ul><li><code>PlayerWalk.cs</code>：挂在角色根物体上。按 WASD 或方向键，整个人在地面上走，并把速度交给 Animator 的 <code>Speed</code> 参数。</li><li><code>WalkLimbs.cs</code>：同样挂在根物体上。没有走路动画片段时，用它摆动四肢子物体。</li></ul>
+<p>带骨骼、已经用 Animator 播走路的人，只挂 <code>PlayerWalk</code>。方块拼出来的人，可以两段都挂：一段负责移动，一段负责甩胳膊腿。不要把 <code>WalkLimbs</code> 和骨骼动画叠在同一个模型上。</p>
+<h2>放进去</h2>
+<ol><li>用 Hub 新建一个练习项目，模板用 3D (URP) 或普通 3D。不要建在软风原野里面。</li><li>把这两个 <code>.cs</code> 文件拷进项目的 <code>Assets</code> 文件夹。文件名要保持和类名一致：<code>PlayerWalk.cs</code>、<code>WalkLimbs.cs</code>。</li><li>回到编辑器，等它编译完。Console 没有红字，就说明脚本被认出来了。</li><li>场景里放 Plane 和 Capsule。胶囊体的 Position Y 设为 1，让它站在平面上。</li><li>把 <code>PlayerWalk</code> 加到胶囊体上。胶囊体上如果有刚体，先去掉，避免和脚本抢位置。播放，点一下 Game 窗口，再按 WASD。人会走起来，也能穿过别的物体，这是这段脚本直接改位置的结果。</li></ol>
+<p>如果红字说不能使用旧的 <code>Input</code>，打开 <strong>Edit &gt; Project Settings &gt; Player</strong>，把 <strong>Active Input Handling</strong> 改成 <strong>Both</strong> 或 <strong>Input Manager (Old)</strong>，等编辑器重启后再播。</p>
+<p>四肢和 Animator 的接法，按 <a href="../lessons/14.html">第 14 课</a> 和 <a href="../lessons/12.html">第 12 课</a> 在编辑器里点。脚本里的中文注释说的是游戏里会发生什么。</p>
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

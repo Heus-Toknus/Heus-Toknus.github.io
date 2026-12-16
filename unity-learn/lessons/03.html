@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游戏对象和组件 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html" aria-current="page">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>03　游戏对象和组件</h1>
+<p>场景里能点中的东西，几乎都是游戏对象（GameObject）。对象自己很空，具体能做什么，靠挂在身上的组件（Component）。</p>
+<h2>它是什么</h2>
+<p>游戏对象是一个容器：人、一棵草、一盏灯、一台摄像机，都是。就算什么都看不见，也可以有一个“空物体”，用来当父物体，或者专门挂脚本。</p>
+<p>组件是容器上的功能块。常见的有：</p>
+<ul><li><strong>Transform</strong>：位置、转向、大小。每个对象都有，拆不掉</li><li><strong>Mesh Filter + Mesh Renderer</strong>：用什么形状、把形状画出来</li><li><strong>Collider</strong>：用来碰撞的隐形轮廓</li><li><strong>Rigidbody</strong>：重力那些物理</li><li><strong>Animator</strong>：播动画</li><li><strong>Camera</strong>、<strong>Light</strong>：这个物体是摄像机或灯</li><li>你写的或 AI 写的脚本：挂上之后也是一块组件</li></ul>
+<p>一个对象可以有很多组件。草地走路的人，身上常常同时有外形、碰撞体、动画，再加一段移动脚本。</p>
+<h2>在哪里点</h2>
+<p>新建一个能看见的物体：</p>
+<ol><li>顶部菜单 <strong>GameObject &gt; 3D Object</strong>（游戏对象 &gt; 3D 对象）</li><li><strong>Plane</strong> 当一块地，<strong>Cube</strong> 当箱子，<strong>Capsule</strong> 当一个临时的人</li></ol>
+<p>AI 很喜欢用胶囊体（Capsule）先代表人。默认胶囊高度是 2，中心在身体中间，所以要把它放在地面上，Position Y 大约是 1，否则一半埋在地里。立方体高度是 1，中心也在中间，Y 要大约 0.5 才刚好站在高度为 0 的地面上。</p>
+<p>空物体：<strong>GameObject &gt; Create Empty</strong>。Hierarchy 里出现一个只有 Transform 的对象，Scene 里只有一个小坐标轴。</p>
+<p>给已有物体加功能：</p>
+<ol><li>在 Hierarchy 里点中它</li><li>Inspector 最下面 <strong>Add Component（添加组件）</strong></li><li>搜索名字，比如 <code>Rigidbody</code>、<code>Box Collider</code>、脚本名</li></ol>
+<p>去掉一块组件：该组件右上角三点，<strong>Remove Component</strong>。Transform 没有这一项。</p>
+<p>组件标题左边的勾，是暂时停用这块功能。物体还在场景里。</p>
+<p>改名字：点 Hierarchy 里的名字，或 Inspector 最上面的名字。名字只是给你和脚本认的，改成 <code>Player</code> 不会自动让它变成玩家，除非某段脚本确实在按这个名字或标签找它。</p>
+<p>标签在 Inspector 最上面，名字旁边的 <strong>Tag</strong>。<code>MainCamera</code> 这种标签有实际含义，第 9 课会用到。自己的标签在 <strong>Add Tag</strong> 里加。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>删掉 Hierarchy 里的对象，这一关里它就没了。Project 里的模型文件还在，那只是样板。</li><li>关掉 Mesh Renderer 的勾，物体消失在画面里，碰撞还可以在（如果碰撞体还开着）。人会“被空气挡住”，经常是这种看不见的碰撞体。</li><li>关掉整个对象顶上的勾，它不画、不碰、脚本也不跑。</li><li>把几个对象拖成父子：父物体移动、旋转、缩放，子物体一起动。软风原野里如果摄像机缩进在人下面，人一走，镜头就跟着走。</li><li>给胶囊体加一段脚本组件之后，Inspector 上会出现脚本里那些公开的格子（比如速度）。格子空着，相关功能就用不上。</li></ul>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Create a Capsule and rename it Player” → 建胶囊体，改名为 Player</li><li>“Add a Rigidbody component to the player” → 点中玩家，Add Component，搜 Rigidbody</li><li>“Parent the camera to the player” → 在 Hierarchy 里把摄像机拖到玩家下面，成为子物体</li><li>“Disable the Mesh Renderer” → 关掉网格渲染组件的勾，不是删掉人</li><li>“Create an empty GameObject called GameManager” → 建空物体。这种物体常常只是为了挂一段管全局的脚本，场景里看不见它是正常的</li></ul>
+<p>脚本也是组件。AI 说 “attach PlayerWalk to the player”，就是把名为 PlayerWalk 的脚本加到玩家身上。挂错地方（挂到了胳膊上、或挂到了摄像机上），动的就不是整个人。第 14 课会对着脚本看这件事。</p>
+<h2>看完可以自测</h2>
+<p>在练习项目里放一个 Plane 和一个 Capsule。把 Capsule 的 Y 调到 1，让它站在平面上。点中胶囊体，说出 Inspector 里现在有哪几块组件。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="02.html"><span>上一课</span>六个窗口</a>
+<a class="next" href="04.html"><span>下一课</span>Transform</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

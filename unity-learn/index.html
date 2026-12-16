@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity 基础，认得就行 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="index.html" aria-current="page">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="lessons/01.html">01　Hub 和新建项目</a></li>
+<li><a href="lessons/02.html">02　六个窗口</a></li>
+<li><a href="lessons/03.html">03　游戏对象和组件</a></li>
+<li><a href="lessons/04.html">04　Transform</a></li>
+<li><a href="lessons/05.html">05　预制体</a></li>
+<li><a href="lessons/06.html">06　场景</a></li>
+<li><a href="lessons/07.html">07　资源和模型</a></li>
+<li><a href="lessons/08.html">08　材质</a></li>
+<li><a href="lessons/09.html">09　摄像机</a></li>
+<li><a href="lessons/10.html">10　光照</a></li>
+<li><a href="lessons/11.html">11　物理</a></li>
+<li><a href="lessons/12.html">12　动画</a></li>
+<li><a href="lessons/13.html">13　输入</a></li>
+<li><a href="lessons/14.html">14　角色走路</a></li>
+<li><a href="lessons/15.html">15　界面</a></li>
+<li><a href="lessons/16.html">16　播放模式</a></li>
+<li><a href="lessons/17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="glossary.html">术语表</a></li>
+<li><a href="sample/how-to.html">示例怎么用</a></li>
+<li><a href="sample/player-walk.html">走路脚本</a></li>
+<li><a href="sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>Unity 基础，认得就行</h1>
+<p>这是给大一同学的一份 Unity 入门路径。你已经装好 Unity，也做过一个 Q 版草地走路的小游戏（软风原野）。接下来要做的，是把编辑器里那些窗口、组件和按钮对上号。以后再用 AI 做游戏，看到它说 “加一个 Rigidbody”“做一个 Prefab”，你知道它在说屏幕上的哪一块，改了之后游戏里会怎样。</p>
+<p>这里不教系统的 C#。没有变量、循环、类、面向对象那种章节，也没有编程练习。角色那一课里有两小段脚本，只为了看懂：它挂在谁身上、读了哪个键、在移动谁、胳膊和腿为什么会动。</p>
+<p>软风原野留着当对照。点来点去请另开一个练习项目，避免把已经能走的游戏改乱。</p>
+<p>手机或电脑可以直接读：<a href="https://heustokenas.cn/unity-learn/">heustokenas.cn/unity-learn</a>。网页由 <code>tools/build_site.py</code> 从这些课文生成，生成结果在 <code>site/</code>。</p>
+<h2>怎么用</h2>
+<ol><li>用 Unity Hub 新建一个 3D 项目（建议模板 <strong>3D (URP)</strong>），或者打开你已有的练习项目。</li><li>按下面的顺序读。每一课都短，读的时候在编辑器里点一下对应的地方。</li><li>看不懂某个英文词，去 <a href="glossary.html">术语表</a> 查。AI 写的说明几乎都是这些词。</li><li>想看“人怎么走、胳膊腿怎么动”，直接读第 14 课，脚本在 <a href="sample/how-to.html">sample</a>。</li></ol>
+<p>界面按 Unity 2022 LTS 和 Unity 6 的常见英文菜单来写，括号里是中文界面的叫法。小版本之间，同一个按钮可能差一个菜单位置，窗口本身是同一套。</p>
+<h2>学习顺序</h2>
+<div class="table-wrap"><table><thead><tr><th>顺序</th><th>课</th><th>看完你能认出</th></tr></thead><tbody><tr><td>1</td><td><a href="lessons/01.html">Hub 和新建项目</a></td><td>项目文件夹、编辑器版本、该用哪个模板</td></tr><tr><td>2</td><td><a href="lessons/02.html">六个窗口</a></td><td>Scene、Game、Hierarchy、Inspector、Project、Console</td></tr><tr><td>3</td><td><a href="lessons/03.html">游戏对象和组件</a></td><td>GameObject、Component、空物体</td></tr><tr><td>4</td><td><a href="lessons/04.html">Transform</a></td><td>位置、转向、大小，父子一起动</td></tr><tr><td>5</td><td><a href="lessons/05.html">预制体</a></td><td>Prefab，改一个、一群一起变</td></tr><tr><td>6</td><td><a href="lessons/06.html">场景</a></td><td>场景文件，和“整个项目”的差别</td></tr><tr><td>7</td><td><a href="lessons/07.html">资源和导入模型</a></td><td>FBX、缩放、骨骼、动画片段在导入器的哪一页</td></tr><tr><td>8</td><td><a href="lessons/08.html">材质</a></td><td>颜色和贴图；洋红色材质是什么情况</td></tr><tr><td>9</td><td><a href="lessons/09.html">摄像机</a></td><td>Game 窗口里的画面是谁照的</td></tr><tr><td>10</td><td><a href="lessons/10.html">光照</a></td><td>太阳、灯泡、影子</td></tr><tr><td>11</td><td><a href="lessons/11.html">物理</a></td><td>Rigidbody、Collider，人为什么会掉、会穿墙</td></tr><tr><td>12</td><td><a href="lessons/12.html">动画</a></td><td>Clip、Animator，站立和走路怎么切换</td></tr><tr><td>13</td><td><a href="lessons/13.html">输入</a></td><td>旧输入和新 Input System，AI 项目里两套都常见</td></tr><tr><td>14</td><td><a href="lessons/14.html">角色走路</a></td><td>移动脚本在挪谁；走路动画或甩四肢在转谁</td></tr><tr><td>15</td><td><a href="lessons/15.html">界面</a></td><td>Canvas、按钮、文字</td></tr><tr><td>16</td><td><a href="lessons/16.html">播放模式</a></td><td>试玩时改的数字，停下来为什么没了</td></tr><tr><td>17</td><td><a href="lessons/17.html">打包 Windows</a></td><td>exe 和旁边那个 <code>_Data</code> 文件夹</td></tr></tbody></table></div>
+<p>第 14 课会同时用到动画和输入，所以放在这两课后面。界面不影响人先走起来，放在角色之后。播放从第 2 课就会点，第 16 课专门讲“试玩时的修改会丢掉”。</p>
+<h2>以后打开一个 AI 做的项目，先看这三处</h2>
+<ol><li><strong>Hierarchy（层级）</strong>：这一关里有什么。人、摄像机、灯、草地在不在。</li><li><strong>Inspector（检视）</strong>：点中一个人，看身上挂了哪些组件。移动、碰撞、动画通常都在这里。</li><li><strong>Console（控制台）</strong>：有没有红字。脚本先不用逐行读，等你想知道“谁在让人动”再打开。</li></ol>
+<h2>示例脚本</h2>
+<p><a href="sample/player-walk.html">sample/PlayerWalk.cs</a> 让人在地面上走，并把速度交给 Animator。 <a href="sample/walk-limbs.html">sample/WalkLimbs.cs</a> 是没有走路动画片段时，用四肢子物体前后摆。用法写在 <a href="sample/how-to.html">sample/说明.md</a>。两段选一种方式看胳膊腿，不要叠在同一个模型上抢动作。</p>
+<h2>编写时没在编辑器里打开过</h2>
+<p>写这些课时，这台环境里没有 Unity，没法把项目真正打开点一遍。菜单和组件名按 Unity 2022.3 与 Unity 6 的公开界面来写。示例只有脚本和说明，没有附带场景文件，因为没法确认一个手写的场景能被编辑器打开。你把脚本放进自己的项目后，以编辑器里的编译结果和 Console 为准。</p>
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

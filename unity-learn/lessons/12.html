@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动画 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html" aria-current="page">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>12　动画：片段和 Animator</h1>
+<p>人在地面上挪位置，和胳膊、腿在摆，是两件事。挪位置多半是脚本在改 Transform。胳膊和腿要弯，需要一段录好的动作，再由 Animator 在合适的时候播放。没有骨骼的方块人播不了这种动作，那是第 14 课的另一种做法。</p>
+<h2>它是什么</h2>
+<p><strong>动画片段（Animation Clip）</strong> 是一段动作。走路片段里记录着：这一秒左腿在前、右胳膊在前，下一秒相反。片段是资源，扩展名常是 <code>.anim</code>，也可能包在 FBX 里面。</p>
+<p><strong>Animator</strong> 是挂在角色上的组件，负责播放。它里面要放一个 <strong>Animator Controller</strong>（动画控制器），控制器决定：现在该站着，还是该走路。</p>
+<p>控制器里你要认得这几样：</p>
+<ul><li><strong>状态</strong>：一个状态对应一段片段。常见两个，Idle（站）和 Walk（走）</li><li><strong>参数</strong>：脚本用来传消息的格子。我们用一个小数，名字叫 <code>Speed</code>。0 表示没在走，大于 0 表示在走</li><li><strong>过渡</strong>：从站到走的箭头，条件是 Speed 大于 0.1；走回到站，Speed 小于 0.1</li><li><strong>Apply Root Motion</strong>（在 Animator 组件上）：勾上时，片段自己可以把人挪走。走路片段如果已经包含“往前走”，再加一段也会改位置的脚本，人会滑步或者走得很快。片段是原地迈步的，这个勾去掉，让脚本负责人位移</li></ul>
+<h2>在哪里点</h2>
+<p>准备控制器：</p>
+<ol><li>角色身上要有 <strong>Animator</strong> 组件。带骨骼的模型拖进场景时，常常已经带了</li><li>Project 里右键 <strong>Create &gt; Animator Controller</strong>，起名，比如 <code>Player</code></li><li>把这个控制器拖到角色 Animator 组件的 <strong>Controller</strong> 格子里</li><li>菜单 <strong>Window &gt; Animation &gt; Animator</strong>，打开动画窗口。点中角色，窗口里才是这个控制器</li></ol>
+<p>放进走路和站立：</p>
+<ol><li>在 Animator 窗口空白处右键，或把 Project 里的走路片段直接拖进去，成为一个状态</li><li>站立片段同样拖进去</li><li>站立状态右键 <strong>Set as Layer Default State</strong>。默认状态是橙色的，游戏一开始先播它</li><li>左边 <strong>Parameters</strong>，加一个 <strong>Float</strong>，名字正好是 <code>Speed</code>，大小写一致</li><li>在站立状态上右键 <strong>Make Transition</strong>，再点走路状态，拉出一条箭头</li><li>点这条箭头，Inspector 里 <strong>Conditions</strong> 加一条：<code>Speed</code> <strong>Greater</strong> <code>0.1</code></li><li>取消 <strong>Has Exit Time</strong>。它勾着的时候，你按下前进，还要等站立片段播完一轮才抬腿</li><li>从走路拉一条箭头回站立，条件 <code>Speed</code> <strong>Less</strong> <code>0.1</code>，同样可以关掉 Has Exit Time，松键就停下来</li></ol>
+<p>看片段本身：<strong>Window &gt; Animation &gt; Animation</strong>（这个窗口叫 Animation，旁边另一个才叫 Animator）。这里能看到关键帧。初学先不用自己摆关键帧，只要知道动作记在片段里，什么时候切换记在 Animator 里。</p>
+<p>模型自带的走路要循环：回到第 7 课，在模型的 Animation 页给 Walk 勾上 <strong>Loop Time</strong>。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>Controller 格子是空的：角色上虽然有 Animator，什么都不播，胳膊腿保持默认姿势</li><li>只有走路状态、没有从站立连过去的条件：人可能一直在迈步，或者永远迈不了步，取决于哪个是默认状态</li><li>Speed 的名字和脚本里写的字符串不一致：脚本在喊 <code>Speed</code>，控制器里的参数叫 <code>speed</code> 或 <code>MoveSpeed</code>，动画没反应，Console 不一定报红字</li><li>Has Exit Time 开着：按键和抬腿之间有一段延迟</li><li>Loop Time 没开：迈一步就停在最后一个姿势，人还在被脚本往前推，看起来在滑</li><li>Apply Root Motion 和移动脚本同时在挪人：速度异常。原地踏步的片段，把 Apply Root Motion 关掉</li><li>方块拼的人、Rig 为 None：没有骨骼，Animator 没有可弯的胳膊腿。整个人仍可以移动</li></ul>
+<p>播放之后，Animator 窗口里会高亮当前状态。按住移动键时，高亮应该从 Idle 跳到 Walk。这是确认“胳膊腿为什么动了”的地方。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Create an Animator Controller with Idle and Walk” → 上面这一套</li><li>“Expose a float parameter called Speed” → Parameters 里的小数，给脚本用</li><li>“Turn off Has Exit Time” → 过渡箭头上的勾，让切换立刻发生</li><li>“Disable Apply Root Motion” → 不要让片段和脚本一起搬人</li><li>“The clip is inside the FBX” → 展开 Project 里的模型，小三角下面有片段</li><li>脚本里的 <code>animator.SetFloat(&quot;Speed&quot;, …)</code>：把当前有多快告诉控制器。<code>SetBool(&quot;IsWalking&quot;, true)</code> 是另一种常见写法，用勾选而不是小数，控制器里的参数类型也得是 Bool</li><li><code>animator.Play(&quot;Walk&quot;)</code>：不看条件，直接点名播这段。小项目里也有，状态机就比较简单甚至用不上</li></ul>
+<h2>看完可以自测</h2>
+<p>如果手里有带 Idle 和 Walk 的模型，按上面做成两个状态，参数名定为 Speed。播放后看着 Animator 窗口，确认默认停在站立。还没有模型也可以先把窗口打开认一遍：Controller 格子、Parameters、过渡箭头、Has Exit Time、Apply Root Motion 各在哪。第 14 课的脚本会去写这个 Speed。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="11.html"><span>上一课</span>物理</a>
+<a class="next" href="13.html"><span>下一课</span>输入</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

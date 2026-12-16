@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四肢脚本 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="../lessons/01.html">01　Hub 和新建项目</a></li>
+<li><a href="../lessons/02.html">02　六个窗口</a></li>
+<li><a href="../lessons/03.html">03　游戏对象和组件</a></li>
+<li><a href="../lessons/04.html">04　Transform</a></li>
+<li><a href="../lessons/05.html">05　预制体</a></li>
+<li><a href="../lessons/06.html">06　场景</a></li>
+<li><a href="../lessons/07.html">07　资源和模型</a></li>
+<li><a href="../lessons/08.html">08　材质</a></li>
+<li><a href="../lessons/09.html">09　摄像机</a></li>
+<li><a href="../lessons/10.html">10　光照</a></li>
+<li><a href="../lessons/11.html">11　物理</a></li>
+<li><a href="../lessons/12.html">12　动画</a></li>
+<li><a href="../lessons/13.html">13　输入</a></li>
+<li><a href="../lessons/14.html">14　角色走路</a></li>
+<li><a href="../lessons/15.html">15　界面</a></li>
+<li><a href="../lessons/16.html">16　播放模式</a></li>
+<li><a href="../lessons/17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="how-to.html">示例怎么用</a></li>
+<li><a href="player-walk.html">走路脚本</a></li>
+<li><a href="walk-limbs.html" aria-current="page">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>四肢脚本</h1><p>这是给第 14 课对照的脚本。注释说的是游戏里会发生什么。文件名要和类名保持一致，再拖进你的练习项目。</p><pre><code class="language-csharp">using UnityEngine;
+
+// 给人是“身体加四肢”拼出来的情况，没有现成走路动画片段时用。
+// 挂在角色根物体上。把左臂、右臂、左腿、右腿四个子物体拖进格子。
+// 人在按方向键移动时，四肢前后摆；松开键就回到垂下的角度。
+//
+// 如果角色已经用 Animator 播走路片段，不要再挂这个脚本，
+// 两套会抢同一只胳膊，动作会抖。
+public class WalkLimbs : MonoBehaviour
+{
+    public Transform leftArm;
+    public Transform rightArm;
+    public Transform leftLeg;
+    public Transform rightLeg;
+
+    // 摆动幅度，单位是度。太大就像在挥手，太小看不出在走。
+    public float swingAngle = 30f;
+
+    // 每秒大约摆几个来回。大一点，步频更快。
+    public float stepsPerSecond = 2f;
+
+    void Update()
+    {
+        float x = Input.GetAxis(&quot;Horizontal&quot;);
+        float z = Input.GetAxis(&quot;Vertical&quot;);
+        bool walking = x * x + z * z &gt; 0.01f;
+
+        // 站着时是 0，四肢放回原位。
+        // 走着时这个角度来回变化，所以胳膊会前后甩，而不是转到一个角度停住。
+        float swing = 0f;
+        if (walking)
+        {
+            swing = Mathf.Sin(Time.time * stepsPerSecond * Mathf.PI * 2f) * swingAngle;
+        }
+
+        // 左右相反，才像走路：左臂向前时右臂向后，腿和同侧的胳膊相反。
+        SetSwing(leftArm, swing);
+        SetSwing(rightArm, -swing);
+        SetSwing(leftLeg, -swing);
+        SetSwing(rightLeg, swing);
+    }
+
+    void SetSwing(Transform limb, float angle)
+    {
+        if (limb == null)
+        {
+            return;
+        }
+
+        // 只转这条肢体自己，不改人在世界里的位置。
+        // 相对身体转，人转身之后，甩胳膊的方向还是跟着身体。
+        // 这一行假定四肢原来的局部旋转是 0，适合方块拼出来的人。
+        // 胳膊如果左右扭而不是前后甩，是转轴和模型不一致。
+        limb.localRotation = Quaternion.Euler(angle, 0f, 0f);
+    }
+}
+</code></pre>
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

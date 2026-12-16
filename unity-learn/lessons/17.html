@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打包 Windows · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html" aria-current="page">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>17　打包成 Windows 程序</h1>
+<p>打包是把这一份项目变成一台没装 Unity 的 Windows 电脑也能玩的程序。打出来的是游戏，不是编辑器。你以后改软风原野，仍然打开 Hub 里的项目，不是去改那个 exe。</p>
+<h2>它是什么</h2>
+<p>Windows 上你得到的是一个 <code>.exe</code>，旁边还有一个同名的 <code>_Data</code> 文件夹，里面是场景、模型、声音。两个要放在一起。只把 exe 拷走，双击会打不开或马上退出。</p>
+<p>哪些关卡会进这个程序，看打包用的场景列表，不看 Project 里有多少个 <code>.unity</code> 文件。列表里没勾上的场景不会出现。列表里的第一个勾选场景，是玩家启动时进入的那一关。</p>
+<p>玩家看到的名字是 <strong>Product Name</strong>，在 <strong>Edit &gt; Project Settings &gt; Player</strong> 里。exe 的文件名常常和它一致。这里可以写成练习用的名字，不必写个人姓名。</p>
+<h2>在哪里点</h2>
+<p>先确认模块。如果构建时提示缺少 Windows Build Support：打开 Unity Hub，<strong>Installs</strong>，这一版编辑器右边的齿轮，<strong>Add modules</strong>，勾上 <strong>Windows Build Support</strong>，装完再回到项目。</p>
+<p>Unity 2022：</p>
+<ol><li><strong>File &gt; Build Settings</strong></li><li>Platform 选 <strong>PC, Mac &amp; Linux Standalone</strong></li><li>Target Platform 选 <strong>Windows</strong>，Architecture 选 <strong>x86_64</strong>（64 位）</li><li>点 <strong>Add Open Scenes</strong>，把正在编辑的草地场景加进 <strong>Scenes In Build</strong>，并勾上</li><li>点 <strong>Build</strong>，选一个空文件夹。不要选项目自己的 <code>Assets</code> 文件夹</li><li>等它跑完，到那个文件夹里找 exe 和 <code>_Data</code></li></ol>
+<p>Unity 6 的菜单多半是 <strong>File &gt; Build Profiles</strong>。选 <strong>Windows</strong>，需要的话先 <strong>Switch Platform</strong>。场景列表在这个配置里，同样要把草地场景勾上，再 <strong>Build</strong> 到一个空文件夹。</p>
+<p><strong>Development Build</strong> 先不要勾。那是带调试信息的包，更大，给你自己查问题用。平时打一个普通包即可。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>场景没进列表：编辑器里按播放能玩，双击 exe 进的是别的关，或者是一个空场景</li><li>列表里草地不是第一个：玩家启动时先看到菜单或另一关。想一打开就是草地，把草地勾到第一位</li><li>Product Name 改了：窗口标题和默认的 exe 名字变，场景里的人不会变</li><li>换了输出文件夹再打一次：得到另一份拷贝。旧文件夹里的 exe 还是上一次的内容</li><li>你在打完包之后又改了场景：exe 不会自动更新。要再打一次包，它才包含新的位置和脚本</li></ul>
+<p>脚本里的报错，打包之后没有编辑器里的 Console。所以先在编辑器里播放，把红字处理掉，再打包。打包窗口自己的报错会写在编辑器的 Console 里，也写在构建结束的提示里。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Add the scene to Scenes In Build” → 2022 的 Build Settings，或 Unity 6 的 Build Profile 场景列表</li><li>“Build a Windows x86_64 player” → 64 位 Windows 包</li><li>“Ship the exe together with the Data folder” → exe 和 <code>_Data</code> 必须在一起</li><li>“Don&#x27;t build into the Assets folder” → 输出到项目外面的空目录，避免把包再导入成资源</li><li>Player Settings 里的 <strong>Company Name</strong>、图标、分辨率：都是这个包的外皮。AI 让你改图标，是在 Player Settings 的 Icon，不是改一张草地贴图</li></ul>
+<h2>看完可以自测</h2>
+<p>把练习场景加进打包列表并勾上。打到一个空文件夹，确认里面同时有 exe 和 <code>_Data</code>。双击 exe，能看到和 Game 窗口里同一关的画面。这一步要你自己的电脑上有带 Windows 构建模块的 Unity，本仓库没法替你完成这次点击。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="16.html"><span>上一课</span>播放模式</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

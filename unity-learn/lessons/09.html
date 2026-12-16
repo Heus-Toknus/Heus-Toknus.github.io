@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>摄像机 · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html" aria-current="page">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>09　摄像机</h1>
+<p>Game 窗口里的画面，就是摄像机照到的东西。场景里的人在不在画面里，先看摄像机朝哪，不要先怀疑人被删了。</p>
+<h2>它是什么</h2>
+<p>摄像机是一个挂了 <strong>Camera</strong> 组件的游戏对象。新场景里那个 <strong>Main Camera</strong>，标签（Tag）是 <code>MainCamera</code>。脚本里写 <code>Camera.main</code>，找的就是这个标签。</p>
+<p>一个场景可以有好几台摄像机。初学的草地游戏保持一台就好。多出来的那台如果也开着，会抢画面，或者只画界面。</p>
+<p>Camera 组件上和画面直接相关的几项：</p>
+<ul><li><strong>Projection</strong>：Perspective（透视）近大远小，草地走路用这个。Orthographic（正交）没有近大远小，看起来更扁，常给平面游戏</li><li><strong>Field of View</strong>：透视时的张角。默认大约 60。数字变大，看到的范围更广，人在画面里更小</li><li><strong>Clipping Planes</strong>：Near 和 Far。比 Near 更近的、比 Far 更远的，都不画。默认 Far 常常是 1000，够用</li><li><strong>背景</strong>：内置管线里叫 <strong>Clear Flags</strong>，URP 里叫 <strong>Background Type</strong>。Skybox 是画天空盒，Solid Color 是一种纯色</li></ul>
+<h2>在哪里点</h2>
+<ol><li>Hierarchy 里点 <strong>Main Camera</strong></li><li>Inspector 里看 Camera 组件，同时看 Transform</li><li>Scene 视图里，摄像机有一个小预览窗，还有一个锥形线框，那就是它能照到的范围</li><li>Game 窗口上面有时有一个下拉，显示当前是 <strong>Display 1</strong> 以及哪台摄像机。只有一台时不用管</li></ol>
+<p>把镜头放到人身后：</p>
+<ul><li>做法一：在 Hierarchy 里把 Main Camera 拖到人下面，成为子物体，再调摄像机自己的 Position 和 Rotation，让 Game 窗口从后上方看到人。人走，镜头跟着走</li><li>做法二：摄像机和人平级，由一段脚本每帧把摄像机放到人的后上方。AI 项目里很常见，脚本名里常有 Follow、Camera</li></ul>
+<p>看玩家真正看见什么，以 <strong>Game</strong> 窗口为准。Scene 窗口是你的工作视角，可以飞到任何地方。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li>转摄像机的 Rotation：Game 里的地平线斜了或翻了。X 大约 10 到 30 度时，常常是从斜上方看地面</li><li>Field of View 拉到 90 以上：边缘被拉得很弯，草地显得很广</li><li>Far 改得很小，比如 10：人往前走几步就从画面里消失，物体还在 Hierarchy 里</li><li>背景改成 Solid Color 并设成蓝色：没有天空盒的那种天，只有一片蓝。改成 Skybox，天来自 <strong>Window &gt; Rendering &gt; Lighting</strong> 里 Environment 的天空盒</li><li>删掉 Main Camera 再播放：Game 窗口没有画面，Console 里常有没有摄像机的提示</li><li>把标签从 MainCamera 改掉：画面可能还在（这台摄像机仍在拍摄），但脚本里的 <code>Camera.main</code> 会找不到它，跟镜头的脚本会失灵</li><li>摄像机的近裁剪面 Near 太大：人靠近镜头时，脸或身体被切掉一块</li></ul>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Frame the player in the Game view” → 调的是摄像机，看 Game 窗口，不是只在 Scene 里把人放大</li><li>“Parent the camera to the player” → 摄像机缩进在人下面</li><li>“Add a camera follow script” → 摄像机多半是独立物体，脚本在抄人的位置</li><li>“Camera.main is null” → 场景里没有标签为 MainCamera 的启用摄像机</li><li>“This camera renders UI only” 或 Culling Mask 里只剩 UI：这台摄像机不画草地和人，专门画界面。画面全空时，先看 Culling Mask 是不是把 Default 层排除了</li></ul>
+<p>Culling Mask 是“这台摄像机画哪些层”。默认 Everything，什么都画。AI 为了让某样东西只被某一台摄像机看到，会改它。</p>
+<h2>看完可以自测</h2>
+<p>选中 Main Camera，在 Game 窗口里看到你的地面和胶囊体。把 Field of View 改到 30 再改回 60，看人在画面里的大小变化。看一下 Tag 是不是 MainCamera。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="08.html"><span>上一课</span>材质</a>
+<a class="next" href="10.html"><span>下一课</span>光照</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

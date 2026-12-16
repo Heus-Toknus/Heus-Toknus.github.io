@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transform · Unity 基础</title>
+  <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
+  <meta name="theme-color" content="#1f6b45">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <div class="layout">
+    <input id="nav-toggle" class="nav-toggle" type="checkbox">
+    <header class="top">
+      <a class="brand" href="../index.html">Unity 基础</a>
+      <label class="menu" for="nav-toggle">目录</label>
+    </header>
+    <nav class="side" aria-label="课程目录">
+      <p class="nav-label">读</p><ul>
+<li><a href="../index.html">开始</a></li>
+</ul>
+<p class="nav-label">课文</p><ul>
+<li><a href="01.html">01　Hub 和新建项目</a></li>
+<li><a href="02.html">02　六个窗口</a></li>
+<li><a href="03.html">03　游戏对象和组件</a></li>
+<li><a href="04.html" aria-current="page">04　Transform</a></li>
+<li><a href="05.html">05　预制体</a></li>
+<li><a href="06.html">06　场景</a></li>
+<li><a href="07.html">07　资源和模型</a></li>
+<li><a href="08.html">08　材质</a></li>
+<li><a href="09.html">09　摄像机</a></li>
+<li><a href="10.html">10　光照</a></li>
+<li><a href="11.html">11　物理</a></li>
+<li><a href="12.html">12　动画</a></li>
+<li><a href="13.html">13　输入</a></li>
+<li><a href="14.html">14　角色走路</a></li>
+<li><a href="15.html">15　界面</a></li>
+<li><a href="16.html">16　播放模式</a></li>
+<li><a href="17.html">17　打包 Windows</a></li>
+</ul>
+<p class="nav-label">查阅</p><ul>
+<li><a href="../glossary.html">术语表</a></li>
+<li><a href="../sample/how-to.html">示例怎么用</a></li>
+<li><a href="../sample/player-walk.html">走路脚本</a></li>
+<li><a href="../sample/walk-limbs.html">四肢脚本</a></li>
+</ul>
+    </nav>
+    <main>
+      <article>
+        <h1>04　Transform：位置、转向、大小</h1>
+<p>每个游戏对象身上第一块组件都是 Transform。人站在哪、脸朝哪、模型是不是大得离谱，都先看这里。</p>
+<h2>它是什么</h2>
+<p>三个数：</p>
+<ul><li><strong>Position</strong>：位置</li><li><strong>Rotation</strong>：转向，单位是度</li><li><strong>Scale</strong>：缩放。1 是原来的大小，2 是两倍，0.5 是一半</li></ul>
+<p>Unity 里 <strong>Y 朝上</strong>，<strong>X</strong> 是红箭头，<strong>Z</strong> 是蓝箭头。地面游戏里，改 Y 就是改离地高度。改 X 和 Z 是在地面上挪地方。</p>
+<p>Inspector 里这三个数，是相对<strong>父物体</strong>的。没有父物体时，就等于在世界里的位置。所以同一个“Y = 1”，人挂在一个已经抬高的空物体下面时，实际高度会再叠一层。</p>
+<p>Scene 视图工具栏上的 <strong>Local / Global</strong> 不改变 Inspector 里的数字，它只决定移动和旋转箭头跟着物体转，还是永远沿世界红绿蓝轴。</p>
+<h2>在哪里点</h2>
+<ol><li>Hierarchy 里点中物体。</li><li>Inspector 最上面就是 Transform。</li><li>在 Scene 里也可以直接拖箭头：按 <strong>W</strong> 拖位置，<strong>E</strong> 拖旋转，<strong>R</strong> 拖缩放。</li><li>组件右上角三点里的 <strong>Reset</strong>，把位置和旋转归零、缩放回到 1。</li></ol>
+<p>看坐标轴：Scene 视图右上角有一个小方向标。点它的绿顶，可以从上往下看地面，摆草地时很好用。</p>
+<h2>改了它，游戏里变什么</h2>
+<ul><li><strong>Position Y 变大</strong>：物体离地面更高。胶囊体当人时，Y 太小会陷进地里，太大就悬浮。</li><li><strong>Position Y 变成 0</strong>：物体的轴心落在高度 0。立方体和胶囊体的轴心在身体中心，所以还会埋进去一半。平面（Plane）很薄，轴心就在板面上，Y 为 0 刚好当地面。</li><li><strong>Rotation Y</strong>：左右转身。草地游戏里让人面向另一边，多半是在改这个。</li><li><strong>Scale</strong>：只改外观大小。三个数不一样（比如 X 是 2、Y 是 1）就是被拉变形了。父物体缩放不均匀时，子物体上的碰撞体可能变歪，人会被一块“看着很正常”的空气挡住。</li><li><strong>Scale 出现负数</strong>：物体被镜像。模型可能面片翻过来，看起来发黑或里外颠倒。</li><li>移动<strong>父物体</strong>，子物体的世界位置一起变，子物体自己的 Position 数字可以仍然是 0。摄像机作为人的子物体、Position 是 <code>(0, 2, -4)</code> 时，表示在人上方、身后 4 个单位，人走到哪它就跟到哪。</li></ul>
+<p>旋转用的是欧拉角，你在格子里看到 0 到 360 的数。偶尔会出现 -90 或 270 这种看起来很怪、方向却是对的数。先看 Scene 里的朝向，不要急着把每个数都改成 0。</p>
+<h2>AI 项目里怎么认</h2>
+<ul><li>“Set the player position to (0, 1, 0)” → 选中玩家，Position 填 0、1、0。Y 是 1，为了让胶囊体站在地上</li><li>“Rotate the directional light” → 转灯的 Rotation，影子的方向会变。灯的 Position 对太阳几乎没影响，第 10 课再说</li><li>“Scale the model to 1,1,1 and fix the scale in the importer” → 场景里的 Scale 先回到 1，真正的大小去模型导入设置里调，第 7 课</li><li>“Don&#x27;t parent the camera if you want a separate follow script” → 摄像机不放在人下面，而用脚本每帧去抄人的位置。Hierarchy 里摄像机和人是平级的</li><li>脚本里的 <code>transform.position</code>、<code>transform.Translate</code>、<code>transform.forward</code>：都是在改这个物体的 Transform。第 14 课的走路脚本就是这样让人动的</li></ul>
+<h2>看完可以自测</h2>
+<p>选中练习项目里的胶囊体，只改 Position Y，让它脚底贴着平面。再把 Main Camera 拖成人的子物体，改摄像机的局部位置，直到 Game 窗口从人身后看到人和地面。试完可以把摄像机拖回 Hierarchy 的最外层，恢复成互不影响的两个物体。</p>
+        <nav class="pager" aria-label="上一课和下一课">
+<a class="prev" href="03.html"><span>上一课</span>游戏对象和组件</a>
+<a class="next" href="05.html"><span>下一课</span>预制体</a>
+</nav>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
