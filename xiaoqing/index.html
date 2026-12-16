@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>小晴 · HeusTokenas</title>
+  <meta name="description" content="在浏览器里看看软风原野的小晴。按住拖动可以转身。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07060b">
+  <meta name="color-scheme" content="dark">
+  <script type="module" src="/vendor/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #07060b;
+      --ink: #f6f1e7;
+      --muted: #c4b8a8;
+      --gold: #e0c48a;
+      --gold-bright: #f3e4c2;
+      --display: "Palatino Linotype", Palatino, "Iowan Old Style", "Songti SC", "Noto Serif SC", "Times New Roman", serif;
+      --text: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: var(--text);
+    }
+    .site-home {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex: none;
+      width: 100%;
+      height: calc(2.55rem + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 1rem 0;
+      background: #07060b;
+      color: #f3e4c2;
+      text-decoration: none;
+      font-family: var(--display);
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      border-bottom: 1px solid rgba(224, 196, 138, 0.5);
+      z-index: 2;
+    }
+    .site-home:hover, .site-home:focus-visible { color: #fff6e4; }
+    .site-home:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .site-home-name { font-size: 0.98rem; }
+    .site-home-back {
+      font-family: var(--text);
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .caption {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex: none;
+      padding: 0.7rem 1rem 0.35rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(224, 196, 138, 0.28);
+    }
+    .hint {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .play {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: var(--display);
+      letter-spacing: 0.06em;
+    }
+    .play:hover, .play:focus-visible { background: var(--gold); color: #1a1408; }
+    .play:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+    model-viewer {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background:
+        radial-gradient(ellipse at 50% 78%, rgba(224, 196, 138, 0.22), transparent 36%),
+        radial-gradient(ellipse at 50% 12%, rgba(138, 96, 42, 0.18), transparent 42%),
+        var(--bg);
+      --poster-color: transparent;
+    }
+    .status {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      margin: 0;
+      text-align: center;
+      color: var(--gold-bright);
+    }
+    .status[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <a class="site-home" href="https://heustokenas.cn/"><span class="site-home-name">HeusTokenas</span><span class="site-home-back">首页</span></a>
+  <div class="stage">
+    <div class="caption">
+      <div>
+        <h1>小晴</h1>
+        <p class="hint" id="hint">按住拖动，可以转身。</p>
+      </div>
+      <a class="play" id="play" href="https://heustokenas.itch.io/softwind-walk">试玩 · Windows</a>
+    </div>
+    <model-viewer
+      id="xiaoqing"
+      src="/models/xiaoqing.glb"
+      alt="小晴"
+      camera-controls
+      touch-action="none"
+      interaction-prompt="none"
+      shadow-intensity="0.8"
+      exposure="1.05"
+      environment-image="neutral"
+      camera-orbit="18deg 78deg auto"
+      min-camera-orbit="auto 20deg 0.8m"
+      max-camera-orbit="auto 96deg auto"
+    ></model-viewer>
+    <p class="status" id="status" hidden>模型没有载入。</p>
+  </div>
+  <script>
+    (function () {
+      var en = false;
+      try { en = localStorage.getItem("heustokenas.lang") === "en"; } catch (error) {}
+      if (en) {
+        document.documentElement.lang = "en";
+        document.title = "Xiaoqing · HeusTokenas";
+        document.querySelector(".site-home-back").textContent = "Home";
+        document.getElementById("hint").textContent = "Drag to turn her around.";
+        document.getElementById("xiaoqing").setAttribute("alt", "Xiaoqing");
+        document.getElementById("status").textContent = "The model did not load.";
+      }
+      var viewer = document.getElementById("xiaoqing");
+      var status = document.getElementById("status");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      viewer.addEventListener("error", function () {
+        status.hidden = false;
+      });
+      viewer.addEventListener("load", function () {
+        var names = viewer.availableAnimations || [];
+        var idle = names.indexOf("Idle") >= 0 ? "Idle" : names.filter(function (name) {
+          return /idle/i.test(name);
+        })[0];
+        if (!idle || reduced) return;
+        viewer.animationName = idle;
+        viewer.play({ repetitions: Infinity });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -270,3 +270,45 @@ tr:last-child td { border-bottom: 0; }
 
   .pager { grid-template-columns: 1fr 1fr; }
 }
+
+.site-home {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  height: calc(2.55rem + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 1rem 0;
+  background: #07060b;
+  color: #f3e4c2;
+  text-decoration: none;
+  font-family: "Palatino Linotype", Palatino, "Iowan Old Style", "Songti SC", "Noto Serif SC", serif;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  border-bottom: 1px solid rgba(224, 196, 138, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.site-home:hover,
+.site-home:focus-visible { color: #fff6e4; }
+.site-home:focus-visible { outline: 2px solid #e0c48a; outline-offset: -2px; }
+.site-home-name { font-size: 0.98rem; }
+.site-home-back {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: #e0c48a;
+}
+
+.top { top: calc(2.55rem + env(safe-area-inset-top)); }
+@media (max-width: 919px) {
+  .side { max-height: calc(100vh - 2.55rem - env(safe-area-inset-top) - 52px); }
+}
+@media (min-width: 920px) {
+  .side {
+    top: calc(2.55rem + env(safe-area-inset-top) + 61px);
+    height: calc(100vh - 2.55rem - env(safe-area-inset-top) - 61px);
+  }
+}
