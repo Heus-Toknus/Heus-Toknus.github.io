@@ -487,6 +487,19 @@ html[lang="en"] .credit {
     0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
+.feature-version {
+  display: inline-block;
+  margin: 0.5rem auto 0;
+  padding: 0.08rem 0.55rem 0.12rem;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
 .feature .hint {
   display: block;
   margin: 0.55rem auto 0;
@@ -509,6 +522,7 @@ html[lang="en"] .credit {
   gap: 0.7rem;
   margin-top: 0;
   min-height: 3rem;
+  max-width: 100%;
   padding: 0.55rem 1.2rem;
   border: 1px solid var(--gold);
   background: rgba(224, 196, 138, 0.14);
@@ -519,6 +533,12 @@ html[lang="en"] .credit {
   line-height: 1.2;
   text-decoration: none;
   text-shadow: 0 0 16px rgba(224, 196, 138, 0.28);
+  white-space: nowrap;
+}
+
+.play-secondary {
+  background: transparent;
+  border-color: var(--gold-dim);
 }
 
 .play .arrow {
@@ -769,6 +789,15 @@ html[lang="en"] .credit {
   .play {
     width: 100%;
     max-width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .play {
+    gap: 0.45rem;
+    padding-inline: 0.85rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
   }
 }
 
