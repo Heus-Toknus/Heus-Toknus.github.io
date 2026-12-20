@@ -211,3 +211,12 @@ input.num {
   letter-spacing: 0.16em;
   color: #e0c48a;
 }
+.begin,.help { background:var(--surface); padding:1.1rem; border:1px solid var(--border); border-radius:14px; line-height:1.7; overflow-wrap:anywhere; }
+.begin h2 { margin:.35rem 0; font-size:1.35rem }
+.begin p,.help p {margin:.6rem 0}
+.begin a,.help a,summary {color:var(--primary);text-underline-offset:4px;cursor:pointer}
+.begin details {margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--border)}
+.help {margin-top:1rem;font-size:.94rem}.help pre {white-space:pre-wrap;background:var(--bg);padding:.75rem}
+.copy {display:block;margin:.4rem .5rem 0 auto;background:transparent;border:1px solid #81785f;padding:.3rem .8rem;border-radius:6px;font-size:.9rem;color:#ffe1aa}
+.code pre {overflow-wrap:anywhere}.stack>* {min-width:0}
+.begin input,.begin output {font:inherit; padding:.65rem; border:1px solid var(--border); min-width:0; border-radius:6px}.begin output {background:var(--code); color:var(--code-fg);white-space:pre-wrap}.begin code{font:1rem var(--mono);white-space:pre-wrap}

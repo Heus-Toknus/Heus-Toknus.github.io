@@ -21,7 +21,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://heustokenas.cn/images/og-cover.jpg">
   <meta name="twitter:image:alt" content="HeusTokenas">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=moon1">
+  <link rel="stylesheet" href="/night.css">
 </head>
 <body>
   <div class="veil" aria-hidden="true">
@@ -34,109 +35,34 @@
   </div>
   <div class="spot" aria-hidden="true"><span class="spot-core"></span></div>
 
-  <header class="hero">
-    <div class="mast">
-      <p class="kicker">heustokenas.cn</p>
-      <div class="lang" role="group" aria-label="语言">
+  <header class="night" id="top">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="bar frame">
+<a class="signature" href="#top"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M1 19 9 5l4 7 3-4 7 11H1M7 19l6-7 4 7M18 1v5m-2.5-2.5h5"/></svg>HeusTokenas</a>
+<nav><a href="#game"><span data-i18n="game">游戏</span></a><a href="#courses"><span data-i18n="lessons">课程</span></a><a href="#team"><span data-i18n="team">助理</span></a><a href="/purple-core/"><span data-i18n="pc">紫核计划</span></a><a href="https://github.com/Heus-Toknus">GitHub</a></nav><div class="lang" role="group" aria-label="语言">
         <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hans">中文</button>
         <span class="lang-sep" aria-hidden="true"></span>
         <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       </div>
-    </div>
-    <h1 lang="en">HeusTokenas</h1>
-    <p class="persona" lang="zh-Hans">黑厄斯-托克纳斯</p>
-    <p class="intro" data-i18n="intro">这里放着一些自己做的小东西。</p>
-    <div class="works">
-      <article class="feature">
-        <h2 class="feature-title" lang="zh-Hans">软风原野</h2>
-        <p class="feature-version" data-i18n="gameVersion">v0.8.1</p>
-        <p class="hint" data-i18n="gameHint">自己写的 Unity 草地小游戏</p>
-        <div class="feature-actions">
-          <a class="play" href="https://heustokenas.itch.io/softwind-walk">
-            <span data-i18n="playLabel">试玩 · Windows</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="play" href="/xiaoqing/">
-            <span data-i18n="previewLabel">看看小晴</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="play play-secondary" href="https://github.com/Heus-Toknus/ruanfeng-yuanye/releases/latest">
-            <span data-i18n="githubLabel">GitHub 下载</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-
-      <section class="study" aria-labelledby="study-title">
-        <h2 id="study-title" class="study-title" data-i18n="studyTitle">这些小站</h2>
-        <div class="work-row">
-          <nav class="study-links" aria-label="这些小站" data-i18n="studyLabel" data-i18n-attr="aria-label">
-            <a class="link" href="/purple-core/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans" data-i18n="purpleName">紫核计划</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="purpleHint">创作工作站的配置与攒机进度</span>
-            </a>
-            <a class="link" href="/prompt-guide/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans">提示词课</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="promptHint">8 节课，教你把话说明白</span>
-            </a>
-            <a class="link" href="/zhanke/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans">栈课</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="zhankeHint">自学 C，手机浏览器就能学</span>
-            </a>
-            <a class="link" href="/c-xiezuo/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans">写作营</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="campHint">自己写 C，编译通过才算过</span>
-            </a>
-            <a class="link" href="/manmandong-cpp/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans">慢慢懂 C++</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="cppHint">不用看视频，手机浏览器就能学</span>
-            </a>
-            <a class="link" href="/gaoshu-review/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans">高数</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="gaoshuHint">期末复习，手机浏览器就能练</span>
-            </a>
-            <a class="link" href="/unity-learn/">
-              <span class="link-main">
-                <span class="name" lang="zh-Hans">Unity 基础</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint" data-i18n="unityHint">认得编辑器，手机浏览器就能读</span>
-            </a>
-          </nav>
-          <nav class="projects" aria-label="公开项目" data-i18n="projectsLabel" data-i18n-attr="aria-label">
-            <a class="link" href="https://github.com/Heus-Toknus">
-              <span class="link-main">
-                <span class="name" data-i18n="projectsName">查看公开项目</span>
-                <span class="arrow" aria-hidden="true">→</span>
-              </span>
-              <span class="hint hint-url"><span class="url-keep">github.com/</span><wbr><span class="url-keep">Heus-Toknus</span></span>
-            </a>
-          </nav>
-        </div>
-      </section>
-    </div>
-  </header>
-
-  <main>
-    <section class="cast" aria-labelledby="cast-title">
+</div>
+<div class="frame scene" id="game">
+<div class="eyebrow">SOFTWIND WALK <i></i> v0.8.1</div>
+<h1 lang="zh-Hans">软风原野</h1>
+<p><span data-i18n="pitch">我用 Unity 做了一片草地。和小晴一起，去风里走走。</span></p>
+<div class="actions"><a href="https://heustokenas.itch.io/softwind-walk"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M6 4v16l13-8z"/></svg><span data-i18n="tryGame">试玩 · Windows</span></a><a href="/xiaoqing/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span data-i18n="model">看看小晴</span></a></div>
+<a class="releases" href="https://github.com/Heus-Toknus/ruanfeng-yuanye/releases/latest"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i18n="release">从 GitHub 下载</span></a>
+</div></header>
+<main>
+<section class="frame library" id="courses">
+<h2><span data-i18n="book">学习小站</span></h2>
+<nav class="study-links"><a href="/prompt-guide/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M3 4h18v13H10l-5 4v-4H3z M7 9h10M7 12h6"/></svg><div><strong><span data-i18n="course0">提示词课</span></strong><small><span data-i18n="detail0">用 8 节课，把想法说清楚</span></small></div></a>
+<a href="/zhanke/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M12 2 1 8l11 6 11-6zM2 12l10 6 10-6M2 16l10 6 10-6"/></svg><div><strong><span data-i18n="course1">栈课 · C 语言入门</span></strong><small><span data-i18n="detail1">Windows 零基础，写出第一个程序</span></small></div></a>
+<a href="/c-xiezuo/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 3l-4 18"/></svg><div><strong><span data-i18n="course2">C 语言写作营</span></strong><small><span data-i18n="detail2">在 Windows 上练习 8 道编程题</span></small></div></a>
+<a href="/manmandong-cpp/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg><div><strong><span data-i18n="course3">慢慢懂 C++</span></strong><small><span data-i18n="detail3">从例子里读懂 C++</span></small></div></a>
+<a href="/gaoshu-review/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M18 5Q13 0 12 9l-1 7q-1 8-6 4M5 12h13"/></svg><div><strong><span data-i18n="course4">高数复习</span></strong><small><span data-i18n="detail4">公式、例题和模拟卷</span></small></div></a>
+<a href="/unity-learn/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.45"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><div><strong><span data-i18n="course5">Unity 基础</span></strong><small><span data-i18n="detail5">认识编辑器，试着让角色走起来</span></small></div></a></nav>
+</section>
+<section id="team" class="cast" aria-labelledby="cast-title">
       <div class="cast-head">
         <p class="kicker" data-i18n="castKicker">我的助理</p>
         <h2 id="cast-title" data-i18n="castTitle">五位助理</h2>
@@ -224,7 +150,7 @@
     </section>
   </main>
 
-  <footer class="colophon">
+  <footer class="colophon"><a href="#top">HeusTokenas · <span data-i18n="homeTop">回到顶部</span></a>
     <p class="credit" data-i18n="credit">非官方同人形象，并非 DeepSeek、OpenAI、Anthropic、xAI 或 Google 的官方作品。设计脉络与社区拟人创作相关（ZipZipPipe）；DeepSeek 鲸鱼娘可追溯至上善无形 / 溟月。</p>
     <p class="org">
       <a href="https://github.com/HeusTokenas"><span data-i18n="orgName">组织页 · HeusTokenas</span></a>
@@ -250,8 +176,9 @@
     </div>
   </dialog>
 
+  <script src="/field.js"></script>
   <script src="/cast.js"></script>
-  <script src="/i18n.js"></script>
+  <script src="/i18n.js?v=moon1"></script>
   <script>
     (function () {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -1,0 +1,60 @@
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.night{position:relative;isolation:isolate;background:#09090e}
+#field,.night:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.night:after{content:"";z-index:-1;background:linear-gradient(90deg,#060609de, #08070b95 31%,transparent 68%),linear-gradient(transparent 79%,#07060b)}
+.frame{width:min(86%,1200px);margin:auto}
+.bar,.bar nav,.signature,.actions,.actions a,.releases,.eyebrow,.library h2,.study-links a{display:flex;align-items:center}
+.bar{height:84px;border-bottom:1px solid #eaca9030}
+.signature{gap:13px;font:600 1.55rem var(--display);letter-spacing:.02em}
+.signature svg{color:var(--gold);width:34px;height:34px}
+.bar nav{margin-left:auto;gap:clamp(20px,3vw,52px);font-size:.96rem}
+.bar a:hover,.releases:hover,.colophon a:hover{color:var(--gold)}
+.bar .lang{font-size:.875rem;letter-spacing:.04em;color:#ccc0ad}
+.scene{padding:clamp(90px,13vh,156px) 0 clamp(110px,15vh,185px)}
+.eyebrow{gap:18px;color:var(--gold);font: .92rem Georgia,serif;letter-spacing:.21em}
+.eyebrow i{width:54px;border-top:1px solid #d3ad70aa}
+.scene h1{font:500 clamp(60px,6.7vw,102px)/1.3 "STKaiti","KaiTi","SimSun",serif;letter-spacing:.105em;color:#ffedcb;margin:20px 0 12px;text-shadow:0 0 32px #ffcd6b35}
+.scene p{margin:0;color:#e1d7c7;max-width:min(31rem,52%);line-height:1.9;letter-spacing:.045em;text-wrap:balance}
+.actions{gap:16px;margin:36px 0 18px}
+.actions a,.releases{gap:10px;width:fit-content}
+.actions a{padding:12px 23px;border:1px solid #dabe83a3;border-radius:6px;font-size:1rem;color:#f1dbb4;background:#14110d88;transition:.25s}
+.actions a:first-child{background:linear-gradient(115deg,#f9e4b7,#d6ac66);color:#211907;font-weight:600}
+.actions svg,.releases svg{width:19px;height:19px}
+.actions a:first-child svg{fill:currentColor;width:16px}
+.actions a:hover{box-shadow:0 0 24px #e6b97244;border-color:#ffe4aa;filter:brightness(1.14)}
+.releases{font-size:.91rem;color:#d3c4ae}
+.library{padding:42px 0 84px}
+.library h2{font:500 2rem var(--display);gap:24px;margin:0 0 26px;letter-spacing:.1em}
+.library h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#c49a5d70,#c49a5d12)}
+.study-links{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4%}
+.study-links a{gap:20px;padding:24px 4px;border-bottom:1px solid var(--line);transition:.25s}
+.study-links svg{width:30px;height:30px;color:#d4af70;flex:none}
+.study-links strong{font-size:1.16rem;font-weight:500}
+.study-links small{display:block;color:var(--muted);font-size:.92rem}
+.study-links a:hover{color:var(--gold);border-color:var(--gold);background:linear-gradient(90deg,transparent,#dfb6700c,transparent)}
+.colophon>a{color:var(--gold);display:inline-block;margin-bottom:18px}
+#team{scroll-margin:24px}
+@media(max-width:960px){
+.frame{width:90%}.bar nav{gap:16px}.study-links{grid-template-columns:1fr 1fr}.signature{font-size:1.25rem}
+}
+@media(max-width:760px){
+.bar{flex-wrap:wrap;height:auto;padding-top:12px}
+.bar nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:clamp(.75rem,3.55vw,.95rem);padding:14px 0}
+.scene{padding:170px 0 65px}
+.night:after{background:linear-gradient(180deg,#07060b75,transparent 36%,#07060b88 59%,#07060b32 85%,#07060b),linear-gradient(90deg,#07060b9e,transparent)}
+.scene h1{font-size:clamp(48px,13.5vw,72px);margin:14px 0}
+.scene p{max-width:21rem;font-size:1rem;text-shadow:0 1px 3px black}
+.actions{gap:10px;margin:24px 0 14px;flex-wrap:wrap}
+.actions a{padding:12px clamp(9px,3vw,22px);font-size:.91rem;gap:6px}
+.eyebrow{font-size:.8rem;gap:10px}
+.study-links{grid-template-columns:1fr}
+.library{padding:32px 0 52px}.library h2{font-size:1.65rem;margin-bottom:6px}
+.study-links a{padding:17px 6px}
+html[lang=en] .bar nav{flex-wrap:wrap;font-size:.8rem}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .spark{position:absolute;z-index:-1;pointer-events:none;width:3px;height:3px;border-radius:50%;background:#ffe7a4;box-shadow:0 0 7px 2px #ffba38aa;animation:floatLight 9s ease-in-out infinite}
+  @keyframes floatLight{0%,100%{opacity:0}40%{opacity:.96}60%{transform:translate(-18px,-34px)}100%{transform:translate(-53px,-50px);opacity:0}}
+}

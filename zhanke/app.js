@@ -140,7 +140,7 @@ function highlight(code) {
 
 function codeHtml(code, hot) {
   const lines = String(code).replace(/\n$/, "").split("\n");
-  return `<div class="code"><pre>${lines
+  return `<div class="code"><button type="button" class="copy">复制</button><pre>${lines
     .map((line, i) => {
       const body = line.length ? highlight(line) : " ";
       const cls = hot === i + 1 ? "hot" : "";
@@ -171,14 +171,14 @@ function renderHome() {
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <div style="flex:1">
           <h1>栈课</h1>
-          <p class="sub">自学 C，学完自己写小程序</p>
+          <p class="sub">Windows · C 语言零基础</p>
         </div>
         <p class="nums muted">${mastered}/${course.length}</p>
       </div>
     </header>
     <div class="scroll">
       <div class="pad">
-        <p class="note">自己写的代码不在这里运行，用 gcc 或 clang 编译。提示和参考默认收着。</p>
+        <section class="begin"><p class="kicker">第一次写代码</p><h2>先让电脑说一句话</h2><p>用记事本写下几行字，交给 Visual Studio 的编译器，亲手做出第一个 .exe 文件。</p><a href="#/l/hello" id="restart">从准备工具开始</a> · <a href="#/l/toolchain">看懂报错</a><details><summary>接下来练什么？</summary><p>学完变量和输出，做<a href="/c-xiezuo/">写作营第 1 关</a>。学完输入、判断和循环，再做第 2 至 5 关。数组和函数学完后，挑战最后三关。</p></details></section>
         ${
           wrong.length
             ? `<p><a class="lesson-link" style="border:1px solid var(--border);background:var(--surface)" href="#/l/${esc(wrong[0].lesson.id)}"><span><span>有 ${wrong.length} 题还没做对</span><small>${esc(wrong[0].quiz.prompt)}</small></span></a></p>`
@@ -217,6 +217,7 @@ function renderHome() {
         mastered === 0 ? "从第一课开始" : mastered === course.length ? "再看结业" : `继续 · ${esc(next.title)}`
       }</a>
     </div></footer>`;
+  app.querySelector("#restart").onclick = () => { state.step.hello = 0; save(); };
   app.querySelectorAll("[data-chapter]").forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.getAttribute("data-chapter");
@@ -256,6 +257,7 @@ function renderLesson(id) {
       <article class="pad stack">
         <p class="kicker">${esc(stepName(step))}</p>
         <div id="body"></div>
+        <details class="help"><summary>怎样在 Windows 上运行？</summary><p>第一次先按<a href="/zhanke/#/l/hello">第一课</a>准备 CPractice 文件夹。没有编译器时可看<a href="https://learn.microsoft.com/zh-cn/cpp/build/walkthrough-compile-a-c-program-on-the-command-line?view=msvc-170" target="_blank" rel="noopener">微软安装说明</a>。</p><p>把完整程序用 UTF-8 保存到这个文件夹，文件名为 main.c。下载的文件也要移到这里，遇到重名先备份。打开「开发人员命令提示符」，逐行执行。第一课把 main 换成 hello。</p><pre>cd /d "%USERPROFILE%\\CPractice"\nchcp 65001\ncl /nologo /W4 /utf-8 /std:c11 /D_CRT_SECURE_NO_WARNINGS main.c &amp;&amp; main.exe</pre><p>如果光标停着，按题目输入数字并回车。按 Ctrl + C 可停止。C1083 核对文件名，C2143 检查上一行分号，LNK1168 先关掉上次运行的程序。</p></details>
       </article>
     </div>
     <footer class="dock"><div class="dock-inner">
@@ -289,11 +291,27 @@ function stepBody(lesson, step) {
   if (step.kind === "cover") {
     box.innerHTML = `<h2 style="font-size:1.5rem">${esc(lesson.title)}</h2>
       <p class="goal">${esc(lesson.goal)}</p>
-      <p class="note">${esc(lesson.chapterTitle)} · ${lesson.minutes} 分钟。自己写的题在电脑上用 gcc 编译，提示先别看。</p>`;
+      <p class="note">${esc(lesson.chapterTitle)} · ${lesson.minutes} 分钟。先看例子，再自己改一个地方，观察结果。</p>`;
     return box;
   }
   if (step.kind === "read") {
     box.append(blocksNode(step.blocks));
+    if (lesson.id === "hello" && step.kicker.startsWith("第 4 步")) {
+      const demo = document.createElement("section");
+      demo.className = "begin stack";
+      demo.innerHTML = `<label for="greeting">试着改一下名字（模拟输出）</label>
+        <input id="greeting" maxlength="24" value="Ming" autocomplete="off">
+        <code></code><div>屏幕上会显示</div><output aria-live="polite"></output>`;
+      const input = demo.querySelector("input");
+      const update = () => {
+        const safe = input.value.replace(/[%"\\]/g, c => c === "%" ? "%%" : "\\" + c);
+        demo.querySelector("code").textContent = `printf("${safe}\\n");`;
+        demo.querySelector("output").textContent = input.value || "（空行）";
+      };
+      input.addEventListener("input", update);
+      update();
+      box.append(demo);
+    }
     return box;
   }
   if (step.kind === "write") {
@@ -514,7 +532,18 @@ function quizNode(quiz) {
   return box;
 }
 
-fetch("./course.json")
+app.addEventListener("click", async event => {
+  const btn = event.target.closest(".copy");
+  if (!btn) return;
+  const lines = Array.from(btn.nextElementSibling.children, el => el.textContent);
+  try {
+    await navigator.clipboard.writeText(lines.join("\n"));
+    btn.textContent = "已复制";
+  } catch { btn.textContent = "请手动复制"; }
+  setTimeout(() => { btn.textContent = "复制"; }, 1800);
+});
+
+fetch("./course.json?v=win1")
   .then((response) => {
     if (!response.ok) throw new Error("course");
     return response.json();
