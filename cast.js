@@ -8,80 +8,143 @@
   const previous = controls.querySelector("[data-prev]");
   const next = controls.querySelector("[data-next]");
   const position = controls.querySelector(".cast-position");
-  const hint = document.querySelector(".scroll-hint");
   const portrait = dialog.querySelector(".profile-art img");
   const nameEl = dialog.querySelector("#profile-name");
   const roleEl = dialog.querySelector(".profile-role");
   const bioEl = dialog.querySelector(".profile-bio");
   const closeButton = dialog.querySelector(".profile-close");
-  const tolerance = 2;
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phoneQuery = window.matchMedia("(max-width: 720px)");
   const panel = dialog.querySelector(".profile-panel");
   const bar = dialog.querySelector(".profile-bar");
 
+  const cast = document.querySelector(".cast");
+  const roster = cast.querySelector(".roster");
+  const faces = cast.querySelector(".faces");
+  const selection = cast.querySelector(".selection");
+  const actions = cast.querySelector(".cast-actions");
+  const details = actions.querySelector(".details");
+  const speech = cast.querySelector(".speech");
+
   let opener = null;
-  let savedLeft = 0;
   let savedTop = 0;
+  let current = 0;
+  let lines = [];
+  const visits = cards.map(() => 0);
+  let speechTimer;
 
-  function update() {
-    const maxScroll = lineup.scrollWidth - lineup.clientWidth;
-    controls.hidden = maxScroll <= tolerance;
-    if (controls.hidden) return;
-
-    previous.setAttribute("aria-disabled", String(lineup.scrollLeft <= tolerance));
-    next.setAttribute("aria-disabled", String(lineup.scrollLeft >= maxScroll - tolerance));
-
-    const bounds = lineup.getBoundingClientRect();
-    const visible = cards.filter((card) => {
-      const rect = card.getBoundingClientRect();
-      return rect.left >= bounds.left - tolerance && rect.right <= bounds.right + tolerance;
-    });
-    if (!visible.length) return;
-
-    const first = cards.indexOf(visible[0]) + 1;
-    const last = cards.indexOf(visible[visible.length - 1]) + 1;
-    const name = visible[0].querySelector(".who").textContent.trim();
-    const label = first === last
-      ? `${first} / ${cards.length} \u00b7 ${name}`
-      : `${first}\u2013${last} / ${cards.length}`;
-    if (position.textContent !== label) position.textContent = label;
+  function clearSpeech() {
+    clearTimeout(speechTimer);
+    speech.textContent = "";
   }
 
-  function move(direction) {
-    const current = lineup.scrollLeft;
-    const maxScroll = lineup.scrollWidth - lineup.clientWidth;
-    const padding = parseFloat(getComputedStyle(lineup).scrollPaddingLeft) || 0;
-    const start = lineup.getBoundingClientRect().left + padding;
-    const stops = cards.map((card) => {
-      const offset = current + card.getBoundingClientRect().left - start;
-      return Math.max(0, Math.min(offset, maxScroll));
-    });
-    const target = direction > 0
-      ? stops.find((offset) => offset > current + tolerance)
-      : stops.reduce((found, offset) => (offset < current - tolerance ? offset : found), undefined);
-    if (target === undefined) return;
-    if (motionQuery.matches) lineup.scrollLeft = target;
-    else lineup.scrollTo({ left: target, behavior: "smooth" });
+  function speak() {
+    clearSpeech();
+    const phrases = lines[current];
+    speech.textContent = phrases[visits[current]++ % phrases.length];
+    if (document.documentElement.dataset.motion === "on") {
+      speech.animate({ opacity: [0, 1], scale: [.95, 1] }, { duration: 250, easing: "ease-out" });
+    }
+    speechTimer = setTimeout(clearSpeech, 5200);
   }
 
-  previous.addEventListener("click", () => {
-    if (previous.getAttribute("aria-disabled") === "true") return;
-    move(-1);
-  });
-  next.addEventListener("click", () => {
-    if (next.getAttribute("aria-disabled") === "true") return;
-    move(1);
+  const portraits = cards.map((card, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    const crop = document.createElement("span");
+    const face = card.querySelector("img").cloneNode();
+    face.alt = "";
+    face.removeAttribute("data-i18n");
+    face.removeAttribute("data-i18n-attr");
+    crop.append(face);
+    button.append(crop);
+    button.addEventListener("click", () => select(i));
+    faces.append(button);
+    return button;
   });
 
-  lineup.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  if ("ResizeObserver" in window) new ResizeObserver(() => update()).observe(lineup);
-  lineup.querySelectorAll("img").forEach((img) => {
-    if (!img.complete) img.addEventListener("load", update, { once: true });
+  function select(index, direction = index - current) {
+    clearSpeech();
+    current = (index + cards.length) % cards.length;
+    roster.style.setProperty("--slide", direction < 0 ? "max(-4vw, -22px)" : "min(4vw, 22px)");
+    roster.style.setProperty("--glow", cards[current].style.getPropertyValue("--glow"));
+    cards.forEach((card, i) => {
+      card.classList.toggle("selected", i === current);
+      card.inert = i !== current;
+      portraits[i].setAttribute("aria-pressed", String(i === current));
+    });
+    position.textContent = String(current + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
+    selection.textContent = cards[current].querySelector(".who").textContent;
+  }
+  controls.hidden = actions.hidden = false;
+  roster.classList.add("ready");
+  select(0);
+  new IntersectionObserver(([entry]) => {
+    roster.classList.toggle("in-view", entry.isIntersecting);
+  }).observe(roster);
+  previous.addEventListener("click", () => select(current - 1));
+  next.addEventListener("click", () => select(current + 1));
+  actions.querySelector(".talk").addEventListener("click", speak);
+  details.addEventListener("click", () => openProfile(details));
+  cast.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const onPortrait = faces.contains(event.target);
+    const onArt = event.target.closest(".standee-open");
+    const onName = event.target.closest(".who-open");
+    select(current + (event.key === "ArrowRight" ? 1 : -1));
+    if (onPortrait) portraits[current].focus({ preventScroll: true });
+    if (onArt || onName) cards[current].querySelector(onArt ? ".standee-open" : ".who-open").focus({ preventScroll: true });
   });
-  update();
-  if (hint) hint.hidden = true;
+
+  // Touch-action leaves vertical navigation to the browser. Only a horizontal
+  // gesture changes the selection, and a drag never doubles as a greeting.
+  cards.forEach(card => {
+    const art = card.querySelector(".standee-open");
+    const name = card.querySelector(".who-open");
+    let start = null;
+    let moved = false;
+    name.addEventListener("click", () => openProfile(name));
+    art.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      moved = false;
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      art.setPointerCapture(event.pointerId);
+    });
+    art.addEventListener("pointermove", event => {
+      if (!start || event.pointerId !== start.id) return;
+      const dx = event.clientX - start.x;
+      if (Math.hypot(dx, event.clientY - start.y) > 10) moved = true;
+      if (moved && document.documentElement.dataset.motion === "on") {
+        art.style.transform = "translateX(" + Math.max(-45, Math.min(45, dx * .35)) + "px)";
+      }
+    });
+    art.addEventListener("pointerup", event => {
+      if (!start || event.pointerId !== start.id) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        moved = true;
+        select(current + (dx < 0 ? 1 : -1));
+      }
+    });
+    art.addEventListener("lostpointercapture", event => {
+      if (!start || event.pointerId !== start.id) return;
+      art.style.transform = "";
+      start = null;
+    });
+    art.addEventListener("click", event => {
+      if (event.detail === 0 || !moved) speak();
+    });
+  });
+
+  document.addEventListener("site-lang", event => {
+    lines = event.detail.lines;
+    portraits.forEach((portrait, i) => {
+      portrait.setAttribute("aria-label", cards[i].querySelector(".who").textContent);
+    });
+    select(current);
+  });
 
   function focusable() {
     return [...dialog.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
@@ -89,14 +152,12 @@
   }
 
   function restorePlace() {
-    lineup.scrollLeft = savedLeft;
-    window.scrollTo({ top: savedTop, left: 0, behavior: "auto" });
+    window.scrollTo({ top: savedTop, left: 0, behavior: "instant" });
   }
 
   function setExpanded(card, open) {
-    card.querySelectorAll(".standee-open, .who-open").forEach((el) => {
-      el.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    card.querySelector(".who-open").setAttribute("aria-expanded", String(open));
+    details.setAttribute("aria-expanded", String(open));
   }
 
   function syncSheet() {
@@ -118,8 +179,8 @@
   }
 
   function openProfile(button) {
-    const card = button.closest(".standee");
-    if (!card) return;
+    const card = cards[current];
+    clearSpeech();
     const img = card.querySelector("img");
     portrait.src = img.getAttribute("src");
     portrait.alt = img.getAttribute("alt") || "";
@@ -129,10 +190,8 @@
     const glow = card.style.getPropertyValue("--glow").trim();
     if (glow) dialog.style.setProperty("--glow", glow);
 
-    cards.forEach((item) => setExpanded(item, false));
     setExpanded(card, true);
     opener = button;
-    savedLeft = lineup.scrollLeft;
     savedTop = window.scrollY;
     panel.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
@@ -140,66 +199,6 @@
     closeButton.focus({ preventScroll: true });
     restorePlace();
   }
-
-  let arm = null;
-  let suppressClick = false;
-
-  lineup.addEventListener("pointerdown", (event) => {
-    suppressClick = false;
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      arm = null;
-      return;
-    }
-    const button = event.target.closest(".standee-open, .who-open");
-    if (!button || !lineup.contains(button)) {
-      arm = null;
-      return;
-    }
-    arm = {
-      id: event.pointerId,
-      x: event.clientX,
-      y: event.clientY,
-      left: lineup.scrollLeft,
-      top: window.scrollY,
-      moved: false
-    };
-  }, { passive: true });
-
-  lineup.addEventListener("pointermove", (event) => {
-    if (!arm || event.pointerId !== arm.id || arm.moved) return;
-    if (Math.hypot(event.clientX - arm.x, event.clientY - arm.y) > 10) arm.moved = true;
-  }, { passive: true });
-
-  function noteScrollGesture(event) {
-    if (!arm || event.pointerId !== arm.id) return;
-    const scrolled = arm.moved
-      || Math.abs(lineup.scrollLeft - arm.left) > tolerance
-      || Math.abs(window.scrollY - arm.top) > tolerance;
-    arm = null;
-    if (!scrolled) return;
-    suppressClick = true;
-    setTimeout(() => {
-      suppressClick = false;
-    }, 400);
-  }
-
-  lineup.addEventListener("pointerup", noteScrollGesture, { passive: true });
-  lineup.addEventListener("pointercancel", (event) => {
-    if (!arm || event.pointerId !== arm.id) return;
-    arm = null;
-    suppressClick = true;
-    setTimeout(() => {
-      suppressClick = false;
-    }, 400);
-  });
-
-  lineup.addEventListener("click", (event) => {
-    const button = event.target.closest(".standee-open, .who-open");
-    const skip = suppressClick;
-    suppressClick = false;
-    if (!button || !lineup.contains(button) || skip) return;
-    openProfile(button);
-  });
 
   closeButton.addEventListener("click", () => {
     dialog.close();
@@ -225,21 +224,8 @@
     }
   });
 
-  document.addEventListener("site-lang", () => {
-    update();
-    if (!dialog.open) return;
-    const expanded = lineup.querySelector(".standee-open[aria-expanded='true']");
-    const card = expanded && expanded.closest(".standee");
-    if (!card) return;
-    const img = card.querySelector("img");
-    portrait.alt = img.getAttribute("alt") || "";
-    nameEl.textContent = card.querySelector(".who").textContent.trim();
-    roleEl.textContent = card.querySelector(".role").textContent.trim();
-    bioEl.textContent = card.querySelector(".bio").textContent.trim();
-  });
-
   dialog.addEventListener("close", () => {
-    cards.forEach((item) => setExpanded(item, false));
+    setExpanded(cards[current], false);
     syncSheet();
     restorePlace();
     if (opener) opener.focus({ preventScroll: true });

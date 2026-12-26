@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-270 -270 540 540" fill="none" stroke="#ecc88b" stroke-width="1">
+  <defs>
+    <g id="pole">
+      <path d="M0-261Q2-240 13-237 2-234 0-213-2-234-13-237-2-240 0-261Z"/>
+      <path d="M0-246 4-237 0-228-4-237Z" fill="#f6dfad" stroke="none"/>
+      <path d="M15-249 27-236 15-224M-15-249-27-236-15-224" opacity=".6"/>
+    </g>
+    <g id="tick">
+      <path d="M0-241v6M0-228v17"/>
+      <path d="M-3-231 0-234 3-231 0-228Z" fill="#ffe1a3" stroke="none"/>
+      <path opacity=".5" d="M11-231v6m9-5v4m9-3v4m9-3v4m9-2v6"/>
+    </g>
+    <g id="sector">
+      <use xlink:href="#pole"/>
+      <use xlink:href="#tick" transform="rotate(15)"/>
+      <use xlink:href="#tick" transform="rotate(30)"/>
+      <use xlink:href="#tick" transform="rotate(45)"/>
+      <use xlink:href="#tick" transform="rotate(60)"/>
+      <use xlink:href="#tick" transform="rotate(75)"/>
+      <path d="M28-235A237 237 0 0 1 235-28M35-243A246 246 0 0 1 243-35" opacity=".56"/>
+      <path d="M59-222Q115-151 163-163 151-115 222-59" opacity=".5"/>
+      <circle cx="163" cy="-163" r="7" fill="#241f1b"/>
+      <circle cx="163" cy="-163" r="2.5" fill="#f3d399" stroke="none"/>
+    </g>
+  </defs>
+  <circle r="220" opacity=".6"/>
+  <circle r="202" stroke-dasharray="1 6" stroke-width="2" opacity=".65"/>
+  <circle r="188" opacity=".22"/>
+  <use xlink:href="#sector"/>
+  <use xlink:href="#sector" transform="rotate(90)"/>
+  <use xlink:href="#sector" transform="rotate(180)"/>
+  <use xlink:href="#sector" transform="rotate(270)"/>
+</svg>

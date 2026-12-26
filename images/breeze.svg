@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 112" fill="none">
+  <defs>
+    <linearGradient id="haze">
+      <stop stop-color="#ce9a49" stop-opacity="0"/>
+      <stop offset=".37" stop-color="#ce9a49" stop-opacity=".68"/>
+      <stop offset=".63" stop-color="#f8d897" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#e0ab57" stop-opacity="0"/>
+    </linearGradient>
+    <path id="spark" fill="#ffe3a6" d="M0 -6Q.5 -.5 5 0 .5 .5 0 6 -.5 .5 -5 0 -.5 -.5 0 -6"/>
+    <path id="bird" fill="#e5c994" d="M0 0Q8 -1 11 6 17 0 23 2 14 3 11 9 6 2 0 0"/>
+  </defs>
+  <g stroke="url(#haze)" stroke-width=".85">
+    <path opacity=".55" d="M0 77C104 141 255 34 350 63S535 140 680 18"/>
+    <path d="M0 72C145 156 199 29 360 74S561 103 680 28"/>
+    <path opacity=".5" d="M0 75C140 158 200 21 365 70S560 107 680 20"/>
+    <path opacity=".35" d="M0 45C204 171 329 4 458 48S572 86 680 43"/>
+    <path d="M0 40C172 171 360 8 476 61S596 54 680 47"/>
+    <path opacity=".5" d="M0 92C214 -8 286 170 499 77S623 64 680 58"/>
+    <path opacity=".4" d="M0 85C210 -18 275 176 496 74S638 58 680 52"/>
+  </g>
+  <g opacity=".84">
+    <use href="#bird" transform="translate(386 29) rotate(-20) scale(.86)"/>
+    <use href="#bird" transform="translate(425 20) rotate(8) scale(.5)"/>
+    <use href="#bird" transform="translate(360 24) rotate(-5) scale(.48)"/>
+    <use href="#bird" transform="translate(340 37) rotate(-12) scale(.37)"/>
+    <use href="#spark" x="495" y="63"/>
+    <use href="#spark" x="217" y="77"/>
+    <use href="#spark" transform="translate(305 48) scale(.64)"/>
+    <use href="#spark" transform="translate(432 88) scale(.64)"/>
+    <use href="#spark" transform="translate(155 35) scale(.52)"/>
+    <use href="#spark" transform="translate(555 34) scale(.6)"/>
+  </g>
+</svg>

@@ -2,6 +2,19 @@
   const KEY = "heustokenas.lang";
   const strings = {
     zh: {
+      motion: "页面动效",
+      moon: "轻触月亮",
+      practice: "开始练习",
+      course6: "C 语言随身练",
+      detail6: "18 道基础题 · 6 道编程题 · 错题本",
+      talk: "聊一句",
+      lines: [
+        ["嘘，水下有星星。", "线索找到了！顺着这条河往上走。", "我潜到最深处，发现月亮也在那儿。"],
+        ["有个念头？说一半也行。", "别急，先把第一句写下来。", "云朵落在角上了，帮我摘一下？"],
+        ["翻到有草叶书签的那一页吧。", "风刚替我们翻了一页。", "这一页留白，给今晚的月亮。"],
+        ["要听真话，还是先去吹吹风？", "我这把斧子，专砍多余的步骤。", "好吧，今晚的月色确实没得挑。"],
+        ["你看，那几颗星连起来像什么？", "一个点子，三条岔路。选哪条？", "猜猜我尾巴上藏了几颗星？"]
+      ],
       course0: "提示词课",
       detail0: "用 8 节课，把想法说清楚",
       course1: "栈课 · C 语言入门",
@@ -30,14 +43,14 @@
       locale: "zh_CN",
       htmlLang: "zh-Hans",
       langLabel: "语言",
-      navLabel: "链接",
+      navLabel: "主导航",
       gameHint: "自己写的 Unity 草地小游戏",
       gameVersion: "v0.8.1",
       playLabel: "试玩 · Windows",
       previewLabel: "看看小晴",
       githubLabel: "GitHub 下载",
       studyTitle: "这些小站",
-      studyLabel: "这些小站",
+      studyLabel: "课程列表",
       promptHint: "8 节课，教你把话说明白",
       zhankeHint: "自学 C，手机浏览器就能学",
       campHint: "自己写 C，编译通过才算过",
@@ -82,6 +95,19 @@
       alt5: "Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。"
     },
     en: {
+      motion: "Page motion",
+      moon: "Tap the moon",
+      practice: "Start practice",
+      course6: "C Practice",
+      detail6: "18 questions, 6 coding tasks and a review log",
+      talk: "Say hello",
+      lines: [
+        ["Shh, there are stars underwater.", "A clue! Follow this river upstream.", "I went all the way down. The moon was there too."],
+        ["An idea? Half a thought will do.", "Take your time. Write the first line.", "A cloud caught on my horn. A little help?"],
+        ["Look for the page marked with a blade of grass.", "The breeze just turned a page for us.", "Leave this page blank for tonight’s moon."],
+        ["Want the truth, or a walk first?", "This axe cuts out unnecessary steps.", "Fine. Even I can’t fault that moon."],
+        ["What do you see in those stars?", "One idea, three paths. Which one?", "Guess how many stars I hid in my tail?"]
+      ],
       course0: "Prompt Writing",
       detail0: "Eight lessons in clear instructions",
       course1: "Learn C",
@@ -110,14 +136,14 @@
       locale: "en_US",
       htmlLang: "en",
       langLabel: "Language",
-      navLabel: "Links",
+      navLabel: "Main navigation",
       gameHint: "A small Unity grass game I wrote.",
       gameVersion: "v0.8.1",
       playLabel: "Play · Windows",
       previewLabel: "See Xiaoqing",
       githubLabel: "GitHub Release",
       studyTitle: "These sites",
-      studyLabel: "These sites",
+      studyLabel: "Course list",
       promptHint: "Eight lessons. Learn to say it plainly.",
       zhankeHint: "Learn C on your own. A phone browser is enough.",
       campHint: "Write the C yourself. It counts only when it compiles.",
@@ -203,7 +229,7 @@
         localStorage.setItem(KEY, current);
       } catch (error) {}
     }
-    document.dispatchEvent(new CustomEvent("site-lang", { detail: { lang: current } }));
+    document.dispatchEvent(new CustomEvent("site-lang", { detail: { lang: current, lines: pack.lines } }));
   }
 
   group.addEventListener("click", (event) => {
@@ -215,6 +241,5 @@
     apply(lang, true);
   });
 
-  const initial = saved();
-  if (initial === "en") apply("en", false);
+  apply(saved() || "zh", false);
 })();
