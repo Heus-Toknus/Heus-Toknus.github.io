@@ -1,0 +1,81 @@
+@import url("/toast.css");
+
+.journal {
+  width: min(570px,94vw);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid #957446a6;
+  border-radius: 10px;
+  background: radial-gradient(ellipse 74% 48% at 98% 0%, #7750222d, transparent), #111015;
+  box-shadow: 0 24px 78px #000a;
+  --pad: clamp(18px, 4.8vw, 32px);
+}
+.journal::backdrop { background: #040409cb; }
+html[data-motion="on"] .journal[open] { animation: arrive .38s var(--ease); }
+.journal-shell { display: flex; flex-direction: column; max-height: min(790px,92vh); max-height: min(790px,92dvh); }
+.journal header, .journal nav, .journal label, .resume, .medals li, .course-row { display: flex; align-items: center; }
+.journal header { padding: 20px var(--pad) 6px; justify-content: space-between; }
+.journal h2 { font: 500 1.55rem var(--display); letter-spacing: .08em; }
+.journal h2::before { content: "✦"; margin-right: .5em; color: var(--gold); }
+.dismiss { font: 300 30px/1 var(--text); width: 44px; height: 44px; margin-right: -10px; color: var(--muted); }
+.journal nav { padding: 0 var(--pad); border-bottom: 1px solid var(--line); gap: clamp(15px,5vw,34px); }
+.journal nav button { min-height: 48px; font-size: .95rem; border-bottom: 2px solid transparent; color: var(--muted); }
+.journal nav [aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+.journal button:hover, .journal a:hover { color: var(--gold-bright); }
+.pages { padding: 22px var(--pad) 28px; overflow-y: auto; overscroll-behavior: contain; }
+.journal small, .journal .note { font-size: .82rem; color: var(--muted); }
+.journal .note { margin-top: 12px; }
+.metrics { display: grid; grid-template-columns: repeat(3,1fr); margin-bottom: 15px; }
+.metrics div { display: grid; justify-items: center; }
+.metrics div + div { border-left: 1px solid var(--line); }
+.metrics b { font: 1.55rem/1.35 Georgia,serif; color: var(--gold-bright); }
+.resume, .journal-action {
+  border: 1px solid #c9a36477;
+  padding: 10px 15px;
+  color: var(--gold);
+  background: linear-gradient(112deg,#d2a6621a,#d2a66206);
+  border-radius: 5px;
+  font-size: .9rem;
+}
+.resume { justify-content: space-between; margin-block: 18px 8px; }
+.course-row { justify-content: space-between; flex-wrap: wrap; gap: 5px; padding: 9px 0; font-size: .92rem; }
+.course-row small { margin-left: auto; }
+.course-row progress { width: 100%; height: 4px; border: 0; appearance: none; background: #302a27; }
+.course-row progress::-webkit-progress-bar { background: #302a27; }
+.course-row progress::-webkit-progress-value { background: var(--gold); }
+.course-row progress::-moz-progress-bar { background: var(--gold); }
+.collection { color: var(--gold-bright); letter-spacing: .045em; }
+.medals { padding: 0; margin: 16px 0 0; display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.medals li {
+  padding: 15px 13px;
+  gap: 12px;
+  background: #ffffff03;
+  border: 1px solid #ffffff13;
+  border-radius: 5px;
+  color: #afa59c;
+}
+.medals svg { width: 26px; height: 26px; stroke-width: 1.15; }
+.medals b { font-weight: 500; font-size: .95rem; }
+.medals small { display: block; font-size: .78rem; }
+.medals .earned { color: var(--gold); background: linear-gradient(125deg,#bf934122,#c29f5a04); border-color: #b496564d; }
+.earned svg { filter: drop-shadow(0 0 6px #efc06d77); }
+.journal label { justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); gap: 6px; font-size: .94rem; }
+.journal select { max-width: 54%; font: inherit; color: var(--gold); border: 1px solid var(--line); border-radius: 4px; background: #18161b; padding: 6px; }
+.journal input { accent-color: var(--gold); width: 20px; height: 20px; cursor: pointer; }
+.journal h3 { margin-top: 22px; font-weight: 500; font-size: .97rem; color: var(--gold); }
+.journal h3 + .note { margin-top: 4px; }
+.journal-action { margin-top: 12px; margin-right: 4px; min-width: 110px; }
+@media (max-width: 485px) {
+  .journal header { padding-top: 10px; padding-bottom: 0; }
+  .journal h2 { font-size: 1.25rem; }
+  .medals { gap: 6px; }
+  .medals li { display: block; padding: 12px; }
+  .medals svg { margin-bottom: 5px; width: 21px; height: 21px; }
+  .medals b, .journal nav button, .journal label { font-size: .85rem; }
+  .journal small, .journal .note { font-size: .75rem; }
+  .course-row, .resume { font-size: .82rem; }
+  .journal-action { min-width: 98px; padding-inline: 10px; }
+}

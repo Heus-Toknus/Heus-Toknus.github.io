@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unity 基础，认得就行 · Unity 基础</title>
   <meta name="description" content="用手机或电脑读 Unity 编辑器的基础：窗口、组件、物理、动画和角色走路。">
-  <meta name="theme-color" content="#1f6b45">
+  <meta name="theme-color" content="#0d0c10">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="/study.css">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
 </head>
 <body>
-  <a class="site-home" href="https://heustokenas.cn/"><span class="site-home-name">HeusTokenas</span><span class="site-home-back">首页</span></a>
+  <div class="study-bar">
+    <a href="/#courses">← HeusTokenas</a>
+    <a href="/#archive">学习档案 <span aria-hidden="true">↗</span></a>
+  </div>
   <div class="layout">
     <input id="nav-toggle" class="nav-toggle" type="checkbox">
     <header class="top">
@@ -53,7 +59,7 @@
 <p>这是给大一同学的一份 Unity 入门路径。你已经装好 Unity，也做过一个 Q 版草地走路的小游戏（软风原野）。接下来要做的，是把编辑器里那些窗口、组件和按钮对上号。以后再用 AI 做游戏，看到它说 “加一个 Rigidbody”“做一个 Prefab”，你知道它在说屏幕上的哪一块，改了之后游戏里会怎样。</p>
 <p>这里不教系统的 C#。没有变量、循环、类、面向对象那种章节，也没有编程练习。角色那一课里有两小段脚本，只为了看懂：它挂在谁身上、读了哪个键、在移动谁、胳膊和腿为什么会动。</p>
 <p>软风原野留着当对照。点来点去请另开一个练习项目，避免把已经能走的游戏改乱。</p>
-<p>手机或电脑可以直接读：<a href="https://heustokenas.cn/unity-learn/">heustokenas.cn/unity-learn</a>。</p>
+<p>手机或电脑可以直接读：<a href="/unity-learn/">heustokenas.cn/unity-learn</a>。</p>
 <h2>怎么用</h2>
 <ol><li>用 Unity Hub 新建一个 3D 项目（建议模板 <strong>3D (URP)</strong>），或者打开你已有的练习项目。</li><li>按下面的顺序读。每一课都短，读的时候在编辑器里点一下对应的地方。</li><li>看不懂某个英文词，去 <a href="glossary.html">术语表</a> 查。AI 写的说明几乎都是这些词。</li><li>想看“人怎么走、胳膊腿怎么动”，直接读第 14 课，脚本在 <a href="sample/how-to.html">sample</a>。</li></ol>
 <p>界面按 Unity 2022 LTS 和 Unity 6 的常见英文菜单来写，括号里是中文界面的叫法。小版本之间，同一个按钮可能差一个菜单位置，窗口本身是同一套。</p>
@@ -70,5 +76,6 @@
       </article>
     </main>
   </div>
+  <script src="/trail.js"></script>
 </body>
 </html>

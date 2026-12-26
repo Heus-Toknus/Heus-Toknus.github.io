@@ -1,5 +1,7 @@
 (() => {
   const root = document.documentElement;
+  root.dataset.intensity = Meadow.state.intensity;
+  root.classList.toggle("low-power", Meadow.state.power);
   const wind = document.querySelector(".wind");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const key = "heustokenas.motion";

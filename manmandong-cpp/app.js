@@ -37,7 +37,8 @@ function loadState() {
 }
 
 function saveState(state) {
-  localStorage.setItem(KEY, JSON.stringify(state));
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { document.querySelector(".study-bar a:last-child").textContent = "本次记录无法保存"; }
 }
 
 function chapterDone(chapter, done) {
@@ -166,6 +167,7 @@ function renderLesson(id) {
     app.innerHTML = `<main class="wrap"><h1 class="title">没有这一章</h1><p style="margin-top:1rem"><a class="back" href="#/">回目录</a></p></main>`;
     return;
   }
+  Meadow.visit(id);
   const total = chapter.sections.length;
   let index = Number(state.chapterSection[id] ?? 0);
   if (!Number.isFinite(index)) index = 0;

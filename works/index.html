@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>软风原野 · 作品馆 · HeusTokenas</title>
+  <meta name="description" content="黑厄斯-托克纳斯的 Unity 小游戏《软风原野》。实机截图、小晴的 3D 展示、Windows 下载和开发日志。">
+  <meta name="theme-color" content="#07060b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css?v=meadow3">
+  <link rel="stylesheet" href="/works/works.css">
+</head>
+<body id="top">
+  <header class="frame work-header">
+    <a class="signature" href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 19 9 5l4 7 3-4 7 11H1M7 19l6-7 4 7"/><path fill="currentColor" stroke="none" d="M18 0q.45 3.5 4 4-3.55.45-4 4-.45-3.55-4-4 3.55-.5 4-4"/></svg>HeusTokenas</a>
+    <nav>
+      <a href="/" data-en="Home">回首页</a>
+      <a href="#gallery" data-en="Gallery">画廊</a>
+      <a href="#model" data-en="Xiaoqing">小晴</a>
+      <a href="#log" data-en="Devlog">开发日志</a>
+      <a href="#about" data-en="About">关于我</a>
+    </nav>
+    <div class="lang">
+      <button data-lang="zh" aria-pressed="true">中文</button>
+      <span class="lang-sep"></span>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main>
+    <section class="work-hero">
+      <div class="frame">
+        <div class="kicker"><span data-en="Works">作品馆</span>　 /　 UNITY　 ·　 WINDOWS x64</div>
+        <h1 lang="zh-Hans">软风原野</h1>
+        <div class="kicker">Softwind Walk　 /　 v0.8.1</div>
+        <p data-en="Walk with Xiaoqing through swaying fields. Follow the paper boats, or try three wooden sword moves with Dida.">和小晴穿过起伏的草地，循着纸船找信。也可以拿起木剑，和滴答过上几招。</p>
+        <div class="work-actions">
+          <a class="solid" href="https://github.com/Heus-Toknus/ruanfeng-yuanye/releases/download/v0.8.1-windows/SoftwindWalk_v0.8.1_Windows.zip" data-en="↓  Download · 70 MB">↓　下载游戏 · 70 MB</a>
+          <a href="https://heustokenas.itch.io/softwind-walk" data-en="Try on itch.io ↗">前往 itch.io 试玩 ↗</a>
+        </div>
+        <small data-en="Unzip the whole folder, then open SoftwindWalk.exe on Windows.">解压完整文件夹，在 Windows 上运行 SoftwindWalk.exe。</small>
+      </div>
+    </section>
+    <section class="chapter frame" id="gallery">
+      <div class="heading"><b>01</b><h2 data-en="In the meadow">原野相册</h2><i></i><span class="kicker" data-en="In-game images">实机截图</span></div>
+      <div class="shots">
+        <button><img src="/images/softwind-grass.webp" width="1600" height="900" alt=""><span data-en="A visitor among the flowers">花丛里的来客</span></button>
+        <button><img src="/images/softwind-slime.webp" width="1600" height="900" alt=""><span data-en="A wooden sword">木剑初试</span></button>
+        <button><img src="/images/softwind-dusk.webp" width="1600" height="900" alt=""><span data-en="Sunset on the path">日落时分</span></button>
+        <button><img src="/images/softwind-xiaoqing.webp" alt=""><span data-en="At the windmill">风车旁的小晴</span></button>
+      </div>
+    </section>
+    <section class="chapter frame" id="model">
+      <div class="heading"><b>02</b><h2 data-en="Meet Xiaoqing">认识小晴</h2><i></i></div>
+      <div class="split">
+        <figure>
+          <video controls muted playsinline preload="none" width="960" height="720" poster="/images/xiaoqing-cover.webp" aria-label="小晴的三维模型转身展示">
+            <source src="/images/xiaoqing-turn.mp4" type="video/mp4">
+          </video>
+          <figcaption data-en="3D model study · 8 seconds · Silent">角色模型展示 · 8 秒 · 无声</figcaption>
+        </figure>
+        <div class="copy">
+          <h3 data-en="White hair, blue sweater, cream skirt.">白色短发，蓝色毛衣，奶油色裙子。</h3>
+          <p data-en="Xiaoqing is the character you play. Turn the model to see the folds of her sweater and the wind in her hair.">穿过花丛、跑向风车的就是你操控的小晴。转一转模型，可以看清她蓬松的短发和宽松毛衣的袖口。</p>
+          <a class="text-link" href="/xiaoqing/" data-en="Rotate the model yourself →">亲手转一转 3D 模型 →</a>
+          <dl>
+            <div><dt data-en="Walk">移动</dt><dd data-en="WASD or arrows">WASD 或方向键</dd></div>
+            <div><dt data-en="Run / jump">奔跑 / 跳跃</dt><dd data-en="Shift / Space">Shift / 空格</dd></div>
+            <div><dt data-en="Camera / zoom">视角 / 缩放</dt><dd data-en="Locked mouse / wheel">锁定鼠标后移动 / 滚轮</dd></div>
+            <div><dt data-en="Pause">暂停</dt><dd>Esc</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="chapter frame" id="log">
+      <div class="heading"><b>03</b><h2 data-en="Development log">开发日志</h2><i></i></div>
+      <div class="split history">
+        <div>
+          <div class="kicker" data-en="Game releases">游戏版本</div>
+          <article>
+            <time datetime="2026-12-20">2026.12.20</time>
+            <h3 data-en="v0.8.1 · Spring and paper boats">v0.8.1　 一枝春与纸船</h3>
+            <p data-en="Try a three-hit wooden sword combo with Dida. Find three paper boats and their letters, meet Dida after either ending, and summon Shuihua to spar after finishing. Saves from 0.8.0 carry over.">主菜单加入「木剑与滴答试玩」。拂风、挑月、落雨，连成三招。原野里多了三只纸船和信件，两种结局后都能和滴答互动，通关后还可以召唤水花陪练。支持沿用 0.8.0 的存档。</p>
+            <a class="text-link" href="https://github.com/Heus-Toknus/ruanfeng-yuanye/releases/tag/v0.8.1-windows" data-en="Release notes ↗">查看发布说明 ↗</a>
+          </article>
+          <article>
+            <time datetime="2026-12-07">2026.12.07</time>
+            <h3 data-en="v0.1.0 · The Windows build">v0.1.0　 Windows 可玩版</h3>
+            <p data-en="The meadow could now be explored without opening the Unity editor.">把草地打包成了 Windows 版，解压后就能跑进原野。</p>
+            <a class="text-link" href="https://github.com/Heus-Toknus/ruanfeng-yuanye/releases" data-en="All releases ↗">历史版本 ↗</a>
+          </article>
+        </div>
+        <div>
+          <div class="kicker" data-en="Site notes">建站手记</div>
+          <article>
+            <time datetime="2026-12-26">2026.12.26</time>
+            <h3 data-en="A little wind on the homepage">让首页吹起风</h3>
+            <p data-en="The mountains and moon stay still. Two layers of grass move at different speeds. Tap the moon three times to make a wish.">远山和月亮留在原位，近处的草分两层，错开一点时间摇摆。试着轻点三下月亮，许个愿吧。</p>
+          </article>
+          <article>
+            <time datetime="2026-12-22">2026.12.22</time>
+            <h3 data-en="Pocket C practice">把 C 语言练习装进口袋</h3>
+            <p data-en="Added 18 questions, six coding tasks and a local review list.">整理了 18 道基础题和 6 道编程题。错过的题，留在手机上慢慢练。</p>
+          </article>
+          <article>
+            <time datetime="2026-12-16">2026.12.16</time>
+            <h3 data-en="From the game into the browser">小晴走进浏览器</h3>
+            <p data-en="Xiaoqing gained a 3D viewer and the Unity notes found a home.">给小晴做了可以拖动的 3D 展示页，也把 Unity 基础笔记放到了站上。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="chapter frame" id="about">
+      <div class="heading"><b>04</b><h2 data-en="Behind the meadow">原野背后</h2><i></i></div>
+      <div class="split">
+        <div>
+          <h3 data-en="I’m HeusTokenas.">我是黑厄斯-托克纳斯。</h3>
+          <p data-en="Softwind Walk started as a Unity exercise with help from GPT and Grok. Putting it on itch.io let me learn how a game makes its way to players. This site holds the game, the notes and the exercises I collected along the way.">《软风原野》是我和 GPT、Grok 一起做的 Unity 练习。我把它放到 itch.io，想亲自走一遍游戏发布的过程。一路学到的东西，也慢慢变成了这里的笔记和练习。</p>
+          <a class="text-link" href="https://github.com/Heus-Toknus">GitHub ↗</a>
+        </div>
+        <div>
+          <h3 data-en="What’s next">接下来想做的事</h3>
+          <p data-en="The Windows build is out. First, collect feedback on movement and the sword demo. Then use it to decide which parts of the game and the Unity notes to refine. These are ideas, with no release dates yet.">Windows 试玩版已经发布。下一步想先听听大家对移动手感和木剑试玩的感受，再据此挑选要打磨的地方，把实践心得补进 Unity 笔记。这些是目前的设想，还没有排期。</p>
+          <a class="text-link" href="https://heustokenas.itch.io/softwind-walk" data-en="Visit the game on itch.io ↗">去 itch.io 找我 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="colophon frame"><a href="/" data-en="← Return home">← 回到首页</a><a class="back" href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+  <dialog class="lightbox" aria-labelledby="caption">
+    <figure>
+      <img alt="">
+      <figcaption>
+        <button class="prev" aria-label="上一张">←</button>
+        <span id="caption" aria-live="polite"></span>
+        <button class="next" aria-label="下一张">→</button>
+        <button class="close" aria-label="关闭">×</button>
+      </figcaption>
+    </figure>
+  </dialog>
+  <script src="/trail.js"></script>
+  <script src="/works/works.js"></script>
+</body>
+</html>

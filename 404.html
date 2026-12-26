@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · HeusTokenas</title>
+  <meta name="theme-color" content="#07060b">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=meadow3">
+  <style>
+    body { background: radial-gradient(ellipse at 67% 55%,#382918,transparent 48%),#07060b; }
+    main { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; gap: 3%; justify-content: center; padding: 30px 0; }
+    h1 { color: var(--gold); font: 500 clamp(5rem,12vw,11rem)/1 var(--display); letter-spacing: .07em; }
+    h2 { font: 500 clamp(1.2rem,2.4vw,2rem)/1.5 var(--display); margin: 18px 0 10px; }
+    p { color: var(--muted); }
+    a { display: inline-block; border: 1px solid var(--gold-dim); border-radius: 4px; color: var(--gold); margin-top: 28px; padding: 9px 24px; }
+    a:hover { background: var(--gold); color: var(--bg); }
+    img { width: min(46%,470px); height: 72vh; object-fit: contain; background: url("/images/dial.svg") center/contain no-repeat; }
+    @media(max-width:680px) {
+      main { flex-direction: column-reverse; text-align: center; gap: 22px; }
+      img { height: 42svh; width: 82%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div>
+      <h1>404</h1>
+      <h2>好像走到了原野的尽头。</h2>
+      <p>没关系，我还记得回去的路。</p>
+      <a href="/">带我回家　→</a>
+    </div>
+    <img alt="">
+  </main>
+  <script>
+    const companion = ["deepseek","chatgpt","claude","grok","gemini"][Math.floor(Math.random() * 5)];
+    document.querySelector("img").src = "/images/cast/" + companion + ".webp";
+    try {
+      if (localStorage.getItem("heustokenas.lang") === "en") {
+        document.documentElement.lang = "en";
+        document.querySelector("h2").textContent = "The meadow ends here.";
+        document.querySelector("p").textContent = "It’s all right. I remember the way back.";
+        document.querySelector("a").textContent = "Take me home　→";
+      }
+    } catch {}
+  </script>
+</body>
+</html>

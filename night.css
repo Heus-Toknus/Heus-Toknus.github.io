@@ -245,3 +245,23 @@
 @media (max-width: 410px) {
   html:lang(en) .actions a { font-size: clamp(.73rem, 3.5vw, .9rem); padding-inline: 2.5vw; }
 }
+
+.swarm { position: absolute; pointer-events: none; }
+.swarm i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  opacity: 0;
+  border-radius: 50%;
+  background: #fff8c8;
+  box-shadow: 0 0 5px 1px #ffdc71, 0 0 14px 4px #ffac368c;
+}
+.swarm i:nth-child(3n) { background: #ffe599; }
+
+.scene-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 22px; max-width: 100%; }
+.scene-links a { gap: 6px; font-size: clamp(.78rem,3.5vw,.91rem); }
+html:lang(en) .scene-links { column-gap: 12px; }
+html[data-intensity="gentle"] .fireflies i:nth-child(3n+1),
+html[data-intensity="gentle"] .gust, .low-power :is(.fireflies,.gust) { display: none; }
+html[data-intensity="gentle"] .grass { --bend: 1deg; }
+.low-power .grass, .low-power .dial, .low-power .descend svg, .low-power .meteors::before { animation: none; will-change: auto; }

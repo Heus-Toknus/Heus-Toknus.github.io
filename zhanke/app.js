@@ -248,6 +248,7 @@ function renderLesson(id) {
     app.innerHTML = `<div class="pad"><p>没有这一课。</p><p><a class="back" href="#/">回目录</a></p></div>`;
     return;
   }
+  Meadow.visit(id);
   const steps = buildSteps(lesson);
   let index = Number(state.step[id] ?? 0);
   if (!Number.isFinite(index)) index = 0;
@@ -595,6 +596,7 @@ function writeNode(block) {
   });
   done.addEventListener("click", () => {
     state.writes[block.id] = !state.writes[block.id];
+    if (state.writes[block.id]) Meadow.award("code");
     save();
     done.className = "textbtn" + (state.writes[block.id] ? " on" : "");
     done.textContent = state.writes[block.id] ? "已在自己的编辑器里写过" : "我已经自己写过";

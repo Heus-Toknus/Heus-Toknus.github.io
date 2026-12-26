@@ -1,0 +1,82 @@
+@import url("/toast.css");
+
+/* Let each course keep its own reading and practice layout. */
+:root {
+  color-scheme: dark;
+  --paper: #0d0c10;
+  --bg: var(--paper);
+  --sheet: #19171b;
+  --surface: var(--sheet);
+  --surface-2: #29252a;
+  --ink: #f2ece2;
+  --fg: var(--ink);
+  --muted: #bfb4a6;
+  --line: #423931;
+  --border: var(--line);
+  --primary: #e6c789;
+  --primary-fg: #221808;
+  --leaf: var(--primary);
+  --paper-ink: var(--primary-fg);
+  --green: var(--primary);
+  --green-ink: #f7dfad;
+  --soft: #332a20;
+  --leaf-soft: var(--soft);
+  --clay: #ffb19f;
+  --clay-soft: #401e20;
+  --code: #09090e;
+  --code-ink: #f8edd9;
+  --code-fg: var(--code-ink);
+  --com: #b6ada3;
+  accent-color: var(--primary);
+  scroll-padding-top: 6.5rem;
+}
+.study-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: stretch;
+  height: calc(2.55rem + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 1rem 0;
+  background: #07060b;
+  border-bottom: 1px solid var(--line);
+  font: 1rem/1.2 Georgia, serif;
+}
+.study-bar a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #f3e4c2;
+  text-decoration: none;
+}
+.study-bar a + a { color: var(--primary); font: .85rem system-ui,sans-serif; }
+.study-bar a:hover { color: white; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.nav-toggle:checked ~ .top .menu { color: var(--primary-fg); }
+.mark-read {
+  margin: 1rem 0 0;
+  padding: .7rem 1.1rem;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.mark-read[aria-pressed="true"], .mark-read:hover { background: var(--soft); }
+.hero, .practice-page header {
+  background: radial-gradient(ellipse at 90% -10%, #6b4e2b, transparent 66%), #241e19;
+  border: 1px solid #675035;
+  color: var(--ink);
+}
+.hero .cta, .practice-page button.on { background: var(--primary); color: var(--primary-fg); }
+.practice-page { background: var(--bg); color: var(--fg); }
+.practice-page :is(button, article, aside) { background: var(--sheet); border: 1px solid var(--line); }
+.practice-page :is(a, small, summary, header b) { color: var(--primary); }
+.practice-page progress { accent-color: var(--primary); }
+.practice-page footer { color: var(--muted); }
+.practice-page pre { background: var(--code); color: var(--code-ink); }
+.practice-page button.good { background: #1b3228; color: #a1e6c0; }
+.practice-page button.bad { background: var(--clay-soft); color: var(--clay); }

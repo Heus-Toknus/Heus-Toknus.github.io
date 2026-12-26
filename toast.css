@@ -1,0 +1,37 @@
+.trail-toast {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 100;
+  max-width: calc(100vw - 36px);
+  padding: 13px 20px;
+  border: 1px solid #b18c4d99;
+  border-radius: 5px;
+  background: linear-gradient(100deg,#2b2118,#100f15);
+  color: #f6d99e;
+  box-shadow: 0 6px 25px #0005;
+  font: 500 14px/1.6 system-ui,sans-serif;
+  letter-spacing: .05em;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trail-toast { animation: unlock 3.1s ease both; }
+  @keyframes unlock {
+    0%, 100% { opacity: 0; transform: translateY(8px); }
+    12%, 84% { opacity: 1; transform: none; }
+  }
+}
+
+@media (max-width: 760px) {
+  .trail-toast {
+    top: max(5px, env(safe-area-inset-top));
+    bottom: auto;
+    right: 50%;
+    translate: 50% 0;
+    text-align: center;
+    font-size: 13px;
+    padding: 8px 16px;
+    width: max-content;
+  }
+  body:has(.mast:not(.compact)) .trail-toast { top: 112px; }
+}

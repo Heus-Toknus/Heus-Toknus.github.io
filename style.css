@@ -119,7 +119,7 @@ svg {
   background: var(--gold-bright);
   transform: rotate(45deg);
 }
-.settings { gap: 20px; }
+.settings { gap: 10px; }
 .lang { color: #b4a895; letter-spacing: .035em; font-size: .86rem; }
 .lang button { min-width: 40px; height: 44px; }
 .lang [aria-pressed="true"] { color: var(--gold-bright); }
@@ -430,10 +430,12 @@ html[data-motion="on"] .heading.entered i { transform-origin: left; animation: u
   transition: opacity .3s;
 }
 /* Match the eyelines in the five full-length portraits. */
-.faces button:nth-child(2) img { top: -10%; left: -89%; }
-.faces button:nth-child(3) img { top: 0; }
-.faces button:nth-child(4) img { top: -40%; left: -109%; }
-.faces button:nth-child(5) img { top: -10%; left: -94%; }
+.faces button:nth-child(1) img { top: -18%; left: -94%; }
+.faces button:nth-child(2) img { top: -22%; left: -87%; }
+.faces button:nth-child(2) img:is([data-outfit="1"], [data-outfit="2"]) { width: 225%; left: -55%; top: -17%; }
+.faces button:nth-child(3) img { top: -2%; left: -94%; }
+.faces button:nth-child(4) img { top: -33%; left: -121%; }
+.faces button:nth-child(5) img { top: -17%; left: -100%; }
 .faces button:is(:hover,[aria-pressed="true"]) img { opacity: 1; }
 .standee figcaption { grid-area: 2 / 2; align-self: start; }
 .who { color: var(--gold-bright); font: 500 clamp(1.85rem, 3vw, 2.75rem)/1.32 var(--display); }
@@ -479,6 +481,7 @@ html[data-motion="on"] .heading.entered i { transform-origin: left; animation: u
   font-size: .94rem;
   box-shadow: 0 8px 28px #0006;
 }
+.speech { white-space: pre-line; }
 .speech:empty { display: none; }
 .roster:not(.ready) { display: block; }
 .roster:not(.ready) :is(.stage,.faces) { display: none; }
@@ -861,4 +864,46 @@ html[data-motion="off"] *, html[data-motion="off"] ::before, html[data-motion="o
     animation: none !important;
     transition: none !important;
   }
+}
+
+.cast-actions:has(.change-art:not([hidden])) { flex-wrap: wrap; gap: 6px 14px; }
+.cast-actions:has(.change-art:not([hidden])) .talk { padding-inline: 12px; }
+
+/* Shared entry points to the journal. */
+.open-settings, .archive-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #e0c48a4d;
+  color: var(--gold);
+  transition: border-color .25s, background .25s;
+}
+.open-settings { width: 38px; height: 38px; border-radius: 50%; }
+.archive-button { border-radius: 4px; gap: 8px; min-height: 40px; padding: 0 14px; font-size: .9rem; }
+.open-settings:hover, .archive-button:hover { background: #e0c48a10; border-color: currentColor; }
+.archive-button svg { width: 17px; }
+html:has(.journal[open]) { overflow: hidden; }
+@media (max-width: 1120px) {
+  .menu { gap: 1.7vw; }
+  .settings { gap: 6px; }
+  .signature { font-size: 1.21rem; }
+}
+@media (max-width: 860px) {
+  .menu { gap: 4px; }
+  .library .heading { gap: 9px; }
+  .library .subtitle { display: none; }
+}
+@media (max-width: 420px) {
+  .settings { gap: 4px; }
+  .open-settings { width: 34px; height: 34px; }
+  .lang button { min-width: 30px; }
+  .bar .signature { font-size: 1.08rem; }
+  .archive-button { padding-inline: 9px; font-size: .83rem; }
+  .cast-actions:has(.change-art:not([hidden])) button { gap: 5px; font-size: .83rem; }
+}
+@media (max-width: 359px) {
+  .bar .signature { font-size: .98rem; }
+  .bar .signature svg { width: 21px; }
+  .lang-sep { margin-inline: 1px; }
+  .library .heading > svg, .cast-actions:has(.change-art:not([hidden])) svg { display: none; }
 }

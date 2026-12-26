@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "HeusTokenas · 原野手记",
+  "short_name": "HeusTokenas",
+  "description": "原野上的学习小站与作品馆。离线阅读五门课程，保留本机进度。",
+  "lang": "zh-Hans",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07060b",
+  "theme_color": "#07060b",
+  "icons": [
+    { "src": "/images/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/images/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "shortcuts": [
+    { "name": "学习档案", "url": "/#archive" },
+    { "name": "课程", "url": "/#courses" },
+    { "name": "作品馆", "url": "/works/" }
+  ]
+}

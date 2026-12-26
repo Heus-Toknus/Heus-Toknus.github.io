@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C 语言写作营</title>
-<meta name="theme-color" content="#141612">
+<meta name="theme-color" content="#0d0c10">
 <style>
 :root {
   --bg:#141612; --surface:#1e211c; --surface-2:#282c26;
@@ -67,47 +67,28 @@ textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
 .task { margin: 0.5rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
 .linkish { background: none; border: 0; color: var(--primary); min-height: 2.75rem; padding: 0; }
 
-.site-home {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
-  height: calc(2.55rem + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) 1rem 0;
-  background: #07060b;
-  color: #f3e4c2;
-  text-decoration: none;
-  font-family: "Palatino Linotype", Palatino, "Iowan Old Style", "Songti SC", "Noto Serif SC", serif;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  border-bottom: 1px solid rgba(224, 196, 138, 0.5);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-.site-home:hover,
-.site-home:focus-visible { color: #fff6e4; }
-.site-home:focus-visible { outline: 2px solid #e0c48a; outline-offset: -2px; }
-.site-home-name { font-size: 0.98rem; }
-.site-home-back {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.16em;
-  color: #e0c48a;
-}
 details {margin:1.2rem 0;line-height:1.7}summary,a {color:var(--primary);cursor:pointer}#actual{min-height:6rem;height:7rem}#check{width:100%;margin-top:.6rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+  <link rel="stylesheet" href="/study.css">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
 </head>
 <body>
-<a class="site-home" href="https://heustokenas.cn/"><span class="site-home-name">HeusTokenas</span><span class="site-home-back">首页</span></a>
+<div class="study-bar">
+    <a href="/#courses">← HeusTokenas</a>
+    <a href="/#archive">学习档案 <span aria-hidden="true">↗</span></a>
+  </div>
 <main id="app"></main>
+<script src="/trail.js"></script>
 <script>
 const LESSONS = [{"id":1,"title":"变量和输出","focus":"int / printf","theory":["先声明类型再赋值。整数用 int，小数用 float 或 double。","printf 里 %d 打整数，%.2f 打保留两位的小数，\\n 换行。","每个程序都从 int main() 开始，结束写 return 0;"],"example":"#include <stdio.h>\n\nint main() {\n    int age = 20;\n    printf(\"年龄: %d\\n\", age);\n    return 0;\n}","task":["声明 int 变量 score，赋值为 95。","声明 float 变量 gpa，赋值为 3.8。","输出两行：分数: 95  和  绩点: 3.80"],"hints":["文件开头写 #include <stdio.h>","float gpa = 3.8f;","printf(\"绩点: %.2f\\n\", gpa);"],"stdin":"","expect":["分数: 95","绩点: 3.80"],"solution":"#include <stdio.h>\n\nint main() {\n    int score = 95;\n    float gpa = 3.8f;\n    printf(\"分数: %d\\n\", score);\n    printf(\"绩点: %.2f\\n\", gpa);\n    return 0;\n}"},{"id":2,"title":"输入和运算","focus":"scanf","theory":["scanf 读键盘。读 int 时变量前面要加 &。","两个整数相除会丢掉小数。想要小数，写成 (float)a / b。","% 是取余。"],"example":"#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"和: %d\\n\", a + b);\n    return 0;\n}","task":["读入两个整数（中间用空格分开）。","输出和、差、积、商（保留两位）、余数。","标签分别是：和:  差:  积:  商:  余数:"],"hints":["scanf(\"%d %d\", &a, &b);","商用 (float)a / b，格式 %.2f","余数是 a % b"],"stdin":"17 5\n","expect":["和: 22","差: 12","积: 85","商: 3.40","余数: 2"],"solution":"#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"和: %d\\n\", a + b);\n    printf(\"差: %d\\n\", a - b);\n    printf(\"积: %d\\n\", a * b);\n    printf(\"商: %.2f\\n\", (float)a / b);\n    printf(\"余数: %d\\n\", a % b);\n    return 0;\n}"},{"id":3,"title":"条件判断","focus":"if / else","theory":["相等判断用 ==，一个 = 是赋值。","if / else if / else 按顺序只进一个分支。","正数里再用 % 2 判断奇偶。"],"example":"#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n > 0) printf(\"正\\n\");\n    else if (n < 0) printf(\"负\\n\");\n    else printf(\"零\\n\");\n    return 0;\n}","task":["读一个整数。","正数输出「正数」，再输出「奇数」或「偶数」。","负数输出「负数」，零输出「零」。中间用中文逗号分开，例如：正数，奇数"],"hints":["先分 >0、<0、==0","正数里面再写 if (n % 2 == 0)"],"stdin":"8\n","expect":["正数，偶数"],"solution":"#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n > 0) {\n        if (n % 2 == 0) printf(\"正数，偶数\\n\");\n        else printf(\"正数，奇数\\n\");\n    } else if (n < 0) {\n        printf(\"负数\\n\");\n    } else {\n        printf(\"零\\n\");\n    }\n    return 0;\n}"},{"id":4,"title":"for 循环","focus":"累加","theory":["for (初始化; 条件; 更新) 适合次数已知的重复。","累加先把 sum 设成 0，循环里 sum += i。","循环变量从 1 到 n，条件写成 i <= n。"],"example":"#include <stdio.h>\n\nint main() {\n    int n, sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) sum += i;\n    printf(\"%d\\n\", sum);\n    return 0;\n}","task":["读入 n。","输出 1 到 n 的和，格式：和: 55","再输出其中偶数的个数，格式：偶数: 5"],"hints":["第二个循环里 if (i % 2 == 0) count++;","n = 10 时和是 55，偶数有 5 个"],"stdin":"10\n","expect":["和: 55","偶数: 5"],"solution":"#include <stdio.h>\n\nint main() {\n    int n, sum = 0, count = 0;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) sum += i;\n    for (int i = 1; i <= n; i++) {\n        if (i % 2 == 0) count++;\n    }\n    printf(\"和: %d\\n\", sum);\n    printf(\"偶数: %d\\n\", count);\n    return 0;\n}"},{"id":5,"title":"while 循环","focus":"读到 0 停止","theory":["while 适合不知道要循环几次的情况。","先读一个数，是 0 就停，否则按正负计数，再读下一个。","break 可以立刻跳出循环。"],"example":"#include <stdio.h>\n\nint main() {\n    int n;\n    while (1) {\n        scanf(\"%d\", &n);\n        if (n == 0) break;\n    }\n    return 0;\n}","task":["不断读整数，读到 0 结束。0 本身不计数。","输出正数个数和负数个数。","格式：正数: 2  和  负数: 1"],"hints":["用两个计数器 pos 和 neg","if (n > 0) pos++; else if (n < 0) neg++;"],"stdin":"3 -1 5 0\n","expect":["正数: 2","负数: 1"],"solution":"#include <stdio.h>\n\nint main() {\n    int n, pos = 0, neg = 0;\n    while (1) {\n        scanf(\"%d\", &n);\n        if (n == 0) break;\n        if (n > 0) pos++;\n        else neg++;\n    }\n    printf(\"正数: %d\\n\", pos);\n    printf(\"负数: %d\\n\", neg);\n    return 0;\n}"},{"id":6,"title":"数组","focus":"下标从 0","theory":["int a[5]; 有 5 个格子，下标是 0 到 4。","用 for 把每个格子读进来。","找最大最小时，先用 a[0] 当初始值，再从下标 1 开始比。"],"example":"#include <stdio.h>\n\nint main() {\n    int a[3];\n    for (int i = 0; i < 3; i++) scanf(\"%d\", &a[i]);\n    return 0;\n}","task":["读入 5 个整数，放进数组。","输出和、最大值、最小值。","格式：和: 15  最大: 5  最小: 1"],"hints":["int a[5]; 循环条件 i < 5","scanf(\"%d\", &a[i]);","int mx = a[0], mn = a[0];"],"stdin":"1 2 3 4 5\n","expect":["和: 15","最大: 5","最小: 1"],"solution":"#include <stdio.h>\n\nint main() {\n    int a[5], sum = 0;\n    for (int i = 0; i < 5; i++) {\n        scanf(\"%d\", &a[i]);\n        sum += a[i];\n    }\n    int mx = a[0], mn = a[0];\n    for (int i = 1; i < 5; i++) {\n        if (a[i] > mx) mx = a[i];\n        if (a[i] < mn) mn = a[i];\n    }\n    printf(\"和: %d\\n\", sum);\n    printf(\"最大: %d\\n\", mx);\n    printf(\"最小: %d\\n\", mn);\n    return 0;\n}"},{"id":7,"title":"让两个函数分工","focus":"先比大小，再给数组求和","theory":["从 main 出发。读到 bigger(2, 9) 时，先暂停这一行，把 2 和 9 交给函数。","函数里的 return 把 9 送回刚刚暂停的地方。main 里的 printf 才负责显示它。","第二个函数要看整组数。total(a, 4) 告诉它从哪里开始、需要看几个。"],"example":"#include <stdio.h>\n\nint add(int x, int y) {\n    return x + y;\n}\n\nint main(void) {\n    int result = add(2, 5);\n    printf(\"%d\\n\", result);\n    return 0;\n}","task":["先写 int bigger(int x, int y)，用 if 返回较大值。只试 bigger(2, 9)，应得到 9。","再写 int total(int a[], int n)。先把总和设为 0，用循环加上这 n 个数，循环结束再返回。","最后把两个函数放在 main 上面。在 main 里读入 4 个整数，放入数组 a。","第一行只比较第一个和最后一个数，打印「较大: 9」。第二行给全部四个数求和，打印「和: 18」。"],"hints":["把示例里的 add 改叫 bigger。用 if (x > y) return x;，下一行写 return y;。","四个位置的下标是 0、1、2、3。首尾比较用 bigger(a[0], a[3])。","像示例里的 result 一样，先用 int sum = total(a, 4); 接住结果，再打印。"],"stdin":"2 4 3 9\n","expect":["较大: 9","和: 18"],"solution":"#include <stdio.h>\n\nint bigger(int x, int y) {\n    if (x > y) return x;\n    return y;\n}\n\nint total(int a[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum = sum + a[i];\n    }\n    return sum;\n}\n\nint main(void) {\n    int a[4];\n    for (int i = 0; i < 4; i++) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n    }\n    int high = bigger(a[0], a[3]);\n    int sum = total(a, 4);\n    printf(\"较大: %d\\n\", high);\n    printf(\"和: %d\\n\", sum);\n    return 0;\n}"},{"id":8,"title":"综合：成绩单","focus":"分开算平均、及格人数和最高分","theory":["先拿两个人试。90 分和 50 分，总分 140，平均 70，及格 1 人，最高 90。","每个函数只算一件事。三个函数都用同一个数组和人数，分别返回一个结果。","先写完平均分并测试，再加及格人数，最后才加最高分。每次只查刚改的几行。"],"example":"#include <stdio.h>\n\ndouble average(int a[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += a[i];\n    }\n    return (double)sum / n;\n}\n\nint main(void) {\n    int scores[] = {90, 50};\n    double avg = average(scores, 2);\n    printf(\"%.2f\\n\", avg);\n    return 0;\n}","task":["先读人数 n（1 到 20），再读 n 个 0 到 100 的整数分数。","仿照示例，打印平均分，保留两位小数。样例四人的总分是 265，第一行应显示「平均: 66.25」。","从 0 开始计数，遇到大于等于 60 的成绩就加一。第二行显示「及格: 2」。","先把第一个分数当成最高分，再依次和后面的比较。第三行显示「最高: 90」。"],"hints":["人数必须大于 0，才能用它做除数并取第一个分数。","比较及格线要写 >= 60，刚好 60 也算。","最高分从 a[0] 开始。循环从 i = 1 开始，遇到更大值就更新。"],"stdin":"4\n90 55 80 40\n","expect":["平均: 66.25","及格: 2","最高: 90"],"solution":"#include <stdio.h>\n\ndouble average(int a[], int n) {\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += a[i];\n    }\n    return (double)sum / n;\n}\n\nint passed(int a[], int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (a[i] >= 60) count++;\n    }\n    return count;\n}\n\nint highest(int a[], int n) {\n    int best = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > best) best = a[i];\n    }\n    return best;\n}\n\nint main(void) {\n    int n;\n    int a[20];\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 20) return 1;\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &a[i]) != 1) return 1;\n        if (a[i] < 0 || a[i] > 100) return 1;\n    }\n    printf(\"平均: %.2f\\n\", average(a, n));\n    printf(\"及格: %d\\n\", passed(a, n));\n    printf(\"最高: %d\\n\", highest(a, n));\n    return 0;\n}"}];
 const DONE = "c-xiezuo-done";
-const done = new Set(JSON.parse(localStorage.getItem(DONE) || "[]"));
-function saveDone() { localStorage.setItem(DONE, JSON.stringify([...done])); }
-let open = null;
+const done = new Set(Meadow.read(DONE, []));
+function write(key, value) {
+  try { localStorage.setItem(key, value); }
+  catch { document.querySelector(".study-bar a:last-child").textContent = "本次记录无法保存"; }
+}
+function saveDone() { write(DONE, JSON.stringify([...done])); Meadow.award("code"); }
+let open = LESSONS.find(lesson => location.hash === "#level-" + lesson.id)?.id ?? null;
 let hintN = 0;
 let showEx = false;
 let showSol = false;
@@ -136,6 +117,7 @@ function render() {
     root.querySelectorAll("[data-id]").forEach((btn) => {
       btn.onclick = () => {
         open = Number(btn.dataset.id);
+        history.replaceState(null, "", "#level-" + open);
         hintN = 0; showEx = false; showSol = false;
         render();
       };
@@ -143,6 +125,7 @@ function render() {
     return;
   }
   const lesson = LESSONS.find((item) => item.id === open);
+  Meadow.visit(lesson.id);
   const draftKey = "c-xiezuo-draft-" + lesson.id;
   root.innerHTML =
     '<button class="back" id="back">← 全部关卡</button>' +
@@ -161,12 +144,12 @@ function render() {
     '<p><button class="linkish" id="sol">自己写完再看参考答案</button></p>' +
     (showSol ? '<pre>' + esc(lesson.solution) + '</pre>' : "");
   const code = root.querySelector("#code");
-  code.value = localStorage.getItem(draftKey) || "";
+  try { code.value = localStorage.getItem(draftKey) || ""; } catch {}
   code.placeholder = "#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}";
-  code.oninput = () => localStorage.setItem(draftKey, code.value);
-  root.querySelector("#back").onclick = () => { open = null; render(); };
+  code.oninput = () => write(draftKey, code.value);
+  root.querySelector("#back").onclick = () => { open = null; history.replaceState(null, "", location.pathname); render(); };
   root.querySelector("#ex").onclick = () => { showEx = !showEx; render(); };
-  root.querySelector("#clear").onclick = () => { if (code.value && !confirm("确定清空这一关的草稿？")) return; code.value = ""; localStorage.setItem(draftKey, ""); };
+  root.querySelector("#clear").onclick = () => { if (code.value && !confirm("确定清空这一关的草稿？")) return; code.value = ""; write(draftKey, ""); };
   root.querySelector("#hint").onclick = () => { hintN = Math.min(lesson.hints.length, hintN + 1); render(); };
   root.querySelector("#sol").onclick = () => { showSol = true; render(); };
   const out = root.querySelector("#out");

@@ -1,13 +1,26 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>C 语言随身练 · HeusTokenas</title>
 <style>
 *{box-sizing:border-box}body{background:#f6f5fb;color:#25203e;font:16px/1.7 system-ui;margin:0}main{width:min(92%,720px);margin:24px auto 64px}a,small{color:#65539c;text-decoration:none}header{margin:20px 0;background:radial-gradient(circle at 95% -30%,#966bff,transparent 55%),#28204e;color:white;padding:24px;border-radius:24px}h1{font-size:28px;margin:4px 0}header b{color:#e4d7ff;font:13px monospace;letter-spacing:2px}progress{width:100%;accent-color:#b1f7da;height:12px}nav{display:flex;gap:6px;margin:18px 0}button,summary{cursor:pointer;font:inherit}button{background:white;color:inherit;min-height:46px;border:1px solid #ddd8ec;border-radius:13px;padding:9px 12px}nav button{flex:1;padding:6px;font-size:15px}button.on{background:#5941ab;color:white}article{background:white;padding:20px;border-radius:20px;box-shadow:0 5px 24px #32246108;margin-bottom:14px;overflow-wrap:anywhere}h2{font-size:20px;margin:4px 0}p{margin:10px 0 16px}article button{display:block;width:100%;text-align:left;margin:8px 0}button.good{background:#def7ed;color:#12543c}button.bad{background:#ffebe5;color:#942b16}pre{background:#201e36;color:#edebff;padding:14px;border-radius:12px;overflow:auto;font:14px/1.7 monospace}summary{padding:10px 0;color:#583cb2}aside{background:#f4f1ff;padding:13px;border-radius:12px;margin:12px 0}footer{text-align:center;font-size:14px;color:#665e79}footer button{margin:12px}
-</style><main><a href="/#courses">← HeusTokenas　/　学习小站</a>
+</style>
+<meta name="theme-color" content="#0d0c10">
+<link rel="stylesheet" href="/study.css">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
+<body class="practice-page">
+<div class="study-bar">
+    <a href="/#courses">← HeusTokenas</a>
+    <a href="/#archive">学习档案 <span aria-hidden="true">↗</span></a>
+  </div>
+<main>
 <header><b>C / PRACTICE</b><h1>C 语言随身练</h1><div id=statusText></div><progress max=24 value=0></progress></header>
 <nav><button>基础 18</button><button>编程 6</button><button>错题本</button></nav><section></section><footer>进度仅保存在当前浏览器<br><button id=reset>清空进度</button></footer></main>
+<script src="/trail.js"></script>
 <script>
 const Q=[["循环边界","num 从 0 开始，while(num<=2) 内先 num++ 再打印，不加空格。输出什么？","123","012","12","判断时依次是 0、1、2。进入循环后先加一，所以最后还会打印 3。"],["交换指针","a=5，b=8。p1 指向 a，p2 指向 b。交换两个指针后，依次打印 *p1、*p2、a、b，值是什么？","8 5 5 8","8 5 8 5","5 8 5 8","用临时指针保存 p1，再让 p1=p2、p2=临时指针。两个变量里的整数都没被改写。"],["结构体","struct Student { int num; char name[20]; } stu; 中，stu 是什么？","变量名","结构体标签","成员名","Student 是标签，完整类型是 struct Student。若写成 name[]，柔性数组成员只能放在结构体末尾，且前面要有其他具名成员。"],["程序组成","C 程序中，组织可调用代码的基本单位是什么？","函数","头文件","表达式","main 是入口函数。也可以把重复的操作写进自定义函数。"],["数组求和","局部变量 int a[10],sum; 从 i=0 循环到 i<=10，执行 scanf(\"%d\",a[i]); sum+=a[i];。假定输入有效且和不溢出，有几处要改？","3","2","1","sum 初始化为 0，循环条件用 i<10，读取整数要传 &a[i]。最后一个有效下标是 9。"],["字符串长度","char s[]=\"china\"; 则 sizeof s 是多少？","6","5","4","5 个字母后还有一个结束符 '\\0'。strlen(s) 才是 5。"],["数组与地址","float a,b[10]; 哪种写法让 p 指向首元素？","float *p=b;","float *p=&b;","float *p=a;","这里 b 会转换为 &b[0]。&b 指向整个数组，类型为 float (*)[10]。若指向 a，应写 &a。"],["函数传参","已定义 void fun(char ch,float x)，哪种调用正确？","fun(97,68);","int r=fun('M',16.5);","fun(\"ABC\",3.0);","两个整数会转换为对应参数类型。void 没有返回值，字符串也不能直接传给 char。"],["真假判断","逻辑、算术和关系表达式中，哪些可以作为 if 条件？","三类都可以","仅逻辑表达式","仅关系表达式","标量表达式可以作条件。数值为 0 时为假，非零为真，包括负数。"],["分支贯穿","n=2，从 case 2 打印 1，接着是空的 case 3，再到 case 4 打印 2 并 break。输出什么？","12","1","2","匹配一次后按顺序往下走，直到遇到 break 或走到 switch 末尾。"],["标识符","哪个名字不能用作 C 变量名？","3ab","a_b","ab3","数字可以出现在后面，不能放在开头。也不能使用关键字。"],["格式输出","printf(\"f=%3.2f%%\",4.578); 输出什么？","f=4.58%","f=4.58%%","f=4.5%","3 是最小宽度，放不下会扩展。.2 指定两位小数，%% 输出一个百分号。"],["循环体","要让两条并列语句每轮都执行，应如何组织？","用 {} 包住两条语句","仅缩进两条语句","在 for 后加分号","for 直接控制一条语句，花括号可将多条语句组成复合语句。"],["字符指针","p 指向 language 开头，遇到 u 停止，每次打印 *p-32 对应的字符再 p++。按 ASCII 输出什么？","LANG","LANGU","LANGUAGE","先判断再输出，所以停在 u 之前。ASCII 中同一字母的小写编码比大写大 32。"],["变量声明","int x; x=5; 哪一步让编译器知道 x 的类型？","int x;","x=5;","两步都要执行才知道","此处 int x; 同时声明并定义变量，随后才赋值。普通局部变量读取前要确保已有确定的值。"],["后置自增","n=9，执行 if(n++<10) printf(\"%d\",n); else printf(\"%d\",n--); 输出什么？","10","9","8","用旧值 9 判断，进入分支时 n 已经是 10。若之前还打印了 n=，程序合计输出 n=10，键盘输入回显另算。"],["漏掉 break","x=2，a=1。switch 按 4、3、2、1 排列，每个 case 都只有 a++。最后 a 是多少？","3","2","5","从 case 2 开始，执行两次自增，a 从 1 变为 2 再变为 3。"],["二维字符数组","依次存入 red、blue、yellow、gray、black。从 i=0 开始，i<3 时执行 puts(a[i]) 并递增。输出几行？","3","1","5","依次输出 red、blue、yellow。每次 puts 都会自动换行。"]],P=[["数组乘十","将 1 到 5 放进数组，先按列宽 2 输出，再调用函数乘十并按列宽 3 输出。","不需要输入"," 1 2 3 4 5\n 10 20 30 40 50","函数接收数组首地址和元素个数。先输出原值，再修改元素。","#include <stdio.h>\nvoid scale(int a[], int n) {\n    for (int i=0; i<n; i++) {\n        a[i] *= 10;\n        printf(\"%3d\", a[i]);\n    }\n    puts(\"\");\n}\n\nint main(void) {\n    int a[] = {1,2,3,4,5};\n    for (int i=0; i<5; i++)\n        printf(\"%2d\", a[i]);\n    puts(\"\");\n    scale(a, 5);\n    return 0;\n}"],["年龄分组","低于 18 岁报错，18～35 岁为青年，36～50 岁为中年，其余为老年。","50","中年组","按上限从小到大判断。试试 17、18、35、36、51。","#include <stdio.h>\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n)!=1) return 1;\n    if (n<18) puts(\"输入错误\");\n    else if (n<=35) puts(\"青年组\");\n    else if (n<=50) puts(\"中年组\");\n    else puts(\"老年组\");\n    return 0;\n}"],["循环求阶乘","读入 0 到 10 的整数 n，用循环计算 n!。","5","120","乘积从 1 开始。n 为 0 时循环一次也不执行，结果仍为 1。","#include <stdio.h>\nint main(void) {\n    int n;\n    long s=1;\n    if (scanf(\"%d\",&n)!=1) return 1;\n    for (int i=2; i<=n; i++)\n        s *= i;\n    printf(\"%ld\\n\",s);\n    return 0;\n}"],["字符串分类","读取一行（最多 999 字节），分别存放数字和英文字母，保留原顺序，分两行输出。","a3!?B0 c","30\naBc","i 负责读，j 和 k 分别记录两个数组的下一个空位。末尾都要补结束符。","#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    char a[1000],b[1000],c[1000];\n    int j=0,k=0;\n    if (!fgets(a,sizeof a,stdin)) return 1;\n    for (int i=0; a[i]; i++) {\n        unsigned char ch=a[i];\n        if (isdigit(ch)) b[j++]=ch;\n        else if (isalpha(ch)) c[k++]=ch;\n    }\n    b[j]=c[k]='\\0';\n    puts(b);\n    puts(c);\n    return 0;\n}"],["交错数列求和","计算 1−2+3−4+…，一直算到第 n 项。n≤0 时输出输入错误。","6","数列和=-3","先判断输入，再从 1 循环到 n。奇数加、偶数减，循环结束后只打印一次。99 得 50，200 得 −100。","#include <stdio.h>\nint main(void) {\n    int n;\n    long long sum=0;\n    if (scanf(\"%d\",&n)!=1) return 1;\n    if (n<=0) {\n        puts(\"输入错误\");\n        return 0;\n    }\n    for (long long i=1; i<=n; i++) {\n        if (i%2==1) sum+=i;\n        else sum-=i;\n    }\n    printf(\"数列和=%lld\\n\",sum);\n    return 0;\n}"],["平方和开根号","输入两个整数，求 √(a²+b²)，保留两位小数。","-7 2","7.28","先转成 double 再相乘，避免整数平方溢出。C 中 ^ 是按位异或。用 GCC 时可在命令末尾加 -lm。","#include <stdio.h>\n#include <math.h>\nint main(void) {\n    int a,b;\n    if (scanf(\"%d%d\",&a,&b)!=2) return 1;\n    double c=sqrt((double)a*a+(double)b*b);\n    printf(\"%.2f\\n\",c);\n    return 0;\n}"]];
 const el=s=>document.querySelector(s), box=el('section'),tabs=[...document.querySelectorAll('nav button')],key='heus-c-practice1';
-let state={},mode=0;
+const resume=/^#q-(\d{1,2})$/.exec(location.hash);
+const recent=resume && Number(resume[1])<24 ? Number(resume[1]) : null;
+let state={},mode=recent>=18?1:0;
 try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function update(){
  let n=Object.values(state).filter(v=>v===1).length;
@@ -25,6 +38,8 @@ function render(){
  (mode===1?P:Q).forEach(([title,q,a,b,c,d],i)=>{
  if(mode===2&&state[i]!==-1)return;
  let card=add(box,'article',''),id=mode===1?i+18:i;
+ card.id='q-'+id;
+ card.addEventListener('click',()=>Meadow.visit(id));
  let label=add(card,'small','');
  function mark(){label.textContent=String(i+1).padStart(2,'0')+'　/　'+(state[id]===1?'已掌握':state[id]===-1?'再练一次':'待练习');update()}
  mark();add(card,'h2',title);add(card,'p',q);
@@ -34,7 +49,7 @@ function render(){
  let sol=add(card,'details','');add(sol,'summary','展开参考代码');add(sol,'pre',d);
  let btn=add(card,'button','');
  function refresh(){btn.textContent=state[id]===1?'✓ 已掌握 · 撤销':'我能独立写出这题';btn.className=state[id]===1?'good':''}
- refresh();btn.onclick=()=>{state[id]=state[id]===1?0:1;refresh();mark()};
+ refresh();btn.onclick=()=>{state[id]=state[id]===1?0:1;if(state[id]===1)Meadow.award("code");refresh();mark()};
  }else{
  let opts=[a,b,c],shift=(i*7+Math.floor(i/3)+1)%3;
  let feedback=document.createElement('aside');feedback.hidden=true;feedback.setAttribute('aria-live','polite');
@@ -49,5 +64,6 @@ function render(){
 }
 tabs.forEach((b,i)=>b.onclick=()=>{mode=i;render()});
 el('#reset').onclick=()=>{if(confirm('清空全部练习记录？')){state={};render()}};
-render()
-</script></html>
+render();
+if(recent!==null)document.getElementById('q-'+recent)?.scrollIntoView();
+</script></body></html>

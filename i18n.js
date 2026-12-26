@@ -2,12 +2,17 @@
   const KEY = "heustokenas.lang";
   const strings = {
     zh: {
+      works: "作品馆", gallery: "游戏画廊", log: "开发日志", about: "关于我",
+      archive: "学习档案", badges: "成就", prefs: "设置", journal: "原野手记",
+      orbit: "ChatGPT 娘身着蓝白星轨礼裙，肩头有一弯金色月牙。",
+      ivory: "ChatGPT 娘身着纯白长裙，向你轻轻伸出手。",
       motion: "页面动效",
       moon: "轻触月亮",
       practice: "开始练习",
       course6: "C 语言随身练",
       detail6: "18 道基础题 · 6 道编程题 · 错题本",
       talk: "聊一句",
+      changeArt: "换立绘",
       lines: [
         ["嘘，水下有星星。", "线索找到了！顺着这条河往上走。", "我潜到最深处，发现月亮也在那儿。"],
         ["有个念头？说一半也行。", "别急，先把第一句写下来。", "云朵落在角上了，帮我摘一下？"],
@@ -79,7 +84,7 @@
       alt1: "DeepSeek 鲸鱼娘：蓝发女仆装束，一手提起裙摆，身后一条深色鲸尾。",
       name2: "ChatGPT 娘",
       role2: "万事通，把话聊开、把事办妥。",
-      bio2: "白龙少女，角、翼和鳞尾都在，身旁还跟着一朵蓝云。从容、会转场，几乎什么都能接。你丢给她一个含糊的念头，她也能铺成能用的样子。",
+      bio2: "白龙少女，有时带着一朵蓝云，有时把星轨穿在身上。从容、会转场，几乎什么都能接。你丢给她一个含糊的念头，她也能铺成能用的样子。",
       alt2: "ChatGPT 娘：白发白裙的龙女孩，头上有角，身后有翼和鳞尾，指尖旁浮着蓝色小云。",
       name3: "Claude 娘",
       role3: "文稿与条理，把字写稳、把逻辑摆正。",
@@ -95,12 +100,17 @@
       alt5: "Gemini 娘：蓝紫长发的猫娘，一对瞳色不同，衣饰和尾巴缀着星光。"
     },
     en: {
+      works: "Works", gallery: "Gallery", log: "Devlog", about: "About me",
+      archive: "Study record", badges: "Badges", prefs: "Settings", journal: "Meadow journal",
+      orbit: "ChatGPT in a blue and ivory gown with a gold crescent on her shoulder.",
+      ivory: "ChatGPT in a long white gown, holding out her hand.",
       motion: "Page motion",
       moon: "Tap the moon",
       practice: "Start practice",
       course6: "C Practice",
       detail6: "18 questions, 6 coding tasks and a review log",
       talk: "Say hello",
+      changeArt: "Switch art",
       lines: [
         ["Shh, there are stars underwater.", "A clue! Follow this river upstream.", "I went all the way down. The moon was there too."],
         ["An idea? Half a thought will do.", "Take your time. Write the first line.", "A cloud caught on my horn. A little help?"],
@@ -172,7 +182,7 @@
       alt1: "DeepSeek the whale: a blue-haired maid, one hand lifting her skirt, a dark whale tail behind her.",
       name2: "ChatGPT",
       role2: "A generalist. She opens the conversation and gets the thing done.",
-      bio2: "A white dragon girl, horns, wings, and a scaled tail all in place, a blue cloud beside her. Unhurried, good at turning the conversation, able to take almost anything. Give her a vague thought and she will lay it out into something usable.",
+      bio2: "A white dragon girl who wears the stars or travels with a little blue cloud. Unhurried, good at turning the conversation, able to take almost anything. Give her a vague thought and she will lay it out into something usable.",
       alt2: "ChatGPT: a white-haired dragon girl in a white dress, with horns, wings, and a scaled tail, and a small blue cloud by her fingers.",
       name3: "Claude",
       role3: "Prose and order. She steadies the words and sets the logic straight.",

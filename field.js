@@ -9,6 +9,8 @@
   const meteors = scene.querySelector(".meteors");
   const motion = () => document.documentElement.dataset.motion === "on";
 
+  const gentle = () => Meadow.state.intensity === "gentle" || Meadow.state.power;
+
   // Keep the original seeded landscape. Only rasterize on resize; the two
   // strips of grass can then bend independently without repainting the sky.
   function paint() {
@@ -173,12 +175,12 @@
   let visible = false, frame = 0, dx = 0, dy = 0;
   function shift() {
     frame = 0;
-    const depth = Math.min(1, Math.max(0, scrollY / scene.clientHeight));
+    const depth = (gentle() ? .4 : 1) * Math.min(1, Math.max(0, scrollY / scene.clientHeight));
     sky.style.transform = `translate3d(${Math.round(dx*3)}px, ${Math.round(dy*2 + depth*36)}px, 0)`;
     meadow.style.transform = `translate3d(${-dx*7}px, ${-dy*3}px, 0)`;
   }
   function queue() {
-    if (visible && motion() && !frame) frame = requestAnimationFrame(shift);
+    if (visible && motion() && !Meadow.state.power && !frame) frame = requestAnimationFrame(shift);
   }
   scene.addEventListener("pointermove", event => {
     if (event.pointerType !== "mouse" || !motion()) return;
@@ -194,22 +196,54 @@
     queue();
   }).observe(scene);
 
-  // Click the meadow to draw a small swarm of lights to that point.
+  // A bounded, local swarm leaves the ambient lights on their own flight paths.
+  const swarm = document.createElement("div");
+  swarm.className = "swarm";
+  swarm.setAttribute("aria-hidden", "true");
+  scene.append(swarm);
+  const particles = Array.from({ length: 24 }, () => {
+    const insect = document.createElement("i");
+    swarm.append(insect);
+    return insect;
+  });
+  function clearSwarm() {
+    swarm.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+  }
+
   scene.addEventListener("click", event => {
-    if (!motion() || event.target.closest("a,button") || event.clientY + scrollY < scene.clientHeight * .48) return;
-    const box = lights.getBoundingClientRect();
-    for (const light of Array.from(lights.children).slice(0, 10)) {
-      const point = light.getBoundingClientRect();
-      const x = event.clientX - point.left, y = event.clientY - point.top;
-      if (Math.abs(x) > box.width * .48) continue;
-      light.getAnimations().forEach(anim => {
-        if (!(anim instanceof CSSAnimation)) anim.cancel();
-      });
-      light.animate([
-        { transform: "translate(0,0)" },
-        { transform: `translate(${x*.94}px,${y*.92}px)`, opacity: 1, offset: .4 },
-        { transform: `translate(${x*.82 - 20}px,${y - 52}px)`, opacity: 0 }
-      ], { duration: 1900 + Math.random()*750, easing: "ease-out" });
+    if (!motion() || event.target.closest("a,button") || !window.getSelection().isCollapsed) return;
+    const box = scene.getBoundingClientRect();
+    const y = event.clientY - box.top;
+    if (y < box.height * .45) return;
+    Meadow.award("light");
+    clearSwarm();
+    swarm.style.left = event.clientX - box.left + "px";
+    swarm.style.top = y + "px";
+    const reach = Math.min(200, box.width * .32);
+    const count = gentle() ? 8 : (box.width <= 760 ? 16 : particles.length);
+    for (let i = 0; i < count; i++) {
+      const angle = i * 2.4;
+      const radius = reach * (.4 + Math.random() * .6);
+      const orbit = 9 + Math.random() * 27;
+      const size = .55 + Math.random() * .68;
+      const drift = reach * (.15 + Math.random() * .85);
+      const frames = [];
+      // Sample the curved path once. Only transform and opacity animate.
+      for (let step = 0; step <= 40; step++) {
+        const t = step / 40;
+        const gather = Math.max(0, 1 - t / .42) ** 2;
+        const release = Math.max(0, (t - .52) / .48);
+        const r = orbit + radius * (gather + release * .52);
+        const phase = angle + t * (4 + i % 4);
+        const x = Math.cos(phase) * r - drift * release;
+        const dy = Math.sin(phase) * r * .78 - (90 + drift * .5) * release;
+        const pulse = .82 + .18 * Math.sin(angle + 16 * t);
+        frames.push({
+          transform: `translate3d(${x}px,${dy}px,0) scale(${size * pulse})`,
+          opacity: Math.min(1, t * 8, (1 - t) * 3) * pulse
+        });
+      }
+      particles[i].animate(frames, { duration: 2200 + Math.random() * 1200, delay: i * 9 });
     }
   });
 
@@ -222,8 +256,9 @@
     moon.animate({ opacity: [0, 1, 0] }, 700);
     if (hits !== 3) return;
     hits = 0;
+    Meadow.award("wish");
     meteors.replaceChildren();
-    for (let i = 0; i < 13; i++) {
+    for (let i = 0; i < (gentle() ? 5 : 13); i++) {
       const streak = document.createElement("i");
       streak.style.left = 15 + Math.random()*95 + "%";
       streak.style.top = Math.random()*27 + "%";
@@ -234,11 +269,13 @@
   });
   document.addEventListener("site-motion", () => {
     moon.hidden = !motion();
-    if (motion()) return queue();
+    if (motion() && !Meadow.state.power) return queue();
     cancelAnimationFrame(frame);
     frame = dx = dy = hits = 0;
     sky.style.transform = meadow.style.transform = "";
     meteors.replaceChildren();
+    clearSwarm();
+    if (motion()) return;
     scene.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
   });
 })();

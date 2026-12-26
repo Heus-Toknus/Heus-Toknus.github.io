@@ -22,6 +22,7 @@
   const faces = cast.querySelector(".faces");
   const selection = cast.querySelector(".selection");
   const actions = cast.querySelector(".cast-actions");
+  const changeArt = actions.querySelector(".change-art");
   const details = actions.querySelector(".details");
   const speech = cast.querySelector(".speech");
 
@@ -37,14 +38,45 @@
     speech.textContent = "";
   }
 
-  function speak() {
+  const { state, save } = Meadow;
+  const english = () => document.documentElement.lang === "en";
+  const outfits = () => english() ? ["Cloud", "Orbit", "Ivory"] : ["云朵", "星轨", "月白"];
+  function say(message) {
     clearSpeech();
-    const phrases = lines[current];
-    speech.textContent = phrases[visits[current]++ % phrases.length];
+    speech.textContent = message;
     if (document.documentElement.dataset.motion === "on") {
       speech.animate({ opacity: [0, 1], scale: [.95, 1] }, { duration: 250, easing: "ease-out" });
     }
     speechTimer = setTimeout(clearSpeech, 5200);
+  }
+
+  function speak() {
+    const en = english();
+    const hour = new Date().getHours();
+    const time = hour < 5 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 3;
+    const greeting = (en ? ["Still awake? ", "Morning! ", "Good afternoon! ", "Good evening! "]
+      : ["还没睡呀。", "早呀！", "下午好。", "晚上好。"])[time];
+    const friends = en ? [
+      "Claude left a bookmark in my atlas.", "Gemini drew a new constellation for me.",
+      "DeepSeek found the missing footnote.", "Ask ChatGPT. She saw me finish that in one try!",
+      "Grok called that a shooting star. It was my tail!"
+    ] : [
+      "Claude 在我的地图里夹了一片草叶。", "Gemini 刚给我画了个新星座。",
+      "缺的那条注释，DeepSeek 帮我找到了。", "问 ChatGPT 去，她看见我一次就过了！",
+      "Grok 说那是流星，明明是我的尾巴！"
+    ];
+    const phrases = [...lines[current]];
+    if (current === 1 && state.outfit) {
+      phrases[2] = state.outfit === 1
+        ? (en ? "The moon fits right here on my shoulder." : "今晚的月亮，刚好能别在肩上。")
+        : (en ? "Take my hand. The path is just ahead." : "跟我来吧。小路就在前面。");
+    }
+    const study = state.days.length
+      ? (en ? "Your place is saved. Shall we try one more?" : "书签还在上次那一页，再试一道？")
+      : (en ? "We can start with just one line of code." : "要不要试试？今天只写一行也好。");
+    const responses = [greeting + phrases[0], phrases[1], friends[current], phrases[2], study];
+    say(responses[visits[current]++ % responses.length]);
+    Meadow.meet(current);
   }
 
   const portraits = cards.map((card, i) => {
@@ -65,6 +97,11 @@
   function select(index, direction = index - current) {
     clearSpeech();
     current = (index + cards.length) % cards.length;
+    if (current !== state.selected) {
+      state.selected = current;
+      save();
+    }
+    changeArt.hidden = cards[current].querySelectorAll(".standee-art img").length < 2;
     roster.style.setProperty("--slide", direction < 0 ? "max(-4vw, -22px)" : "min(4vw, 22px)");
     roster.style.setProperty("--glow", cards[current].style.getPropertyValue("--glow"));
     cards.forEach((card, i) => {
@@ -77,13 +114,36 @@
   }
   controls.hidden = actions.hidden = false;
   roster.classList.add("ready");
-  select(0);
+  const wardrobe = [...cards[1].querySelectorAll(".standee-art img")];
+  function dress() {
+    wardrobe.forEach((image, index) => { image.hidden = index !== state.outfit; });
+    const face = portraits[1].querySelector("img");
+    face.src = wardrobe[state.outfit].src;
+    face.dataset.outfit = state.outfit;
+    changeArt.title = outfits()[state.outfit] + " · " + (state.outfit + 1) + " / " + wardrobe.length;
+  }
+  dress();
+  select(state.pinned < 0 ? state.selected : state.pinned);
+  document.addEventListener("pin-assistant", () => {
+    if (state.pinned >= 0) select(state.pinned);
+  });
   new IntersectionObserver(([entry]) => {
     roster.classList.toggle("in-view", entry.isIntersecting);
   }).observe(roster);
   previous.addEventListener("click", () => select(current - 1));
   next.addEventListener("click", () => select(current + 1));
   actions.querySelector(".talk").addEventListener("click", speak);
+  changeArt.addEventListener("click", () => {
+    state.outfit = (state.outfit + 1) % wardrobe.length;
+    dress();
+    save();
+    selection.textContent = wardrobe[state.outfit].alt;
+    say(changeArt.title + "\n" + (english() ? ["A little cloud for you.", "The stars are close tonight.", "A walk in the moonlight?"] : ["送你一朵小云。", "星星今晚离得很近。", "一起去月光下走走？"])[state.outfit]);
+    if (document.documentElement.dataset.motion === "on") {
+      const art = cards[current].querySelector(".standee-art");
+      art.animate({ opacity: [.15, 1] }, { duration: 420, easing: "ease-out" });
+    }
+  });
   details.addEventListener("click", () => openProfile(details));
   cast.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -140,6 +200,7 @@
 
   document.addEventListener("site-lang", event => {
     lines = event.detail.lines;
+    dress();
     portraits.forEach((portrait, i) => {
       portrait.setAttribute("aria-label", cards[i].querySelector(".who").textContent);
     });
@@ -181,7 +242,7 @@
   function openProfile(button) {
     const card = cards[current];
     clearSpeech();
-    const img = card.querySelector("img");
+    const img = card.querySelector("img:not([hidden])");
     portrait.src = img.getAttribute("src");
     portrait.alt = img.getAttribute("alt") || "";
     nameEl.textContent = card.querySelector(".who").textContent.trim();
